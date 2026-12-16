@@ -21,6 +21,12 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Render seven viewport sizes and verify interactions
         run: npm run qa:visual
+      - name: Lighthouse performance and accessibility baseline
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/bramiq-landing-http.log 2>&1 &
+          export CHROME_PATH="$(node -p "require('playwright').chromium.executablePath()")"
+          npx --yes lighthouse http://127.0.0.1:4173/ --quiet --output json --output html --output-path artifacts/visual-qa/lighthouse-landing --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage"
+          node -e "const f=require('./artifacts/visual-qa/lighthouse-landing.report.json'); console.log('Lighthouse',Object.fromEntries(Object.entries(f.categories).map(([k,v])=>[k,Math.round(v.score*100)])))"
       - name: Upload screenshots and check report
         if: always()
         uses: actions/upload-artifact@v4
