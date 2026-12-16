@@ -134,3 +134,9 @@ footer .legal{font-size:11px}
  .hero .ticker{min-height:0}
  .hero .features{padding-top:58px}
 }
+
+/* Contrast refinements identified by real Chromium + axe/Lighthouse. */
+.caption{color:#53695a}
+.frontier-topology figcaption{color:#b8cdbd}
+.stat small{color:#556a5c}
+.note .sign span{color:#526456}
