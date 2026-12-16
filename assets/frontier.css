@@ -125,3 +125,12 @@ footer .legal{font-size:11px}
 .frontier-photography figcaption{position:absolute;z-index:1;bottom:18px;left:24px;right:24px;color:#f3f5ed;font-size:10px;line-height:1.5;letter-spacing:.02em}
 @media(max-width:900px){.frontier-photography{margin:62px 22px 0;grid-template-columns:1fr}.frontier-photo-copy{padding:35px}.frontier-photography figure,.frontier-photography img{min-height:330px;height:330px}.frontier-photography h2{max-width:570px}}
 @media(max-width:600px){.frontier-photography{margin-inline:14px}.frontier-photo-copy{padding:29px 23px}.frontier-photography h2{font-size:38px}.frontier-photography figure,.frontier-photography img{min-height:260px;height:260px}.frontier-photography figcaption{left:15px;bottom:12px}}
+
+/* Mobile art direction: avoid a blank canvas panel on narrow screens.
+   The fully described infrastructure schematic below remains the small-screen visual. */
+@media(max-width:600px){
+ .hero .fx-hero,.hero .fx-cap{display:none!important}
+ .hero-copy{gap:23px}
+ .hero .ticker{min-height:0}
+ .hero .features{padding-top:58px}
+}
