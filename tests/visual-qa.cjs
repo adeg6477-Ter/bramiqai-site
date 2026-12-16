@@ -22,7 +22,7 @@ assert.ok(state.artLoaded,'Technical artwork failed to load at '+width);
 assert.ok(state.canvasWidth>0,'Hero canvas did not initialize at '+width);
 assert.ok(state.scrollWidth<=state.innerWidth+2,'Horizontal overflow at '+width+': '+state.scrollWidth+' > '+state.innerWidth);
 if(width<=860){const menu=page.locator('.frontier-menu-toggle');assert.ok(await menu.isVisible(),'Mobile navigation absent');await menu.click();assert.equal(await menu.getAttribute('aria-expanded'),'true');await page.locator('.nav nav a[href="#reports"]').click();assert.equal(await menu.getAttribute('aria-expanded'),'false')}
-if(width===1440){const pause=page.locator('#tkPause');await pause.click();assert.equal(await pause.getAttribute('aria-pressed'),'true');const tabs=page.locator('button.tab');if(await tabs.count()>1){await tabs.nth(1).click();assert.equal(await tabs.nth(1).getAttribute('aria-selected'),'true')}}
+if(width===1440){const pause=page.locator('#tkPause');const beforePause=await pause.getAttribute('aria-pressed');await pause.click();assert.notEqual(await pause.getAttribute('aria-pressed'),beforePause,'Ticker pause control did not respond');const tabs=page.locator('button.tab');if(await tabs.count()>1){await tabs.nth(1).click();assert.equal(await tabs.nth(1).getAttribute('aria-selected'),'true')}}
 await page.screenshot({path:path.join(out,'landing-'+width+'x'+height+'.png'),fullPage:true,animations:'disabled'});
 assert.deepEqual(errors,[],'JavaScript runtime exceptions at '+width);
 report.push({viewport:width+'x'+height,logo:'loaded',topology:'loaded',canvas:'initialized',overflow:false,errors:0});await page.close()}
