@@ -1,0 +1,33 @@
+/* Real Chromium screenshots and interaction checks of the committed landing page.
+   Run: npm install && npx playwright install chromium && npm run qa:visual */
+const { chromium } = require('playwright');
+const http = require('node:http');
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const root = path.resolve(__dirname,'..');
+const out = path.join(root,'artifacts','visual-qa');
+fs.mkdirSync(out,{recursive:true});
+const viewports=[[1920,1080],[1440,900],[1280,800],[1024,768],[768,1024],[390,844],[375,812]];
+const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.png':'image/png'};
+const server=http.createServer((req,res)=>{const url=new URL(req.url,'http://localhost');const relative=decodeURIComponent(url.pathname==='/'?'/index.html':url.pathname);const file=path.resolve(root,'.'+relative);if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);res.end('Not found');return}res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream'});fs.createReadStream(file).pipe(res)});
+(async()=>{await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));const port=server.address().port;let browser;const report=[];
+try{browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+for(const [width,height] of viewports){const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1,reducedMotion:'reduce'});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+const response=await page.goto('http://127.0.0.1:'+port+'/',{waitUntil:'domcontentloaded'});assert.equal(response.status(),200);
+await page.locator('.frontier-brand-img').first().waitFor({state:'visible'});await page.waitForTimeout(250);
+const state=await page.evaluate(()=>{const brand=document.querySelector('.nav .frontier-brand-img');const art=document.querySelector('.frontier-topology img');const canvas=document.getElementById('fxHero');return{scrollWidth:document.documentElement.scrollWidth,innerWidth:window.innerWidth,brandLoaded:!!brand&&brand.complete&&brand.naturalWidth>0,artLoaded:!!art&&art.complete&&art.naturalWidth>0,canvasWidth:canvas&&canvas.width,typography:getComputedStyle(document.querySelector('h1')).fontFamily}});
+assert.ok(state.brandLoaded,'Original logo failed to load at '+width);
+assert.ok(state.artLoaded,'Technical artwork failed to load at '+width);
+assert.ok(state.canvasWidth>0,'Hero canvas did not initialize at '+width);
+assert.ok(state.scrollWidth<=state.innerWidth+2,'Horizontal overflow at '+width+': '+state.scrollWidth+' > '+state.innerWidth);
+if(width<=860){const menu=page.locator('.frontier-menu-toggle');assert.ok(await menu.isVisible(),'Mobile navigation absent');await menu.click();assert.equal(await menu.getAttribute('aria-expanded'),'true');await page.locator('.nav nav a[href="#reports"]').click();assert.equal(await menu.getAttribute('aria-expanded'),'false')}
+if(width===1440){const pause=page.locator('#tkPause');await pause.click();assert.equal(await pause.getAttribute('aria-pressed'),'true');const tabs=page.locator('button.tab');if(await tabs.count()>1){await tabs.nth(1).click();assert.equal(await tabs.nth(1).getAttribute('aria-selected'),'true')}}
+await page.screenshot({path:path.join(out,'landing-'+width+'x'+height+'.png'),fullPage:true,animations:'disabled'});
+assert.deepEqual(errors,[],'JavaScript runtime exceptions at '+width);
+report.push({viewport:width+'x'+height,logo:'loaded',topology:'loaded',canvas:'initialized',overflow:false,errors:0});await page.close()}
+fs.writeFileSync(path.join(out,'report.json'),JSON.stringify({scope:'landing visual and browser interactions; not a Lighthouse or API test',results:report},null,2));
+console.log(JSON.stringify({status:'PASS',results:report},null,2));
+}catch(error){console.error(error);process.exitCode=1}
+finally{if(browser)await browser.close();server.close()}
+})();
