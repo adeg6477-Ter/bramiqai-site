@@ -23,9 +23,13 @@ assert.ok(state.canvasWidth>0,'Hero canvas did not initialize at '+width);
 assert.ok(state.scrollWidth<=state.innerWidth+2,'Horizontal overflow at '+width+': '+state.scrollWidth+' > '+state.innerWidth);
 if(width<=860){const menu=page.locator('.frontier-menu-toggle');assert.ok(await menu.isVisible(),'Mobile navigation absent');await menu.click();assert.equal(await menu.getAttribute('aria-expanded'),'true');await page.locator('.nav nav a[href="#reports"]').click();assert.equal(await menu.getAttribute('aria-expanded'),'false')}
 if(width===1440){const pause=page.locator('#tkPause');const beforePause=await pause.getAttribute('aria-pressed');await pause.click();assert.notEqual(await pause.getAttribute('aria-pressed'),beforePause,'Ticker pause control did not respond');const tabs=page.locator('button.tab');if(await tabs.count()>1){await tabs.nth(1).click();assert.equal(await tabs.nth(1).getAttribute('aria-selected'),'true')}}
+// Trigger off-screen IntersectionObserver charts and lazy infrastructure photography before the full-page capture.
+for(const selector of ['#fxCells','#fxYear','#fxEvent','.frontier-photography img']){const element=page.locator(selector);if(await element.count()){await element.scrollIntoViewIfNeeded();await page.waitForTimeout(160)}}
+const photoLoaded=await page.evaluate(()=>{const img=document.querySelector('.frontier-photography img');return !!img&&img.complete&&img.naturalWidth>0});
+await page.evaluate(()=>window.scrollTo(0,0));
 await page.screenshot({path:path.join(out,'landing-'+width+'x'+height+'.png'),fullPage:true,animations:'disabled'});
 assert.deepEqual(errors,[],'JavaScript runtime exceptions at '+width);
-report.push({viewport:width+'x'+height,logo:'loaded',topology:'loaded',canvas:'initialized',overflow:false,errors:0});await page.close()}
+report.push({viewport:width+'x'+height,logo:'loaded',topology:'loaded',canvas:'initialized',overflow:false,photoLoaded,errors:0});await page.close()}
 fs.writeFileSync(path.join(out,'report.json'),JSON.stringify({scope:'landing visual and browser interactions; not a Lighthouse or API test',results:report},null,2));
 console.log(JSON.stringify({status:'PASS',results:report},null,2));
 }catch(error){console.error(error);process.exitCode=1}
