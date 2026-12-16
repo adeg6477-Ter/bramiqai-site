@@ -14,7 +14,7 @@ const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8',
 const server=http.createServer((req,res)=>{const url=new URL(req.url,'http://localhost');const relative=decodeURIComponent(url.pathname==='/'?'/index.html':url.pathname);const file=path.resolve(root,'.'+relative);if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);res.end('Not found');return}res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream'});fs.createReadStream(file).pipe(res)});
 (async()=>{await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));const port=server.address().port;let browser;const report=[];const accessibility=[];
 try{browser=await chromium.launch({headless:true,args:['--no-sandbox']});
-for(const [width,height] of viewports){const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1,reducedMotion:'reduce'});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+for(const [width,height] of viewports){const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,reducedMotion:'reduce'});const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
 const response=await page.goto('http://127.0.0.1:'+port+'/',{waitUntil:'domcontentloaded'});assert.equal(response.status(),200);
 await page.locator('.frontier-brand-img').first().waitFor({state:'visible'});await page.waitForTimeout(250);
 const state=await page.evaluate(()=>{const brand=document.querySelector('.nav .frontier-brand-img');const art=document.querySelector('.frontier-topology img');const canvas=document.getElementById('fxHero');return{scrollWidth:document.documentElement.scrollWidth,innerWidth:window.innerWidth,brandLoaded:!!brand&&brand.complete&&brand.naturalWidth>0,artLoaded:!!art&&art.complete&&art.naturalWidth>0,canvasWidth:canvas&&canvas.width,typography:getComputedStyle(document.querySelector('h1')).fontFamily}});
@@ -31,7 +31,7 @@ await page.evaluate(()=>window.scrollTo(0,0));
 await page.screenshot({path:path.join(out,'landing-'+width+'x'+height+'.png'),fullPage:true,animations:'disabled'});
 if(width===1440||width===390){const scan=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();accessibility.push({viewport:width+'x'+height,violations:scan.violations.map(v=>({id:v.id,impact:v.impact,description:v.description,nodeCount:v.nodes.length,helpUrl:v.helpUrl}))})}
 assert.deepEqual(errors,[],'JavaScript runtime exceptions at '+width);
-report.push({viewport:width+'x'+height,logo:'loaded',topology:'loaded',canvas:'initialized',overflow:false,photoLoaded,errors:0});await page.close()}
+report.push({viewport:width+'x'+height,logo:'loaded',topology:'loaded',canvas:'initialized',overflow:false,photoLoaded,errors:0});await context.close()}
 fs.writeFileSync(path.join(out,'report.json'),JSON.stringify({scope:'landing visual and browser interactions; not a Lighthouse or API test',results:report,accessibility},null,2));
 console.log(JSON.stringify({status:'PASS',results:report,accessibility},null,2));
 }catch(error){console.error(error);process.exitCode=1}
