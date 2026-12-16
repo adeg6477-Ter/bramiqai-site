@@ -1,0 +1,30 @@
+name: Frontier design browser QA
+on:
+  push:
+    branches: [redesign/bramiq-ui-v2]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install QA dependencies
+        run: npm install --no-audit --no-fund
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Render seven viewport sizes and verify interactions
+        run: npm run qa:visual
+      - name: Upload screenshots and check report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bramiqai-landing-visual-qa
+          path: artifacts/visual-qa/
+          if-no-files-found: warn
