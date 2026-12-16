@@ -8,7 +8,7 @@
 
 BramiqAI makes infrastructure evidence legible. The design establishes a deliberate contrast: deep evergreen analysis in the opening, bright mineral-neutral editorial chapters for explanation, and real data surfaces rather than invented AI-output ornament.
 
-The visual system draws selectively on: Linear (type hierarchy, economical navigation, high precision); Vercel (technical storytelling and careful whitespace); Stripe (editorial credibility and interactive clarity); Palantir (dense analytical arrangements); Electricity Maps (explicit grid and evidence provenance); Anduril (hardware-first infrastructure framing); Anthropic (calm understated typography). Inspirations are principles, not copies; this document is **not** a claim of browser screenshot benchmarking against every reference.
+The visual system draws selectively on: Linear (type hierarchy, economical navigation, high precision); Vercel (technical storytelling and careful whitespace); Stripe (editorial credibility and interactive clarity); Palantir (dense analytical arrangements); Electricity Maps (explicit grid and evidence provenance); Anduril (hardware-first infrastructure framing); Anthropic (calm understated typography). Inspirations are principles, not copies. A separate **actual Chromium comparison** now records all seven reference homepages at desktop and mobile sizes (14 successful HTTP captures). See `docs/FRONTIER_REFERENCE_BENCHMARK.md` for the measured reference observations, screenshot artifact, and caveats about dynamic animation and cookie overlays.
 
 ## Implemented components
 
@@ -44,7 +44,7 @@ The GitHub Actions workflow `frontier-qa.yml` runs on changes and draft PRs and 
 - The photo is an external Unsplash asset and requires availability, appropriate attribution and explicit license revalidation prior to production.
 - Actual authenticated customer workflows are in `bramiq-core` and must be staged with appropriate non-production identities, data and permissions.
 - Public statistics and regulatory descriptions remain inherited product content and need a fact/source/legal review before launch.
-- Complete manual competitor-browser benchmarking, three independent creative approvals and qualitative client evaluation are still to be completed; do not treat CI screenshots as those approvals.
+- Automated desktop/mobile Chromium captures of seven reference websites have been performed. Complete manual walkthroughs of their interactive and animated elements, three independent creative approvals and qualitative client evaluation are still to be completed; do not treat CI screenshots as those approvals.
 - Core app must land in step with this site for design consistency.
 - No production deployment without separate user approval and rollback plan.
 
