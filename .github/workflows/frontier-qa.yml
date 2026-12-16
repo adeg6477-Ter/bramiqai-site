@@ -1,4 +1,7 @@
 name: Frontier design browser QA
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 on:
   push:
     branches: [redesign/bramiq-ui-v2]
