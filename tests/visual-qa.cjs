@@ -29,7 +29,7 @@ for(const selector of ['#fxCells','#fxYear','#fxEvent','.frontier-photography im
 const photoLoaded=await page.evaluate(()=>{const img=document.querySelector('.frontier-photography img');return !!img&&img.complete&&img.naturalWidth>0});
 await page.evaluate(()=>window.scrollTo(0,0));
 await page.screenshot({path:path.join(out,'landing-'+width+'x'+height+'.png'),fullPage:true,animations:'disabled'});
-if(width===1440||width===390){const scan=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();accessibility.push({viewport:width+'x'+height,violations:scan.violations.map(v=>({id:v.id,impact:v.impact,description:v.description,nodeCount:v.nodes.length,helpUrl:v.helpUrl}))})}
+if(width===1440||width===390){const scan=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();accessibility.push({viewport:width+'x'+height,violations:scan.violations.map(v=>({id:v.id,impact:v.impact,description:v.description,nodeCount:v.nodes.length,helpUrl:v.helpUrl,affected:v.nodes.slice(0,12).map(n=>({target:n.target,html:n.html.slice(0,180),failureSummary:n.failureSummary}))}))})}
 assert.deepEqual(errors,[],'JavaScript runtime exceptions at '+width);
 report.push({viewport:width+'x'+height,logo:'loaded',topology:'loaded',canvas:'initialized',overflow:false,photoLoaded,errors:0});await context.close()}
 fs.writeFileSync(path.join(out,'report.json'),JSON.stringify({scope:'landing visual and browser interactions; not a Lighthouse or API test',results:report,accessibility},null,2));
