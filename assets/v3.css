@@ -2,3 +2,7 @@
 /* Correct desktop composition after inspecting Chromium capture. */
 @media(min-width:1081px){.hero .hero-copy{position:relative!important;display:block!important;max-width: none!important;width:100%!important;min-height:660px!important;padding-right:0!important}.hero .hero-copy .v3-model{position:absolute!important;top:55px!important;right:0!important;width:47%!important;margin:0!important}.hero .hero-copy h1{max-width:51%!important}.hero .hero-copy .lead{max-width:46%!important}.hero .hero-copy .ticker{max-width:46%!important}.hero .hero-copy .cta-row{max-width:49%!important}}
 @media(max-width:1080px){.hero .hero-copy .v3-model{position:relative!important;width:100%!important;max-width:720px!important;margin:24px 0!important}}
+
+/* Review 2: align hero with navigation, restore breathing room and prioritize action. */
+@media(min-width:1081px){.hero .hero-copy{box-sizing:border-box!important;max-width:1320px!important;margin-inline:auto!important;padding:32px 24px 48px!important;min-height:690px!important}.hero .hero-copy h1{font-size:clamp(48px,5.15vw,74px);line-height:1.02;margin-bottom:22px}.hero .hero-copy .v3-model{right:24px!important;top:40px!important;width:46%!important}.hero .hero-copy .lead{font-size:16px;line-height:1.65;margin-bottom:22px}.hero .hero-copy .ticker{margin-block:20px 16px}.hero .hero-copy .ticker b{font-size:42px}.hero .hero-copy .cta-row{margin-top:18px;gap:12px}}
+.v3-model .controls button:focus-visible,.v3-model input:focus-visible{outline:2px solid #f3c25b;outline-offset:4px}
