@@ -20,7 +20,7 @@ const fs=require('fs');
    await page.screenshot({path:'artifacts/staging-acceptance/landing-'+width+'.png',fullPage:true});
    const health=await page.request.get(app+'/health',{timeout:60000});assert.equal(health.status(),200);
    const login=await page.goto(app+'/login',{waitUntil:'domcontentloaded',timeout:90000});assert.equal(login.status(),200);
-   assert.ok(await page.locator('#email').isVisible());
+   assert.ok(await page.locator('#email').isVisible());for(const file of ['/assets/frontier.css','/assets/frontier.js','/assets/infrastructure-systems.svg','/assets/bramiqai-logo.svg']){const asset=await page.request.get(app+file);assert.equal(asset.status(),200,'public login asset '+file)}assert.ok(await page.locator('.frontier-brand-img').evaluate(x=>x.complete&&x.naturalWidth>0),'login original logo loads');
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true,'login no overflow');
    await page.screenshot({path:'artifacts/staging-acceptance/login-'+width+'.png',fullPage:true});
    const admin=await page.request.get(app+'/admin');assert.ok([401,403].includes(admin.status()),'admin must deny unauthenticated');
