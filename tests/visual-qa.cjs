@@ -27,12 +27,14 @@ assert.equal(await page.locator('#stage').innerText(),'Independent evidence','Re
 if(width===1440){await page.locator('#timeline').evaluate(x=>{x.value=6.5;x.dispatchEvent(new Event('input'))});assert.equal(await page.locator('#stage').innerText(),'Compute and cooling systems');await page.locator('#timeline').evaluate(x=>{x.value=16;x.dispatchEvent(new Event('input'))});const pause=page.locator('#tkPause');const beforePause=await pause.getAttribute('aria-pressed');await pause.click();assert.notEqual(await pause.getAttribute('aria-pressed'),beforePause,'Ticker pause control did not respond');const tabs=page.locator('button.tab');if(await tabs.count()>1){await tabs.nth(1).click();assert.equal(await tabs.nth(1).getAttribute('aria-selected'),'true')}}
 // Trigger off-screen IntersectionObserver charts and lazy infrastructure photography before the full-page capture.
 for(const selector of ['#fxCells','#fxYear','#fxEvent','.frontier-photography img']){const element=page.locator(selector);if(await element.count()){await element.scrollIntoViewIfNeeded();await page.waitForTimeout(160)}}
+const capture=page.locator('img[src="assets/v3-product-capture.svg"]');await capture.scrollIntoViewIfNeeded();await page.waitForFunction(()=>{const i=document.querySelector('img[src="assets/v3-product-capture.svg"]');return i&&i.complete&&i.naturalWidth===1440});
 const photoLoaded=await page.evaluate(()=>{const img=document.querySelector('.frontier-photography img');return !!img&&img.complete&&img.naturalWidth>0});
 await page.evaluate(()=>window.scrollTo(0,0));
 await page.screenshot({path:path.join(out,'landing-'+width+'x'+height+'.png'),fullPage:true,animations:'disabled'});
 if(width===1440||width===390){const scan=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();accessibility.push({viewport:width+'x'+height,violations:scan.violations.map(v=>({id:v.id,impact:v.impact,description:v.description,nodeCount:v.nodes.length,helpUrl:v.helpUrl,affected:v.nodes.slice(0,12).map(n=>({target:n.target,html:n.html.slice(0,180),failureSummary:n.failureSummary}))}))})}
-assert.deepEqual(errors,[],'JavaScript runtime exceptions at '+width);
+assert.deepEqual(errors,[],'JavaScript runtime exceptions at '+width);assert.ok(photoLoaded,'Infrastructure photo failed at '+width);
 report.push({viewport:width+'x'+height,logo:'loaded',topology:'loaded',canvas:'initialized',overflow:false,photoLoaded,errors:0});await context.close()}
+assert.ok(accessibility.every(a=>a.violations.length===0),'Accessibility violations detected');
 fs.writeFileSync(path.join(out,'report.json'),JSON.stringify({scope:'landing visual and browser interactions; not a Lighthouse or API test',results:report,accessibility},null,2));
 console.log(JSON.stringify({status:'PASS',results:report,accessibility},null,2));
 }catch(error){console.error(error);process.exitCode=1}
