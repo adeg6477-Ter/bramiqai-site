@@ -1,0 +1,23 @@
+name: V3 concept browser review
+on:
+  push:
+    branches: [redesign/bramiq-frontier-v3]
+    paths: ['design-lab/**','tests/v3-concept-qa.cjs','.github/workflows/v3-concept-qa.yml']
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/v3-concept-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v3-concept-review
+          path: v3-concepts/

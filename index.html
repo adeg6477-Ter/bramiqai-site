@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BramiqAI | Know what your power can do. Prove it to everyone who asks.</title>
+<title>BramiqAI | Physical infrastructure intelligence</title>
 <meta name="description" content="BramiqAI shows a data center the power it pays for and never uses, how much more equipment fits, how the site behaves on the grid and what the state reports should say. Self-serve, read-only, in minutes.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -198,6 +198,8 @@ body{background:var(--white)} .strip{background:#172a25;font-size:12px;font-weig
 </style>
 <link rel="stylesheet" href="assets/frontier.css">
 <script src="assets/frontier.js" defer></script>
+<link rel="stylesheet" href="assets/v3.css">
+<script src="assets/v3-motion.js" defer></script>
 </head>
 <body>
 
@@ -223,9 +225,9 @@ body{background:var(--white)} .strip{background:#172a25;font-size:12px;font-weig
     <canvas class="fx-hero" id="fxHero" aria-hidden="true"></canvas>
     <div class="fx-cap" aria-hidden="true">Measured daily peak power, Perlmutter system, 2023. The dashed line is an example contract limit.</div>
     <div class="eyebrow">For the people who rent, build, connect and report on data centers</div>
-    <h1>Know what your power can do. <em>Prove it to everyone who asks.</em></h1>
+    <h1>Intelligence for the infrastructure <em>powering AI.</em></h1>
     <p class="lead">Power decides how much a data center can run, what it pays and whether it gets connected. BramiqAI reads the site's own readings and recorded events and shows what you pay for and never use, how much more equipment fits, how the site behaves on the grid and what the state reports should say. It is one account, the results come in minutes, and nothing is ever sent to your equipment.</p>
-    <div class="ticker" id="ticker" aria-label="Why this matters now">
+    <div class="v3-model" id="model"><svg viewBox="0 0 760 550" role="img" aria-label="Illustrative data center engineering model showing power, cooling, computing and evidence"><defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#aad7c2" opacity=".12"/></pattern><linearGradient id="roof"><stop stop-color="#a0b9a8"/><stop offset="1" stop-color="#3d6253"/></linearGradient><linearGradient id="v3-floor" x2="0" y2="1"><stop stop-color="#365e50"/><stop offset="1" stop-color="#102b24"/></linearGradient><radialGradient id="v3-glow"><stop stop-color="#6fae93" stop-opacity=".25"/><stop offset="1" stop-color="#092e26" stop-opacity="0"/></radialGradient></defs><ellipse cx="380" cy="310" rx="365" ry="245" fill="url(#v3-glow)"/><rect width="760" height="550" fill="url(#grid)"/><path d="M40 355L380 155 720 355 380 535Z" fill="url(#v3-floor)" stroke="#52796b"/><g class="layer" data-step="0" stroke="#f3c25b" fill="none" stroke-width="2"><path d="M65 230L100 100 135 230M77 185H123M68 215H132M100 100L77 185 132 215M100 100L123 185 68 215"/><path d="M100 230L165 268 245 223" class="signal"/><g fill="#294b3e" stroke="#b7c9b5"><g transform="translate(130 245)"><path d="M0 0l17 -9 23 13 -17 9Z"/><path d="M0 0v22l23 13v-22Z"/><path d="M23 13l17 -9v22l-17 9Z"/><path d="M8 7v16m5 -13v16m5 -13v16" stroke="#f3c25b"/></g><g transform="translate(153 232)"><path d="M0 0l17 -9 23 13 -17 9Z"/><path d="M0 0v22l23 13v-22Z"/><path d="M23 13l17 -9v22l-17 9Z"/><path d="M8 7v16m5 -13v16m5 -13v16" stroke="#f3c25b"/></g><g transform="translate(176 219)"><path d="M0 0l17 -9 23 13 -17 9Z"/><path d="M0 0v22l23 13v-22Z"/><path d="M23 13l17 -9v22l-17 9Z"/><path d="M8 7v16m5 -13v16m5 -13v16" stroke="#f3c25b"/></g></g><text x="35" y="80" fill="#f3c25b" stroke="none" font-size="13">01 / GRID</text></g><g class="layer" data-step="1" stroke="#9db8a9"><path d="M190 240L390 125 620 255 420 375Z" fill="url(#roof)"/><path d="M190 240V335L420 465V375Z" fill="#31584a"/><path d="M420 375L620 255V350L420 465Z" fill="#183b31"/><path d="M220 250L390 153 588 264 420 348Z" fill="#102e26"/><text x="420" y="490" fill="#d9e9df" stroke="none" font-size="13">02 / DATA HALL</text></g><g class="layer" data-step="2" fill="#244d40" stroke="#aad7c2"><g id="racks"></g><g stroke="#7cc5dd" fill="#31584a"><path d="M480 310l22 -12 28 16 -22 12Z"/><path d="M480 310v20l28 16v-20Z"/><ellipse cx="504" cy="312" rx="9" ry="5" fill="#102e26"/><path d="M497 312h14m-7 -4v8" stroke="#aad7c2"/><path d="M512 328l22 -12 28 16 -22 12Z"/><path d="M512 328v20l28 16v-20Z"/><ellipse cx="536" cy="330" rx="9" ry="5" fill="#102e26"/><path d="M529 330h14m-7 -4v8" stroke="#aad7c2"/><path d="M544 346l22 -12 28 16 -22 12Z"/><path d="M544 346v20l28 16v-20Z"/><ellipse cx="568" cy="348" rx="9" ry="5" fill="#102e26"/><path d="M561 348h14m-7 -4v8" stroke="#aad7c2"/><path d="M576 364l22 -12 28 16 -22 12Z"/><path d="M576 364v20l28 16v-20Z"/><ellipse cx="600" cy="366" rx="9" ry="5" fill="#102e26"/><path d="M593 366h14m-7 -4v8" stroke="#aad7c2"/></g><path d="M235 320L420 425 590 325" fill="none" stroke="#7cc5dd" stroke-width="5"/><path d="M235 320L420 425 590 325" fill="none" stroke="#d2f2ff" class="signal"/><text x="475" y="125" fill="#d9e9df" stroke="none" font-size="13">03 / COMPUTE + COOLING</text></g><g class="layer" data-step="3" fill="none" stroke="#aad7c2"><path d="M100 180L380 70 650 180M380 70V230M650 180L680 390" class="signal" stroke-width="2"/><circle cx="380" cy="70" r="25" fill="#0d4135"/><circle cx="380" cy="70" r="8" fill="#aad7c2"/><text x="380" y="28" text-anchor="middle" fill="#aad7c2" stroke="none" font-size="13">04 / SIGNAL CONTEXT</text></g><g class="layer" data-step="4"><rect x="510" y="395" width="205" height="88" fill="#092e26" stroke="#aad7c2"/><text x="525" y="420" fill="#aad7c2" font-size="12">05 / INDEPENDENT EVIDENCE</text><path d="M525 438H695M525 451H665M525 464H680" stroke="#789f8e" stroke-width="3"/></g></svg><div class="stage" aria-live="off"><span class="kicker" id="counter"></span><strong id="stage"></strong></div><div class="controls"><button id="play">Pause</button><input id="timeline" aria-label="Animation timeline" type="range" min="0" max="16" step=".1" value="0"><button id="restart">Replay</button></div><p style="font-size:12px;color:#b6d3c3">Illustrative engineering model · not live telemetry or infrastructure control.</p></div><div class="ticker" id="ticker" aria-label="Why this matters now">
       <b id="tkNum" aria-live="off">474 GW</b>
       <p id="tkTxt">of large loads were seeking a connection to the Texas grid as of June 2026. About 90% are data centers.</p>
       <div class="ctl"><button class="dot" aria-label="Show figure 1" aria-current="true"></button><button class="dot" aria-label="Show figure 2"></button><button class="dot" aria-label="Show figure 3"></button><button class="pp" id="tkPause" aria-pressed="false">Pause</button><small id="tkSrc">Source: ERCOT testimony to the Texas Senate, July 29, 2026.</small></div>
@@ -244,37 +246,9 @@ body{background:var(--white)} .strip{background:#172a25;font-size:12px;font-weig
     <div class="feature"><i><svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><path d="M2.500 13S6.500 6 13 6s10.500 7 10.500 7-4 7-10.500 7S2.500 13 2.500 13z" stroke="#fff" stroke-width="1.900" stroke-linejoin="round"/><circle cx="13" cy="13" r="3" stroke="#fff" stroke-width="1.900"/></svg></i>Read-only. Nothing is ever sent to your equipment.</div>
   </div>
 
-  <div class="panel-frame">
-    <div class="app" role="img" aria-label="The BramiqAI real data screen, showing measured site power from the Perlmutter supercomputer in 2023">
-      <div class="app-side">
-        <img class="frontier-preview-logo" src="logo.svg" alt="BramiqAI" width="134" height="30">
-        <div class="item">Headroom</div>
-        <div class="item">Grid behavior</div>
-        <div class="item">Filings</div>
-        <div class="item">Facilities</div>
-        <div class="item on">Real data</div>
-      </div>
-      <div class="app-main">
-        <div class="app-title">
-                <div><b>Perlmutter system power, 2023</b><small>Demonstration site · public data · National Energy Research Scientific Computing Center</small></div>
-          <div class="chip">Read-only connection</div>
-        </div>
-        <div class="tiles">
-          <div class="tile"><small>Energy measured</small><b>22,635 MWh</b></div>
-          <div class="tile"><small>Readings</small><b>499,205</b></div>
-          <div class="tile"><small>Peak power</small><b>5,952 kW</b></div>
-          <div class="tile"><small>Data completeness</small><b>95.0%</b></div>
-        </div>
-        <div class="rows">
-          <div class="row"><b>Headroom report</b><span>Draw against contract · forecast · what still fits</span></div>
-          <div class="row"><b>Grid behavior report</b><span>Ride-through table · power recovery · model comparison</span></div>
-          <div class="row"><b>State filing draft</b><span>From the meter file · missing items listed</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
+  <div class="panel-frame"><img src="assets/v3-product-capture.svg" alt="Actual BramiqAI workspace rendered in an isolated demonstration environment" width="1440" height="900" loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px"></div>
 </div>
-<p class="caption">Figures computed by BramiqAI from the Perlmutter system power dataset, published by Lawrence Livermore National Laboratory under CC BY 4.0. No reading is altered or filled in.</p>
+<p class="caption">Actual BramiqAI application capture from an isolated demonstration environment. Not live customer telemetry.</p>
 
 <main>
 <section class="frontier-topology" aria-labelledby="frontier-topology-title">
@@ -305,7 +279,7 @@ body{background:var(--white)} .strip{background:#172a25;font-size:12px;font-weig
 <section class="section wrap" id="value" aria-labelledby="value-h">
   <div class="head reveal">
     <div class="eyebrow">What you get</div>
-    <h2 id="value-h">Six results from one account, where other tools give one.</h2>
+    <h2 id="value-h">Six ways to turn infrastructure readings into decisions.</h2>
     <p class="lead">Every result shows how it was worked out. You sign up, upload a file and read the result yourself.</p>
   </div>
   <div class="live">
@@ -422,7 +396,7 @@ body{background:var(--white)} .strip{background:#172a25;font-size:12px;font-weig
   <div class="split">
     <div class="box">
       <div class="eyebrow">Why BramiqAI</div>
-      <h2 id="why-h">Everyone else answers one question. BramiqAI answers all of them, and you run it yourself.</h2>
+      <h2 id="why-h">One evidence layer for power, grid behavior and reporting.</h2>
     </div>
     <div class="box">
       <p style="font-size:18px">Control software manages power. Grid consultants study disturbances. Certifiers audit sustainability. Filing tools handle one state form. Each needs its own contract and its own copy of your data. BramiqAI covers cost, grid and reporting in one account, from the same readings, with the working shown.</p>
@@ -461,7 +435,7 @@ body{background:var(--white)} .strip{background:#172a25;font-size:12px;font-weig
   </div>
 </section>
 
-<section class="section wrap" id="company" aria-labelledby="note-h">
+<section class="section wrap" aria-labelledby="v3-audience"><div class="head"><div class="eyebrow">Intelligence for decisions</div><h2 id="v3-audience">One physical world. Different decisions.</h2></div><div class="v3-audiences"><article><h3>Operators</h3><p>Understand contracted power and measured draw.</p><a href="https://app.bramiqai.com/headroom">Explore capability ↗</a></article><article><h3>Developers</h3><p>Explore facility and grid context.</p><a href="https://app.bramiqai.com/facilities">Explore capability ↗</a></article><article><h3>Utilities</h3><p>Inspect regional grid information.</p><a href="https://app.bramiqai.com/grid">Explore capability ↗</a></article><article><h3>Capital providers</h3><p>Explore GPU collateral records.</p><a href="https://app.bramiqai.com/collateral">Explore capability ↗</a></article><article><h3>Sustainability teams</h3><p>Review energy and water reporting.</p><a href="https://app.bramiqai.com/report">Explore capability ↗</a></article><article><h3>Risk and compliance teams</h3><p>Inspect independent verification records.</p><a href="https://app.bramiqai.com/verification">Explore capability ↗</a></article></div></section><section class="section wrap" id="company" aria-labelledby="note-h">
   <div class="note">
     <div class="eyebrow">A note from the founder</div>
     <h2 id="note-h">I trained as an environmental scientist. I want the evidence before the claim.</h2>

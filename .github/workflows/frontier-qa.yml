@@ -4,7 +4,7 @@ concurrency:
   cancel-in-progress: true
 on:
   push:
-    branches: [redesign/bramiq-ui-v2]
+    branches: [redesign/bramiq-ui-v2, redesign/bramiq-frontier-v3]
   pull_request:
   workflow_dispatch:
 permissions:
