@@ -45,7 +45,7 @@ const fs=require('fs');
     await page.locator('#password').fill('Synthetic-Only-Password-2026');
     await page.locator('#submit').click();
     await page.waitForURL('**/data',{timeout:45000});
-    const csv='timestamp,power_kw\\n'+Array.from({length:120},(_,i)=>new Date(Date.UTC(2026,0,1,0,i)).toISOString()+','+(100+i%4)).join('\\n');
+    const csv='timestamp,power_kw\n'+Array.from({length:120},(_,i)=>new Date(Date.UTC(2026,0,1,0,i)).toISOString()+','+(100+i%4)).join('\n');
     const upload=await owner.request.post(app+'/uploads/site-power?name=synthetic-stage-'+serial,{data:csv,headers:{'content-type':'text/csv'},timeout:60000});
     assert.equal(upload.status(),201,'hosted CSV upload');
     uploadedKey=(await upload.json()).dataset;
