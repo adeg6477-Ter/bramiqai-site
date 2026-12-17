@@ -1,538 +1,103 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BramiqAI | Physical infrastructure intelligence</title>
-<meta name="description" content="BramiqAI shows a data center the power it pays for and never uses, how much more equipment fits, how the site behaves on the grid and what the state reports should say. Self-serve, read-only, in minutes.">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BramiqAI. Know what your power can do.</title>
+<meta name="description" content="BramiqAI reads the power files, GPU logs and contract terms a data center already has and turns them into figures other people can check.">
+<link rel="icon" href="favicon.svg">
 <style>
-  :root {
-    --pine: #0D4135; --pine-deep: #092E26; --pine-soft: #1A5A4B; --leaf: #AAD7C2;
-    --gold: #F3C25B; --gold-deep: #E0A32E;
-    --ink: #0D4135; --text: #2B332F; --muted: #55625B;
-    --sand: #EEF7F2; --sand-line: #CFE6DB; --mist: #EAF5F0; --line: #D3E6DD; --white: #FFFFFF;
-    --display: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    --body: "Inter", "Segoe UI", system-ui, sans-serif;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; font-family: var(--body); font-size: 17px; line-height: 1.6; letter-spacing: -0.01em; color: var(--text); background: var(--white); }
-  h1, h2, h3 { font-family: var(--display); color: var(--ink); margin: 0; text-wrap: balance; }
-  h1 { font-weight: 700; font-size: clamp(40px, 5.6vw, 72px); line-height: 1.06; letter-spacing: -0.045em; }
-  h2 { font-weight: 700; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.12; letter-spacing: -0.035em; }
-  h3 { font-weight: 700; font-size: 21px; letter-spacing: -0.02em; line-height: 1.3; }
-  p { margin: 0; text-wrap: pretty; }
-  a { color: inherit; }
-  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
-  .section { padding-top: 112px; }
-  .eyebrow { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pine); }
-  .eyebrow::before { content: ""; width: 28px; height: 2px; background: currentColor; flex: none; }
-  .lead { font-size: 19px; color: var(--muted); max-width: 640px; }
-  .head { display: flex; flex-direction: column; gap: 16px; max-width: 780px; margin-bottom: 40px; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 13px 24px; border-radius: 10px; font-family: var(--body); font-weight: 600; font-size: 16px; text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: transform .15s ease, background .15s ease; }
-  .btn:hover { transform: translateY(-1px); }
-  .btn-gold { background: var(--gold); color: var(--ink); }
-  .btn-gold:hover { background: #F7CD76; }
-  .btn-ghost { background: rgba(255,255,255,.14); color: #fff; border-color: rgba(255,255,255,.32); }
-  .btn-soft { background: #E3EDE7; color: var(--ink); }
-  .btn:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid var(--gold-deep); outline-offset: 3px; }
-
-  /* Top strip */
-  .strip { background: var(--pine-deep); color: #D6E7DF; text-align: center; font-size: 13px; font-weight: 600; letter-spacing: .03em; padding: 9px 20px; }
-  .strip a { color: var(--gold); margin-left: 6px; }
-
-  /* Hero */
-  .hero { background: var(--pine) url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22150%22%20height%3D%22140%22%20viewBox%3D%220%200%20150%20140%22%3E%3Cpath%20transform%3D%22translate%2811%2010%29%22%20fill%3D%22none%22%20stroke%3D%22%23AAD7C2%22%20stroke-opacity%3D%22.17%22%20stroke-width%3D%221.3%22%20d%3D%22M125.2%2C76.0%20123.3%2C72.5%20121.4%2C69.8%20119.7%2C67.8%20115.9%2C64.3%20113.0%2C62.3%20109.6%2C60.6%20105.5%2C59.5%20103.9%2C59.8%20103.1%2C60.3%20101.9%2C61.7%2084.6%2C91.1%2083.3%2C92.7%2079.8%2C96.1%2076.8%2C98.3%2073.9%2C99.9%2070.5%2C101.2%2068.0%2C101.8%2063.0%2C102.2%2045.4%2C102.4%2043.6%2C102.9%2042.6%2C103.6%2041.6%2C104.8%2031.6%2C120.0%2098.1%2C120.0%20101.5%2C119.6%20104.5%2C118.9%20109.0%2C117.2%20114.2%2C114.1%20116.9%2C111.9%20119.1%2C109.7%20122.8%2C104.8%20125.5%2C99.4%20126.7%2C95.7%20127.3%2C92.9%20127.7%2C89.3%20127.7%2C85.8%20126.8%2C80.4ZM75.0%2C59.0%2030.1%2C59.3%2028.0%2C60.0%2026.0%2C62.0%200.0%2C102.8%2040.3%2C102.6%2042.6%2C102.0%2044.7%2C99.9%2066.5%2C66.2%2069.4%2C63.2ZM117.9%2C23.8%20117.0%2C19.8%20115.7%2C16.3%20113.9%2C12.9%20111.6%2C9.7%20108.9%2C6.9%20105.2%2C4.1%20101.6%2C2.2%2098.2%2C1.0%2095.6%2C0.4%2092.2%2C0.0%2035.1%2C0.3%209.3%2C39.7%2068.4%2C39.4%2069.9%2C39.6%2071.9%2C40.2%2073.5%2C41.0%2075.3%2C42.3%2076.7%2C43.7%2078.9%2C47.2%2080.2%2C51.1%2080.3%2C52.9%2079.8%2C54.2%2078.7%2C55.7%2075.3%2C58.9%2091.4%2C58.7%2094.5%2C58.4%2099.2%2C57.2%20103.8%2C55.0%20108.5%2C51.4%20112.3%2C47.0%20115.4%2C41.6%20117.5%2C35.3%20118.2%2C30.3%20118.2%2C26.5Z%22%2F%3E%3C%2Fsvg%3E") 0 0 / 150px 140px; color: #fff; padding: 18px 20px 0; }
-  .nav { max-width: 1240px; margin: 0 auto; background: #fff; color: var(--ink); border-radius: 14px; padding: 10px 12px 10px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 14px 34px -20px rgba(0,0,0,.55); position: sticky; top: 12px; z-index: 20; }
-  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--display); font-weight: 600; font-size: 22px; letter-spacing: -0.04em; color: var(--ink); padding: 6px 0; }
-  .brand span span { color: var(--pine); }
-  .nav nav { display: flex; flex-wrap: wrap; gap: 4px 26px; font-size: 15px; font-weight: 500; }
-  .nav nav a { text-decoration: none; padding: 12px 0; }
-  .nav nav a:hover { color: var(--pine); }
-  .nav .btn { min-height: 44px; padding: 10px 20px; font-size: 15px; }
-  .hero-copy { max-width: 1240px; margin: 0 auto; padding: 76px 8px 0; display: flex; flex-direction: column; gap: 26px; }
-  .hero .eyebrow { color: #CFE3DA; text-transform: none; letter-spacing: 0; font-size: 15px; }
-  .hero .eyebrow::before { background: var(--gold); }
-  .hero h1 { color: #fff; max-width: 900px; }
-  .hero h1 em { font-style: normal; color: var(--gold); }
-  .pills { display: flex; flex-wrap: wrap; gap: 10px; } .pills span { background: var(--gold); color: var(--pine); font-family: var(--display); font-weight: 700; font-size: 15px; letter-spacing: -0.02em; padding: 7px 18px; border-radius: 999px; }
-  .hero .lead { color: #DCEBE4; }
-  .cta-row { display: flex; flex-wrap: wrap; gap: 14px; }
-  .features { max-width: 1100px; margin: 0 auto; padding: 76px 8px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 28px; text-align: center; }
-  .feature { display: flex; flex-direction: column; align-items: center; gap: 14px; font-family: var(--display); font-weight: 500; font-size: 16px; line-height: 1.35; }
-  .feature i { width: 56px; height: 56px; border-radius: 12px; background: rgba(255,255,255,.14); display: grid; place-items: center; }
-
-  /* Product panel */
-  .panel-frame { max-width: 1100px; margin: 60px auto 0; background: rgba(255,255,255,.18); border-radius: 18px 18px 0 0; padding: 14px 14px 0; }
-  .app { background: #fff; color: var(--ink); border-radius: 12px 12px 0 0; display: flex; flex-wrap: wrap; overflow: hidden; text-align: left; }
-  .app-side { flex: 1 1 190px; max-width: 232px; background: #F6F8F6; border-right: 1px solid var(--line); padding: 20px 14px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 500; }
-  .app-side .mini-brand { font-family: var(--display); font-weight: 600; font-size: 17px; letter-spacing: -0.04em; padding: 4px 10px 14px; }
-  .app-side .mini-brand span { color: var(--pine); }
-  .app-side div.item { padding: 9px 10px; border-radius: 8px; color: var(--muted); }
-  .app-side div.item.on { background: #DCEBE3; color: var(--pine); font-weight: 600; }
-  .app-main { flex: 999 1 520px; min-width: 0; padding: 24px 26px 30px; display: flex; flex-direction: column; gap: 20px; }
-  .app-title { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
-  .app-title b { font-family: var(--display); font-weight: 600; font-size: 22px; letter-spacing: -0.03em; display: block; }
-  .app-title small { font-size: 14px; color: var(--muted); }
-  .chip { font-size: 12px; font-weight: 600; color: var(--pine); background: #DCEBE3; padding: 5px 12px; border-radius: 999px; }
-  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 12px; }
-  .tile { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
-  .tile small { display: block; font-size: 12px; color: var(--muted); font-weight: 500; }
-  .tile b { font-family: var(--display); font-weight: 600; font-size: 25px; letter-spacing: -0.03em; }
-  .rows { border: 1px solid var(--line); border-radius: 10px; }
-  .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; padding: 14px 16px; border-top: 1px solid var(--line); font-size: 15px; }
-  .row:first-child { border-top: none; }
-  .row b { font-weight: 600; }
-  .row span { color: var(--muted); font-size: 14px; }
-  .caption { max-width: 1100px; margin: 0 auto; padding: 14px 8px 0; font-size: 13px; color: var(--muted); text-align: center; }
-
-  /* Stats */
-  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px; }
-  .stat { background: var(--sand); border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 10px; }
-  .stat b { font-family: var(--display); font-weight: 600; font-size: 48px; letter-spacing: -0.045em; line-height: 1.1; color: var(--pine); }
-  .stat small { font-size: 13px; color: var(--muted); }
-
-  /* Reports tabs */
-  .tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 20px; align-items: stretch; }
-  .tablist { display: flex; flex-direction: column; gap: 10px; }
-  .tab { text-align: left; border: none; cursor: pointer; font-family: var(--body); border-radius: 14px; padding: 22px 24px; min-height: 64px; background: #F3F5F3; color: var(--muted); display: flex; flex-direction: column; gap: 4px; transition: background .15s ease; }
-  .tab b { font-family: var(--display); font-weight: 600; font-size: 20px; letter-spacing: -0.025em; }
-  .tab span { font-size: 15px; }
-  .tab[aria-selected="true"] { background: #DCEBE3; color: var(--ink); }
-  .tab:hover { background: #E7EEEA; }
-  .tabpanel-frame { background: linear-gradient(140deg, var(--pine) 0%, #2A7560 100%); border-radius: 18px; padding: 22px; display: flex; }
-  .tabpanel { background: #fff; border-radius: 12px; padding: 30px; display: flex; flex-direction: column; gap: 18px; flex: 1 1 auto; min-width: 0; }
-  .tabpanel[hidden] { display: none; }
-  .tabpanel h3 { font-size: 24px; }
-  .tabpanel dt { font-weight: 600; color: var(--ink); font-size: 15px; }
-  .tabpanel dd { margin: 4px 0 0; font-size: 15px; }
-  .tabpanel dl { margin: 0; }
-  .checks { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 9px; font-size: 15px; }
-  .checks li { display: flex; gap: 10px; align-items: flex-start; }
-  .checks svg { flex: none; margin-top: 4px; }
-
-  /* Steps */
-  .step { border: 1px solid var(--line); border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 12px; }
-  .step i { width: 42px; height: 42px; border-radius: 999px; background: var(--pine); color: #fff; display: grid; place-items: center; font-family: var(--display); font-weight: 600; font-style: normal; }
-
-  /* Why */
-  .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 20px; }
-  .box { background: var(--mist); border-radius: 16px; padding: 36px; display: flex; flex-direction: column; gap: 16px; justify-content: center; }
-  .box h2 { font-size: clamp(28px, 3.2vw, 42px); }
-  .table-wrap { margin-top: 20px; border: 1px solid var(--line); border-radius: 16px; overflow-x: auto; }
-  table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 16px; text-align: left; }
-  th, td { padding: 18px 24px; }
-  thead th { background: #F7FAF8; font-weight: 600; color: var(--muted); }
-  thead th.us { color: var(--pine); font-family: var(--display); }
-  tbody tr { border-top: 1px solid var(--line); }
-  tbody th { font-weight: 600; color: var(--ink); width: 26%; }
-  tbody td.us { font-weight: 600; color: var(--ink); }
-
-  /* Data */
-  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 48px; align-items: start; }
-  .sources { display: flex; flex-direction: column; border-bottom: 1px solid #CBD6D0; }
-  .sources div { padding: 20px 0; border-top: 1px solid #CBD6D0; }
-  .sources b { display: block; font-family: var(--display); font-weight: 600; font-size: 18px; letter-spacing: -0.02em; color: var(--ink); }
-
-  /* Founder note */
-  .note { background: var(--sand); border-radius: 18px; padding: clamp(30px, 5vw, 64px); display: flex; flex-direction: column; gap: 20px; }
-  .note h2 { font-size: clamp(26px, 3vw, 38px); max-width: 820px; }
-  .note p { font-size: 18px; max-width: 760px; }
-  .sign b { display: block; font-family: var(--display); font-weight: 600; font-size: 18px; color: var(--ink); }
-  .sign span { font-size: 15px; color: var(--muted); }
-
-  /* CTA + footer */
-  .cta { background: linear-gradient(120deg, #0C3F33 0%, var(--pine) 50%, #2A7560 100%); color: #fff; border-radius: 18px; padding: clamp(36px, 5vw, 72px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; }
-  .cta h2 { color: #fff; }
-  .cta p { color: #DCEBE4; font-size: 18px; margin-top: 12px; }
-  .cta .mail { font-size: 15px; color: #DCEBE4; margin-top: 10px; user-select: all; }
-  footer { background: var(--pine-deep); color: #CFE3DA; margin-top: 96px; }
-  .foot { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 32px; padding: 56px 0 36px; font-size: 15px; }
-  .foot b { display: block; color: #fff; font-weight: 600; padding-bottom: 8px; }
-  .foot a { display: block; color: #CFE3DA; text-decoration: none; padding: 6px 0; }
-  .foot a:hover { color: #fff; }
-  .foot .brand { color: #fff; }
-  .foot .brand span span { color: var(--leaf); }
-  .legal { border-top: 1px solid rgba(255,255,255,.18); padding: 20px 0 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 13px; }
-
-  @media (max-width: 700px) { .app-side { max-width: none; border-right: none; border-bottom: 1px solid var(--line); } }
-  @media (max-width: 860px) { .nav nav { display: none; } .section { padding-top: 80px; } }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
-
-  /* Motion */
-  .hero-copy { position: relative; }
-  .fx-hero { position: absolute; right: 0; top: 64px; width: 44%; height: 430px; pointer-events: none; }
-  .fx-cap { position: absolute; right: 0; top: 500px; width: 44%; font-size: 12px; color: #AAD7C2; text-align: right; pointer-events: none; }
-  @media (max-width: 1080px) { .fx-hero, .fx-cap { display: none; } }
-  .hero-copy > *:not(.fx-hero):not(.fx-cap) { position: relative; z-index: 1; }
-  .ticker { display: flex; flex-direction: column; gap: 8px; max-width: 560px; border-top: 1px solid rgba(255,255,255,.22); padding-top: 18px; min-height: 150px; }
-  .ticker b { font-family: var(--display); font-size: clamp(40px, 4.6vw, 60px); line-height: 1; letter-spacing: -0.04em; color: var(--gold); font-weight: 700; }
-  .ticker p { color: #DCEBE4; font-size: 16px; min-height: 52px; }
-  .ticker small { color: #AAD7C2; font-size: 12.5px; }
-  .ticker .ctl { display: flex; align-items: center; gap: 10px; }
-  .ticker .dot { width: 22px; height: 22px; border-radius: 50%; border: 0; background: transparent; padding: 0; cursor: pointer; display: grid; place-items: center; }
-  .ticker .dot::before { content: ""; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid #DCEBE4; }
-  .ticker .dot[aria-current="true"]::before { background: var(--gold); border-color: var(--gold); }
-  .ticker .pp { border: 1px solid rgba(255,255,255,.4); background: transparent; color: #fff; border-radius: 999px; font: 600 12px var(--body); padding: 4px 12px; cursor: pointer; }
-  .live { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-bottom: 26px; }
-  @media (max-width: 960px) { .live { grid-template-columns: 1fr; } }
-  .livecard { background: linear-gradient(160deg, #0D4135 0%, #12503F 100%); border: 1px solid #2A7560; border-radius: 18px; padding: 24px 24px 18px; color: #EEF7F2; display: flex; flex-direction: column; gap: 6px; }
-  .livecard h3 { color: #fff; font-size: 24px; }
-  .livecard .sub { color: var(--gold); font-weight: 600; font-size: 16px; }
-  .livecard canvas { width: 100%; height: 250px; display: block; margin-top: 10px; }
-  .livecard small { color: #AAD7C2; font-size: 12.5px; line-height: 1.45; }
-  .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
-  .reveal.in { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
-</style>
-<style id="frontier-visual-system">
-:root{--white:#f8f8f4;--sand:#efefe8;--mist:#e8eee8;--line:#d6ddd5;--ink:#172a25;--text:#263b33;--muted:#52635a;--display:Inter,"Helvetica Neue",sans-serif}
-body{background:var(--white)} .strip{background:#172a25;font-size:12px;font-weight:400}
-.hero{background:#172a25;padding:0 24px;color:#fff}.nav{border-radius:0;box-shadow:none;top:0;max-width:1320px;padding:14px 20px;background:#f8f8f4;border-bottom:1px solid #d6ddd5}.nav nav{gap:16px;font-size:13px}.btn,.nav .btn{border-radius:5px;font-size:14px}.btn-gold{background:#aad7c2;color:#0d4135}.btn-gold:hover{background:#c4e4d4}
-.hero-copy{max-width:1240px;padding-top:clamp(48px,7vw,100px);gap:22px}.hero h1{font-size:clamp(42px,5.4vw,76px);font-weight:500;letter-spacing:-.065em;max-width:56%;line-height:1.03}.hero h1 em{color:#aad7c2}.hero .lead{max-width:54%;font-size:17px;line-height:1.7}.hero .eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase}.fx-hero{top:110px;height:390px;width:42%}.fx-cap{top:510px;width:42%}.ticker{max-width:52%}.ticker b{color:#aad7c2;font-weight:500}.ticker .ctl{flex-wrap:wrap}.pills span{background:transparent;border:1px solid #78958a;color:#dcebe4;border-radius:3px;font-size:12px;font-weight:500}.features{gap:0;text-align:left;padding-top:64px}.feature{align-items:flex-start;padding:20px;border-top:1px solid #52635a;border-right:1px solid #52635a;font-size:14px}.feature:last-child{border-right:0}.feature i{background:transparent;width:32px;height:32px}.panel-frame{background:#52635a;border-radius:8px 8px 0 0;padding:8px 8px 0}.app,.tile,.rows,.stat,.step,.box,.note,.table-wrap,.tabpanel,.tabpanel-frame,.livecard,.tab,.cta{border-radius:5px}.app-side{background:#efefe8}.tiles{gap:0;border:1px solid var(--line)}.tile{border:0;border-right:1px solid var(--line);border-radius:0}.tile b{font-variant-numeric:tabular-nums;font-weight:500}.section{padding-top:clamp(64px,9vw,128px)}h2{font-weight:500;letter-spacing:-.05em} .grid3{gap:0}.stat,.step{background:transparent;border:0;border-top:1px solid var(--line);border-right:1px solid var(--line);padding:28px}.stat b{font-weight:500}.live{gap:1px;background:#52635a}.livecard{background:#172a25;border:0;border-radius:0}.livecard .sub{color:#aad7c2}.tabpanel-frame,.cta{background:#172a25}.tab{border-bottom:1px solid var(--line);background:transparent}.tab[aria-selected=true]{background:#e8eee8}.note{background:#efefe8}.reveal{opacity:1;transform:none}.nav nav a:hover{text-decoration:underline;text-underline-offset:5px}
-@media(max-width:1080px){.hero h1,.hero .lead,.ticker{max-width:100%}.hero h1{max-width:850px}}@media(max-width:860px){.nav nav{display:flex;order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap}.hero{padding:0 12px}.nav{padding:10px}.features{grid-template-columns:repeat(2,minmax(0,1fr))}.feature{padding:14px}.app-main{padding:16px}.stat,.step{padding:20px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
-</style>
-<link rel="stylesheet" href="assets/frontier.css">
-<script src="assets/frontier.js" defer></script>
-<link rel="stylesheet" href="assets/v3.css">
-<script src="assets/v3-motion.js" defer></script>
-</head>
-<body>
-
-<div class="strip">We are looking for people to try BramiqAI on their own site data: tenants, power engineers and compliance leads. <a href="mailto:info@bramiqai.com?subject=Try%20BramiqAI">Get in touch</a></div>
-
-<div class="hero" id="top">
-  <header class="nav">
-    <a class="brand" href="#top" aria-label="BramiqAI home"><img class="frontier-brand-img" src="logo.svg" alt="BramiqAI" width="164" height="37"></a>
-    <button class="frontier-menu-toggle" type="button" aria-expanded="false" aria-controls="frontier-site-navigation">Menu</button>
-    <nav id="frontier-site-navigation" aria-label="Main">
-      <a href="https://app.bramiqai.com/facilities">Look up a data center</a>
-      <a href="#value">What you get</a>
-      <a href="#reports">Reports</a>
-      <a href="#lookup">The public record</a>
-      <a href="#why">Why BramiqAI</a>
-      <a href="#data">Data</a>
-      <a href="#company">Company</a>
-    </nav>
-    <span style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-soft" href="https://app.bramiqai.com/login">Sign in</a><a class="btn btn-gold" href="https://app.bramiqai.com/login">Create account</a></span>
-  </header>
-
-  <div class="hero-copy">
-    <canvas class="fx-hero" id="fxHero" aria-hidden="true"></canvas>
-    <div class="fx-cap" aria-hidden="true">Measured daily peak power, Perlmutter system, 2023. The dashed line is an example contract limit.</div>
-    <div class="eyebrow">For the people who rent, build, connect and report on data centers</div>
-    <h1>Intelligence for the infrastructure <em>powering AI.</em></h1>
-    <p class="lead">Power decides how much a data center can run, what it pays and whether it gets connected. BramiqAI reads the site's own readings and recorded events and shows what you pay for and never use, how much more equipment fits, how the site behaves on the grid and what the state reports should say. It is one account, the results come in minutes, and nothing is ever sent to your equipment.</p>
-    <div class="v3-model" id="model"><svg viewBox="0 0 760 550" role="img" aria-label="Illustrative data center engineering model showing power, cooling, computing and evidence"><defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#aad7c2" opacity=".12"/></pattern><linearGradient id="roof"><stop stop-color="#a0b9a8"/><stop offset="1" stop-color="#3d6253"/></linearGradient><linearGradient id="v3-floor" x2="0" y2="1"><stop stop-color="#365e50"/><stop offset="1" stop-color="#102b24"/></linearGradient><radialGradient id="v3-glow"><stop stop-color="#6fae93" stop-opacity=".25"/><stop offset="1" stop-color="#092e26" stop-opacity="0"/></radialGradient></defs><ellipse cx="380" cy="310" rx="365" ry="245" fill="url(#v3-glow)"/><rect width="760" height="550" fill="url(#grid)"/><path d="M40 355L380 155 720 355 380 535Z" fill="url(#v3-floor)" stroke="#52796b"/><g class="layer" data-step="0" stroke="#f3c25b" fill="none" stroke-width="2"><path d="M65 230L100 100 135 230M77 185H123M68 215H132M100 100L77 185 132 215M100 100L123 185 68 215"/><path d="M100 230L165 268 245 223" class="signal"/><g fill="#294b3e" stroke="#b7c9b5"><g transform="translate(130 245)"><path d="M0 0l17 -9 23 13 -17 9Z"/><path d="M0 0v22l23 13v-22Z"/><path d="M23 13l17 -9v22l-17 9Z"/><path d="M8 7v16m5 -13v16m5 -13v16" stroke="#f3c25b"/></g><g transform="translate(153 232)"><path d="M0 0l17 -9 23 13 -17 9Z"/><path d="M0 0v22l23 13v-22Z"/><path d="M23 13l17 -9v22l-17 9Z"/><path d="M8 7v16m5 -13v16m5 -13v16" stroke="#f3c25b"/></g><g transform="translate(176 219)"><path d="M0 0l17 -9 23 13 -17 9Z"/><path d="M0 0v22l23 13v-22Z"/><path d="M23 13l17 -9v22l-17 9Z"/><path d="M8 7v16m5 -13v16m5 -13v16" stroke="#f3c25b"/></g></g><text x="35" y="80" fill="#f3c25b" stroke="none" font-size="13">01 / GRID</text></g><g class="layer" data-step="1" stroke="#9db8a9"><path d="M190 240L390 125 620 255 420 375Z" fill="url(#roof)"/><path d="M190 240V335L420 465V375Z" fill="#31584a"/><path d="M420 375L620 255V350L420 465Z" fill="#183b31"/><path d="M220 250L390 153 588 264 420 348Z" fill="#102e26"/><text x="420" y="490" fill="#d9e9df" stroke="none" font-size="13">02 / DATA HALL</text></g><g class="layer" data-step="2" fill="#244d40" stroke="#aad7c2"><g id="racks"></g><g stroke="#7cc5dd" fill="#31584a"><path d="M480 310l22 -12 28 16 -22 12Z"/><path d="M480 310v20l28 16v-20Z"/><ellipse cx="504" cy="312" rx="9" ry="5" fill="#102e26"/><path d="M497 312h14m-7 -4v8" stroke="#aad7c2"/><path d="M512 328l22 -12 28 16 -22 12Z"/><path d="M512 328v20l28 16v-20Z"/><ellipse cx="536" cy="330" rx="9" ry="5" fill="#102e26"/><path d="M529 330h14m-7 -4v8" stroke="#aad7c2"/><path d="M544 346l22 -12 28 16 -22 12Z"/><path d="M544 346v20l28 16v-20Z"/><ellipse cx="568" cy="348" rx="9" ry="5" fill="#102e26"/><path d="M561 348h14m-7 -4v8" stroke="#aad7c2"/><path d="M576 364l22 -12 28 16 -22 12Z"/><path d="M576 364v20l28 16v-20Z"/><ellipse cx="600" cy="366" rx="9" ry="5" fill="#102e26"/><path d="M593 366h14m-7 -4v8" stroke="#aad7c2"/></g><path d="M235 320L420 425 590 325" fill="none" stroke="#7cc5dd" stroke-width="5"/><path d="M235 320L420 425 590 325" fill="none" stroke="#d2f2ff" class="signal"/><text x="475" y="125" fill="#d9e9df" stroke="none" font-size="13">03 / COMPUTE + COOLING</text></g><g class="layer" data-step="3" fill="none" stroke="#aad7c2"><path d="M100 180L380 70 650 180M380 70V230M650 180L680 390" class="signal" stroke-width="2"/><circle cx="380" cy="70" r="25" fill="#0d4135"/><circle cx="380" cy="70" r="8" fill="#aad7c2"/><text x="380" y="28" text-anchor="middle" fill="#aad7c2" stroke="none" font-size="13">04 / SIGNAL CONTEXT</text></g><g class="layer" data-step="4"><rect x="510" y="395" width="205" height="88" fill="#092e26" stroke="#aad7c2"/><text x="525" y="420" fill="#aad7c2" font-size="12">05 / INDEPENDENT EVIDENCE</text><path d="M525 438H695M525 451H665M525 464H680" stroke="#789f8e" stroke-width="3"/></g></svg><div class="stage" aria-live="off"><span class="kicker" id="counter"></span><strong id="stage"></strong></div><div class="controls"><button id="play">Pause</button><input id="timeline" aria-label="Animation timeline" type="range" min="0" max="16" step=".1" value="0"><button id="restart">Replay</button></div><p style="font-size:12px;color:#b6d3c3">Illustrative engineering model · not live telemetry or infrastructure control.</p></div><div class="ticker" id="ticker" aria-label="Why this matters now">
-      <b id="tkNum" aria-live="off">474 GW</b>
-      <p id="tkTxt">of large loads were seeking a connection to the Texas grid as of June 2026. About 90% are data centers.</p>
-      <div class="ctl"><button class="dot" aria-label="Show figure 1" aria-current="true"></button><button class="dot" aria-label="Show figure 2"></button><button class="dot" aria-label="Show figure 3"></button><button class="pp" id="tkPause" aria-pressed="false">Pause</button><small id="tkSrc">Source: ERCOT testimony to the Texas Senate, July 29, 2026.</small></div>
-    </div>
-    <div class="pills" aria-label="What BramiqAI does"><span>Read</span><span>Check</span><span>Report</span></div>
-    <div class="cta-row">
-      <a class="btn btn-gold" href="https://app.bramiqai.com/try">Try it on your own data <span aria-hidden="true">→</span></a>
-      <a class="btn btn-ghost" href="https://app.bramiqai.com/facilities">Look up a data center <span aria-hidden="true">→</span></a>
-    </div>
-  </div>
-
-  <div class="features">
-    <div class="feature"><i><svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><path d="M13 3c3.800 4.700 6.500 7.800 6.500 11.500a6.500 6.500 0 11-13 0C6.500 10.800 9.200 7.700 13 3z" stroke="#fff" stroke-width="1.900" stroke-linejoin="round"/></svg></i>The power you pay for against the power you draw</div>
-    <div class="feature"><i><svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><path d="M13 3l8 3v6c0 5-3.300 8.800-8 11-4.700-2.200-8-6-8-11V6l8-3z" stroke="#fff" stroke-width="1.900" stroke-linejoin="round"/><path d="M9.200 13l2.800 2.800 4.800-5.300" stroke="#fff" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"/></svg></i>How the site behaved when the grid had a problem</div>
-    <div class="feature"><i><svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="7" y="7" width="12" height="12" rx="2" stroke="#fff" stroke-width="1.900"/><path d="M10.500 3v4M15.500 3v4M10.500 19v4M15.500 19v4M3 10.500h4M3 15.500h4M19 10.500h4M19 15.500h4" stroke="#fff" stroke-width="1.900" stroke-linecap="round"/></svg></i>State energy and water reports, drafted from the meter</div>
-    <div class="feature"><i><svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><path d="M2.500 13S6.500 6 13 6s10.500 7 10.500 7-4 7-10.500 7S2.500 13 2.500 13z" stroke="#fff" stroke-width="1.900" stroke-linejoin="round"/><circle cx="13" cy="13" r="3" stroke="#fff" stroke-width="1.900"/></svg></i>Read-only. Nothing is ever sent to your equipment.</div>
-  </div>
-
-  <div class="panel-frame"><img src="assets/v3-product-capture.svg" alt="Actual BramiqAI workspace rendered in an isolated demonstration environment" width="1440" height="900" loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px"></div>
+@font-face{font-family:Poppins;src:url(poppins-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Poppins;src:url(poppins-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#12241E;--pine:#0D4135;--deep:#08302A;--soft:#55645E;--line:#DCE5E0;--mint:#EAF4EF;--leaf:#AAD7C2;--sun:#F3C25B;--limit:#B8860B}
+*{box-sizing:border-box} body{margin:0;color:var(--ink);background:#fff;font:400 18px/1.6 Inter,"Segoe UI",system-ui,sans-serif}
+h1,h2,h3,.btn,nav a{font-family:Poppins,"Segoe UI",sans-serif}
+a{color:var(--pine)} a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.hero{position:relative;color:#fff;background:var(--deep) url(hero.jpg) center/cover no-repeat;padding:20px 0 250px}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(8,48,42,.94) 0%,rgba(13,65,53,.84) 48%,rgba(13,65,53,.52) 100%)}
+.hero>*{position:relative}
+.bar{display:flex;align-items:center;gap:28px;background:#fff;border-radius:14px;padding:14px 16px 14px 24px}
+.bar nav{display:flex;gap:28px;margin:0 auto;font-weight:500;font-size:16px} .bar nav a{color:var(--ink);text-decoration:none} .bar nav a:hover{color:var(--pine);text-decoration:underline}
+.btn{display:inline-block;font-weight:600;font-size:17px;line-height:1;padding:17px 28px;border-radius:999px;text-decoration:none}
+.btn.sun{background:var(--sun);color:var(--deep)} .btn.ghost{color:#fff;border:1.5px solid rgba(255,255,255,.7)} .btn.pine{background:var(--pine);color:#fff} .btn.small{padding:13px 22px;font-size:16px}
+.lead{display:flex;align-items:center;gap:14px;font-size:19px;margin:72px 0 22px;color:#E6F2EC} .lead::before{content:"";width:28px;height:2px;background:var(--leaf)}
+h1{font-weight:600;font-size:clamp(40px,5.4vw,74px);line-height:1.08;letter-spacing:-.03em;margin:0;max-width:14.5em} h1 span{color:var(--leaf)}
+.hero p.sub{font-size:clamp(18px,1.5vw,21px);line-height:1.5;max-width:40em;margin:28px 0 34px;color:#EEF6F2}
+.actions{display:flex;flex-wrap:wrap;gap:14px}
+.lift{margin-top:-190px;position:relative}
+.panel{background:#fff;border-radius:20px;box-shadow:0 24px 60px -24px rgba(8,48,42,.45);padding:28px 28px 22px;border:1px solid var(--line)}
+.panel h3{margin:0 0 2px;font-weight:600;font-size:20px} .panel .meta{font-size:14.5px;color:var(--soft);margin:0 0 14px}
+.panel svg{display:block;width:100%;height:auto} .cap{font-size:14px;color:var(--soft);margin:12px 0 0;max-width:92ch}
+.g{stroke:var(--line);stroke-width:1} .ax{font:400 12px Inter,sans-serif;fill:var(--soft)} .lab{font:500 13.5px Inter,sans-serif;fill:var(--ink)} .lab.strong{font-weight:650;fill:var(--pine);font-size:15px}
+.band{fill:#DCEEE5} .peak{fill:none;stroke:var(--pine);stroke-width:1.7;stroke-linejoin:round} .mean{fill:none;stroke:#9DB5AB;stroke-width:1.2} .limit{stroke:var(--limit);stroke-width:2} .dot{fill:#fff;stroke:var(--pine);stroke-width:2.5}
+.legend{font-size:14px;color:var(--soft);margin:0 0 8px;text-align:right} .legend i{display:inline-block;width:18px;border-top:2px solid var(--pine);vertical-align:middle;margin:0 7px 0 20px} .legend .k2{border-color:#9DB5AB} .legend .k3{border-color:var(--limit)}
+section{padding:112px 0 0}
+h2{font-weight:600;font-size:clamp(30px,3.6vw,50px);line-height:1.12;letter-spacing:-.028em;margin:0 0 14px;max-width:17em;color:var(--ink)}
+.intro{font-size:20px;max-width:38em;margin:0 0 40px;color:var(--soft)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--mint);border-radius:18px;padding:30px 28px} .card h3{font-weight:600;font-size:23px;line-height:1.25;letter-spacing:-.015em;margin:0 0 6px} .card .who{font-size:15px;color:var(--pine);font-weight:600;margin:0 0 14px} .card p{margin:0}
+.duo{display:grid;grid-template-columns:5fr 7fr;gap:20px;align-items:stretch}
+.duo .text{background:var(--mint);border-radius:18px;padding:36px 32px} .duo .text h2{font-size:clamp(26px,2.6vw,36px)}
+.duo ol{margin:18px 0 0;padding:0;list-style:none;counter-reset:a} .duo li{counter-increment:a;display:grid;grid-template-columns:38px 1fr;gap:4px;padding:11px 0} .duo li::before{content:counter(a);width:28px;height:28px;border-radius:50%;background:var(--pine);color:#fff;font:600 14px/28px Poppins,sans-serif;text-align:center} .duo b{font-weight:650}
+.duo .pic{background:var(--pine) url(site.jpg) center/cover;border-radius:18px;padding:36px;display:flex;align-items:center} .duo .pic img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 18px 40px -18px rgba(0,0,0,.5)}
+.fine{font-size:14.5px;color:var(--soft);margin:16px 0 0}
+.src{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 40px;margin:0;padding:0;list-style:none} .src li{padding:18px 0;border-top:2px solid var(--line);font-size:16.5px} .src b{display:block;font-family:Poppins,sans-serif;font-weight:600;margin-bottom:4px}
+.founder{background:var(--mint);border-radius:22px;padding:56px 56px 48px} .founder h2{max-width:18em} .founder p{max-width:40em;font-size:19.5px;margin:0 0 16px} .founder .sig{font-size:16px;color:var(--soft);margin-top:24px}
+.end{margin-top:112px;position:relative;color:#fff;background:var(--deep) url(hero.jpg) center/cover;padding:88px 0} .end::before{content:"";position:absolute;inset:0;background:rgba(8,48,42,.88)} .end>*{position:relative} .end h2{color:#fff}
+footer{padding:28px 0 40px;font-size:15px;color:var(--soft);display:flex;flex-wrap:wrap;gap:8px 24px} footer a{color:var(--soft)}
+@media (max-width:900px){.wrap{padding:0 20px} .bar nav{display:none} .bar{justify-content:space-between} .three,.duo,.src{grid-template-columns:1fr} section{padding-top:72px} .panel{overflow-x:auto;padding:20px} .panel svg{min-width:760px} .founder{padding:32px 24px} .lead{margin-top:44px}}
+</style></head><body>
+<div class="hero"><div class="wrap">
+<div class="bar"><a href="/" aria-label="BramiqAI home"><svg xmlns="http://www.w3.org/2000/svg" height="28" viewBox="0 0 554.3 125.1" role="img" aria-label="BramiqAI" style="display:block"><path fill-rule="evenodd" fill="#0D4135" d="M125.2,76.0 123.3,72.5 121.4,69.8 119.7,67.8 115.9,64.3 113.0,62.3 109.6,60.6 105.5,59.5 103.9,59.8 103.1,60.3 101.9,61.7 84.6,91.1 83.3,92.7 79.8,96.1 76.8,98.3 73.9,99.9 70.5,101.2 68.0,101.8 63.0,102.2 45.4,102.4 43.6,102.9 42.6,103.6 41.6,104.8 31.6,120.0 98.1,120.0 101.5,119.6 104.5,118.9 109.0,117.2 114.2,114.1 116.9,111.9 119.1,109.7 122.8,104.8 125.5,99.4 126.7,95.7 127.3,92.9 127.7,89.3 127.7,85.8 126.8,80.4ZM75.0,59.0 30.1,59.3 28.0,60.0 26.0,62.0 0.0,102.8 40.3,102.6 42.6,102.0 44.7,99.9 66.5,66.2 69.4,63.2ZM117.9,23.8 117.0,19.8 115.7,16.3 113.9,12.9 111.6,9.7 108.9,6.9 105.2,4.1 101.6,2.2 98.2,1.0 95.6,0.4 92.2,0.0 35.1,0.3 9.3,39.7 68.4,39.4 69.9,39.6 71.9,40.2 73.5,41.0 75.3,42.3 76.7,43.7 78.9,47.2 80.2,51.1 80.3,52.9 79.8,54.2 78.7,55.7 75.3,58.9 91.4,58.7 94.5,58.4 99.2,57.2 103.8,55.0 108.5,51.4 112.3,47.0 115.4,41.6 117.5,35.3 118.2,30.3 118.2,26.5Z"/><path fill-rule="evenodd" fill="#0D4135" d="M402.0,42.0 402.0,101.4 417.6,101.4 417.6,42.0ZM310.4,42.1 310.4,101.4 326.1,101.4 326.1,63.5 326.4,61.1 327.5,58.0 329.1,56.1 331.5,54.7 334.8,54.0 338.4,54.1 341.4,55.2 343.6,57.4 344.3,58.8 344.8,60.6 345.2,65.1 345.2,101.4 360.7,101.4 360.7,65.1 361.0,62.3 362.3,58.5 364.4,55.9 367.0,54.4 370.0,53.8 373.8,54.1 376.4,55.3 378.2,57.2 379.4,60.1 379.7,62.0 379.7,101.4 395.6,101.3 395.7,62.4 395.3,56.1 394.4,52.3 393.0,49.3 390.7,46.3 388.1,44.0 384.6,42.1 380.2,40.9 375.6,40.7 371.4,41.3 367.5,42.6 363.9,44.8 361.4,47.2 358.8,50.8 357.7,48.5 356.0,46.0 354.3,44.2 352.3,42.8 349.1,41.5 346.3,40.9 344.1,40.7 339.9,40.8 337.0,41.3 334.8,42.0 331.7,43.6 328.7,46.3 325.5,50.7 325.4,42.1ZM221.5,42.0 221.5,101.4 237.0,101.4 237.0,72.5 237.2,68.7 237.6,66.0 238.4,63.3 239.7,61.0 241.4,59.2 244.0,57.6 246.8,56.7 249.6,56.3 253.6,56.3 255.3,56.6 254.7,61.2 269.6,61.2 270.4,58.1 271.1,56.7 272.4,55.1 274.5,53.8 278.3,53.0 281.4,53.0 283.9,53.3 286.1,53.9 287.5,54.6 288.7,55.8 289.5,57.6 289.7,59.9 289.2,61.6 287.6,63.3 285.2,64.4 281.4,65.2 271.2,66.5 265.2,68.0 261.3,69.7 257.9,72.2 255.9,74.5 254.4,77.1 253.5,79.6 252.9,82.7 252.8,87.4 253.1,89.8 254.0,93.0 255.2,95.4 256.6,97.3 258.0,98.7 260.6,100.6 264.7,102.4 268.8,103.2 272.5,103.3 274.7,103.1 277.7,102.5 280.3,101.6 285.2,98.8 288.3,96.3 290.1,94.5 290.6,98.3 291.6,101.4 308.4,101.4 308.4,99.2 307.3,98.6 306.1,97.4 305.6,96.3 305.2,94.0 305.1,58.0 304.9,55.6 304.1,52.1 303.1,49.8 301.6,47.6 299.3,45.5 295.8,43.6 290.6,41.8 286.6,41.0 282.4,40.6 277.9,40.6 272.3,41.2 269.3,41.9 266.2,43.0 264.2,44.0 261.7,45.7 259.7,47.6 258.3,49.4 256.7,52.3 256.0,54.1 255.9,40.7 252.3,40.6 249.9,40.9 247.2,41.6 244.6,42.8 242.7,44.1 240.4,46.4 236.3,52.3 236.2,42.0ZM289.6,72.6 289.6,79.7 289.2,82.6 287.8,86.3 285.8,88.7 283.7,90.1 281.8,91.0 279.6,91.7 276.6,92.1 274.4,92.0 272.6,91.5 271.1,90.7 269.6,89.3 268.5,86.9 268.3,83.5 269.1,80.7 270.8,78.6 272.9,77.3 275.2,76.5 284.8,74.6 286.7,74.0ZM434.9,43.2 432.7,44.6 430.4,46.5 426.7,50.7 423.8,55.7 422.2,60.0 421.5,62.7 420.8,66.9 420.5,70.8 420.7,78.0 422.0,84.6 424.2,90.0 426.2,93.2 427.9,95.3 430.1,97.5 432.8,99.6 435.0,100.9 437.8,102.1 442.8,103.2 449.2,103.1 452.3,102.5 454.6,101.7 456.2,100.9 459.4,98.5 461.5,96.2 462.7,94.2 462.8,125.0 478.1,125.0 478.1,42.1 463.3,42.1 463.1,50.8 460.7,47.2 458.2,44.5 455.8,42.8 452.2,41.3 447.3,40.5 443.1,40.6 438.8,41.5ZM448.5,54.1 451.9,54.2 454.4,54.8 456.5,55.8 458.8,57.7 460.4,59.8 461.8,62.7 462.8,66.1 463.3,70.1 463.3,73.5 462.9,77.4 461.9,81.3 460.5,84.3 459.1,86.2 456.3,88.5 453.6,89.6 450.1,90.1 447.1,89.9 444.3,89.1 442.2,87.9 440.3,86.1 438.9,84.0 437.6,80.8 437.0,78.2 436.6,74.3 436.6,70.6 437.1,66.0 437.9,62.9 439.0,60.4 440.8,57.9 443.6,55.6 445.9,54.6ZM161.1,21.2 161.1,101.4 176.2,101.4 176.3,94.0 179.3,97.7 181.8,99.9 184.3,101.3 187.7,102.4 192.1,103.0 196.8,102.9 200.9,102.1 205.4,100.2 207.9,98.5 210.8,95.7 213.6,91.8 216.2,86.4 218.0,79.8 218.7,73.4 218.7,68.6 218.4,65.1 217.7,61.1 216.9,58.2 214.5,52.7 211.1,47.9 209.4,46.2 206.8,44.2 203.1,42.3 199.8,41.3 196.6,40.8 192.3,40.7 190.2,40.9 187.3,41.5 185.1,42.3 182.9,43.5 180.5,45.3 178.4,47.4 176.6,49.7 176.5,21.2ZM188.2,54.2 191.4,54.3 194.2,55.0 196.6,56.3 198.7,58.3 200.1,60.4 201.4,63.6 202.1,66.7 202.5,70.9 202.4,75.6 201.9,78.9 201.0,81.9 199.5,84.9 198.4,86.4 195.8,88.7 193.0,89.9 190.3,90.3 187.1,90.1 184.8,89.5 182.3,88.2 180.3,86.4 178.8,84.3 177.4,81.3 176.4,77.6 176.0,73.8 176.1,69.2 176.5,66.0 177.6,62.0 178.7,59.8 180.2,57.8 182.5,55.9 184.6,54.9ZM402.0,20.6 402.0,34.8 417.6,34.8 417.6,20.6Z"/><path fill-rule="evenodd" fill="#0D4135" d="M538.5,42.0 538.5,101.4 554.2,101.4 554.2,42.0ZM489.1,45.9 486.3,48.9 484.3,52.4 483.0,56.3 482.3,61.2 497.2,61.2 498.2,57.7 499.3,55.9 500.4,54.8 503.0,53.5 505.9,53.0 511.0,53.2 513.2,53.7 514.8,54.4 516.2,55.6 516.9,56.8 517.3,58.5 517.3,60.2 516.6,62.0 515.1,63.4 513.7,64.1 509.7,65.1 500.0,66.3 494.1,67.6 491.0,68.7 488.6,69.9 486.7,71.2 484.4,73.4 482.7,75.8 481.6,78.2 480.7,81.6 480.4,84.5 480.5,88.1 481.0,91.0 481.9,93.6 483.9,96.9 486.9,99.7 490.9,101.9 494.9,103.0 500.1,103.3 504.1,102.8 508.2,101.5 512.7,98.9 515.6,96.6 517.7,94.5 518.3,98.6 519.2,101.4 536.0,101.4 536.0,99.2 534.8,98.5 533.6,97.2 532.9,94.6 532.7,90.0 532.7,57.3 532.3,54.2 531.7,52.0 530.9,50.1 529.4,47.8 527.6,46.0 526.2,45.0 521.7,42.9 516.0,41.3 510.0,40.6 502.8,40.8 497.3,41.8 493.4,43.2 491.0,44.5ZM517.3,72.6 517.3,78.5 516.7,83.2 515.2,86.7 513.3,88.8 511.5,90.0 508.9,91.2 506.2,91.9 504.3,92.1 502.1,92.0 500.2,91.5 498.6,90.6 497.3,89.4 496.5,88.0 496.1,86.7 496.0,83.0 496.9,80.4 498.7,78.4 500.8,77.2 502.5,76.6 512.8,74.5 514.8,73.8 517.1,72.5ZM538.5,20.6 538.5,34.8 554.2,34.8 554.2,20.6Z"/></svg></a>
+<nav><a href="#questions">What it answers</a><a href="#agents">Agents</a><a href="#sources">Sources</a><a href="https://app.bramiqai.com/facilities">Look up a data center</a><a href="https://app.bramiqai.com/login">Sign in</a></nav>
+<a class="btn pine small" href="https://app.bramiqai.com/login?create=1">Create account</a></div>
+<p class="lead">For the people who rent, build, connect and report on data centers</p>
+<h1>Know what your power can do. <span>Prove it to everyone who asks.</span></h1>
+<p class="sub">BramiqAI reads the power files, GPU logs and contract terms a data center already has, and turns them into figures other people can check.</p>
+<div class="actions"><a class="btn sun" href="https://app.bramiqai.com/try">Try it with your own file</a><a class="btn ghost" href="https://app.bramiqai.com/facilities">Look up a data center</a></div>
+</div></div>
+<div class="wrap lift"><div class="panel"><h3>Headroom</h3><p class="meta">Perlmutter system power, 2023. A public demonstration file.</p>
+<p class="legend"><i></i>Daily peak<i class="k2"></i>Daily mean<i class="k3"></i>Example contract limit</p><svg viewBox="0 0 1120 380" role="img" aria-label="Daily peak power of the Perlmutter system in 2023 against an example contract limit">
+<rect x="56" y="38.5" width="1048" height="63.5" class="band"/>
+<line x1="56" x2="1104" y1="346.0" y2="346.0" class="g"/><text x="46" y="350.0" class="ax" text-anchor="end">0</text><line x1="56" x2="1104" y1="264.0" y2="264.0" class="g"/><text x="46" y="268.0" class="ax" text-anchor="end">2,000</text><line x1="56" x2="1104" y1="182.0" y2="182.0" class="g"/><text x="46" y="186.0" class="ax" text-anchor="end">4,000</text><line x1="56" x2="1104" y1="100.0" y2="100.0" class="g"/><text x="46" y="104.0" class="ax" text-anchor="end">6,000</text><text x="56.0" y="370" class="ax">Jan</text><text x="145.3" y="370" class="ax">Feb</text><text x="225.9" y="370" class="ax">Mar</text><text x="315.1" y="370" class="ax">Apr</text><text x="401.5" y="370" class="ax">May</text><text x="490.7" y="370" class="ax">Jun</text><text x="577.1" y="370" class="ax">Jul</text><text x="666.4" y="370" class="ax">Aug</text><text x="755.6" y="370" class="ax">Sep</text><text x="842.0" y="370" class="ax">Oct</text><text x="931.3" y="370" class="ax">Nov</text><text x="1017.6" y="370" class="ax">Dec</text>
+<path d="M56.0 229.3 L58.9 226.5 L61.8 229.2 L64.6 228.6 L67.5 226.6 L70.4 227.8 L73.3 221.0 L76.2 238.2 L79.0 233.9 L81.9 230.5 L84.8 236.8 L87.7 237.2 L90.5 240.3 L93.4 232.5 L96.3 248.8 L99.2 237.3 L102.1 243.1 L104.9 277.8 L107.8 323.2 L110.7 258.2 L113.6 234.6 L116.5 233.2 L119.3 249.4 L122.2 251.2 L125.1 273.5 L128.0 257.8 L130.9 244.5 L133.7 239.3 L136.6 238.8 L139.5 237.3 L142.4 250.3 L145.3 278.9 L148.1 254.0 L151.0 244.6 L153.9 248.1 L156.8 249.4 L159.6 244.6 L162.5 242.2 L165.4 235.0 L168.3 269.9 L171.2 321.6 L174.0 240.7 L176.9 247.2 L179.8 246.5 L182.7 254.4 L185.6 242.5 L188.4 290.2 L191.3 243.5 L194.2 229.4 L197.1 223.7 L200.0 217.4 L202.8 219.1 L205.7 221.7 L208.6 277.0 L211.5 243.7 L214.4 216.1 L217.2 227.6 L220.1 255.0 L223.0 258.8 L225.9 257.5 L228.7 258.7 L231.6 272.0 L234.5 276.7 L237.4 278.1 L240.3 279.5 L243.1 271.8 L246.0 306.3 L248.9 264.9 L251.8 247.2 L254.7 238.1 L257.5 260.3 L260.4 245.3 L263.3 246.5 L266.2 242.5 L269.1 229.0 L271.9 224.4 L274.8 223.6 L277.7 223.0 L280.6 234.1 L283.5 218.4 L286.3 228.0 L289.2 220.3 L292.1 218.4 L295.0 212.4 L297.8 220.0 L300.7 218.4 L303.6 217.2 L306.5 217.6 L309.4 227.0 L312.2 235.7 L315.1 232.9 L318.0 243.9 L320.9 239.8 L323.8 243.4 L326.6 237.8 L329.5 227.1 L332.4 233.6 L335.3 233.6 L338.2 242.1 L341.0 290.1 L343.9 319.2 L346.8 244.9 L349.7 230.0 L352.5 231.5 L355.4 221.0 L358.3 229.2 L361.2 259.4 L364.1 265.0 L366.9 255.6 L369.8 280.2 L372.7 329.3 L375.6 242.7 L378.5 229.5 L381.3 227.0 L384.2 218.8 L387.1 229.9 L390.0 220.6 L392.9 230.1 L395.7 224.2 L398.6 221.9 L401.5 214.1 L404.4 218.2 L407.3 218.2 L410.1 269.7 L413.0 228.6 L415.9 219.5 L418.8 230.3 L421.6 231.8 L424.5 219.2 L427.4 228.1 L430.3 239.9 L433.2 220.0 L436.0 227.5 L438.9 225.5 L441.8 226.9 L444.7 211.6 L447.6 214.4 L450.4 224.7 L453.3 226.1 L456.2 216.3 L459.1 236.2 L462.0 262.6 L464.8 221.4 L467.7 218.1 L470.6 260.6 L473.5 245.3 L476.4 203.1 L479.2 206.4 L482.1 202.0 L485.0 216.4 L487.9 211.4 L490.7 217.5 L493.6 208.4 L496.5 214.6 L499.4 218.3 L502.3 222.6 L505.1 228.2 L508.0 207.6 L510.9 276.7 L513.8 245.5 L516.7 244.4 L519.5 241.2 L522.4 256.9 L525.3 247.1 L528.2 279.6 L531.1 264.2 L533.9 214.6 L562.7 197.1 L565.6 224.7 L568.5 232.5 L571.4 231.4 L574.2 226.6 L577.1 224.0 L580.0 229.8 L582.9 222.5 L585.8 222.7 L588.6 229.2 L591.5 218.7 L594.4 222.1 L597.3 209.2 L600.2 229.0 L603.0 224.0 L605.9 219.5 L608.8 218.4 L611.7 245.0 L614.5 224.7 L617.4 230.4 L620.3 220.4 L623.2 227.1 L626.1 227.5 L628.9 223.4 L631.8 226.3 L634.7 224.6 L637.6 230.7 L640.5 237.5 L643.3 228.0 L646.2 222.1 L649.1 224.2 L652.0 221.9 L654.9 228.3 L657.7 241.7 L660.6 220.7 L663.5 221.2 L666.4 216.2 L669.3 225.0 L672.1 219.3 L675.0 226.9 L677.9 232.5 L680.8 228.8 L683.6 262.6 L686.5 262.7 L689.4 258.2 L692.3 258.4 L695.2 249.7 L698.0 255.6 L700.9 263.2 L703.8 258.9 L706.7 258.2 L709.6 272.5 L712.4 258.6 L715.3 256.9 L718.2 253.1 L721.1 258.1 L724.0 255.4 L726.8 256.9 L729.7 251.8 L732.6 253.0 L735.5 257.4 L738.4 251.1 L741.2 257.2 L744.1 259.4 L747.0 260.2 L749.9 259.3 L752.7 257.0 L755.6 258.8 L758.5 265.1 L761.4 262.5 L764.3 259.1 L767.1 260.7 L770.0 248.1 L772.9 250.9 L775.8 248.3 L778.7 250.4 L781.5 258.1 L784.4 252.6 L787.3 254.6 L790.2 245.1 L793.1 249.3 L795.9 247.2 L798.8 245.2 L801.7 247.6 L804.6 253.2 L807.5 247.2 L810.3 259.7 L813.2 225.7 L816.1 219.2 L819.0 217.1 L821.8 216.8 L824.7 224.4 L827.6 215.6 L830.5 222.3 L833.4 276.5 L836.2 317.5 L839.1 228.7 L842.0 222.8 L844.9 219.7 L847.8 211.3 L850.6 215.2 L853.5 231.8 L856.4 208.2 L859.3 210.8 L862.2 214.2 L865.0 220.1 L867.9 270.5 L870.8 230.6 L873.7 222.5 L876.5 234.9 L879.4 213.9 L882.3 206.6 L885.2 211.9 L888.1 221.8 L890.9 236.4 L893.8 243.3 L896.7 217.3 L899.6 213.9 L902.5 216.6 L905.3 210.4 L908.2 213.6 L911.1 210.8 L914.0 210.0 L916.9 221.3 L919.7 219.2 L922.6 226.9 L925.5 216.2 L928.4 215.7 L931.3 218.3 L934.1 220.3 L937.0 209.9 L939.9 212.2 L942.8 218.8 L945.6 216.5 L948.5 213.8 L951.4 229.3 L954.3 214.8 L957.2 210.9 L960.0 211.1 L962.9 231.2 L965.8 218.3 L968.7 212.2 L971.6 211.0 L974.4 216.5 L977.3 218.4 L980.2 213.1 L983.1 217.2 L986.0 217.2 L988.8 202.9 L991.7 210.8 L994.6 206.7 L997.5 212.9 L1000.4 216.4 L1003.2 217.9 L1006.1 231.0 L1009.0 219.8 L1011.9 256.0 L1014.7 273.3 L1017.6 223.2 L1020.5 207.2 L1023.4 209.6 L1026.3 203.8 L1029.1 208.0 L1032.0 274.9 L1034.9 210.0 L1037.8 215.5 L1040.7 206.4 L1043.5 212.0 L1046.4 202.7 L1049.3 203.4 L1052.2 211.1 L1055.1 209.1 L1057.9 205.2 L1060.8 215.4 L1063.7 197.6 L1066.6 194.9 L1069.5 202.7 L1072.3 267.8 L1075.2 246.0 L1078.1 201.4 L1081.0 201.0 L1083.8 203.0 L1086.7 199.0 L1089.6 207.4 L1092.5 206.5 L1095.4 207.9 L1098.2 204.7 L1101.1 201.7 L1104.0 202.3" class="mean"/><path d="M56.0 200.6 L58.9 204.4 L61.8 201.1 L64.6 211.1 L67.5 212.9 L70.4 201.8 L73.3 186.4 L76.2 208.2 L79.0 165.6 L81.9 205.1 L84.8 206.0 L87.7 209.5 L90.5 213.7 L93.4 216.2 L96.3 227.8 L99.2 226.7 L102.1 223.3 L104.9 222.9 L107.8 266.9 L110.7 215.3 L113.6 215.3 L116.5 210.3 L119.3 221.1 L122.2 234.7 L125.1 247.9 L128.0 207.7 L130.9 212.6 L133.7 225.9 L136.6 220.0 L139.5 224.4 L142.4 214.4 L145.3 224.5 L148.1 227.9 L151.0 230.1 L153.9 221.6 L156.8 228.0 L159.6 227.2 L162.5 224.7 L165.4 220.5 L168.3 213.2 L171.2 235.4 L174.0 226.2 L176.9 236.9 L179.8 235.5 L182.7 236.2 L185.6 216.0 L188.4 219.1 L191.3 212.0 L194.2 216.3 L197.1 204.4 L200.0 192.2 L202.8 201.3 L205.7 207.5 L208.6 211.5 L211.5 206.1 L214.4 201.8 L217.2 197.8 L220.1 243.7 L223.0 241.7 L225.9 243.7 L228.7 231.0 L231.6 231.7 L234.5 240.6 L237.4 230.1 L240.3 262.3 L243.1 257.8 L246.0 267.3 L248.9 214.8 L251.8 214.5 L254.7 209.5 L257.5 237.0 L260.4 224.2 L263.3 216.7 L266.2 208.4 L269.1 201.8 L271.9 200.9 L274.8 195.2 L277.7 203.0 L280.6 215.9 L283.5 207.1 L286.3 199.5 L289.2 200.2 L292.1 186.2 L295.0 197.2 L297.8 204.1 L300.7 202.9 L303.6 192.9 L306.5 192.0 L309.4 205.2 L312.2 209.6 L315.1 194.9 L318.0 211.4 L320.9 211.9 L323.8 209.0 L326.6 213.1 L329.5 199.3 L332.4 210.1 L335.3 208.6 L338.2 224.3 L341.0 220.5 L343.9 242.7 L346.8 215.6 L349.7 189.4 L352.5 194.7 L355.4 168.0 L358.3 209.6 L361.2 207.3 L364.1 196.0 L366.9 202.1 L369.8 231.7 L372.7 268.1 L375.6 218.9 L378.5 200.7 L381.3 215.8 L384.2 195.4 L387.1 184.9 L390.0 181.6 L392.9 181.9 L395.7 188.3 L398.6 191.3 L401.5 184.5 L404.4 189.9 L407.3 203.8 L410.1 214.8 L413.0 186.4 L415.9 192.2 L418.8 192.5 L421.6 197.3 L424.5 184.3 L427.4 199.4 L430.3 196.9 L433.2 199.3 L436.0 204.4 L438.9 203.9 L441.8 177.9 L444.7 178.6 L447.6 195.6 L450.4 200.9 L453.3 202.1 L456.2 182.8 L459.1 210.7 L462.0 218.3 L464.8 192.4 L467.7 192.3 L470.6 208.3 L473.5 183.5 L476.4 179.4 L479.2 174.5 L482.1 176.3 L485.0 179.8 L487.9 196.2 L490.7 192.5 L493.6 177.0 L496.5 189.5 L499.4 154.9 L502.3 202.1 L505.1 102.0 L508.0 102.8 L510.9 194.1 L513.8 207.4 L516.7 211.8 L519.5 217.7 L522.4 205.9 L525.3 205.3 L528.2 219.9 L531.1 204.9 L533.9 188.2 L562.7 190.2 L565.6 192.9 L568.5 215.5 L571.4 212.0 L574.2 210.4 L577.1 207.6 L580.0 204.7 L582.9 200.9 L585.8 194.6 L588.6 186.2 L591.5 195.3 L594.4 183.1 L597.3 179.8 L600.2 206.2 L603.0 192.7 L605.9 209.8 L608.8 206.7 L611.7 208.9 L614.5 165.6 L617.4 167.9 L620.3 183.3 L623.2 174.9 L626.1 212.6 L628.9 207.1 L631.8 208.7 L634.7 206.4 L637.6 199.3 L640.5 204.9 L643.3 207.5 L646.2 195.4 L649.1 196.3 L652.0 204.6 L654.9 210.5 L657.7 216.0 L660.6 196.6 L663.5 203.6 L666.4 203.0 L669.3 199.7 L672.1 200.8 L675.0 192.0 L677.9 209.6 L680.8 202.8 L683.6 243.2 L686.5 234.6 L689.4 221.1 L692.3 243.3 L695.2 208.3 L698.0 247.9 L700.9 236.6 L703.8 244.9 L706.7 235.4 L709.6 240.7 L712.4 232.7 L715.3 228.5 L718.2 226.6 L721.1 240.5 L724.0 245.0 L726.8 233.7 L729.7 236.6 L732.6 237.4 L735.5 237.8 L738.4 241.0 L741.2 221.1 L744.1 246.7 L747.0 241.2 L749.9 228.4 L752.7 236.1 L755.6 240.5 L758.5 249.4 L761.4 237.4 L764.3 243.6 L767.1 238.3 L770.0 235.8 L772.9 233.7 L775.8 241.0 L778.7 239.1 L781.5 238.7 L784.4 234.8 L787.3 213.9 L790.2 233.9 L793.1 244.2 L795.9 238.4 L798.8 235.3 L801.7 236.1 L804.6 240.2 L807.5 234.3 L810.3 240.1 L813.2 201.0 L816.1 200.6 L819.0 202.1 L821.8 199.6 L824.7 198.9 L827.6 205.9 L830.5 206.0 L833.4 214.2 L836.2 256.1 L839.1 213.0 L842.0 208.3 L844.9 197.7 L847.8 159.5 L850.6 204.0 L853.5 191.6 L856.4 197.9 L859.3 199.5 L862.2 199.6 L865.0 163.1 L867.9 204.1 L870.8 138.3 L873.7 199.2 L876.5 210.0 L879.4 157.4 L882.3 155.6 L885.2 152.7 L888.1 206.9 L890.9 208.0 L893.8 106.9 L896.7 204.5 L899.6 191.9 L902.5 147.9 L905.3 158.6 L908.2 188.2 L911.1 184.5 L914.0 178.1 L916.9 187.5 L919.7 183.1 L922.6 195.2 L925.5 194.5 L928.4 202.6 L931.3 184.7 L934.1 192.6 L937.0 185.1 L939.9 199.8 L942.8 203.0 L945.6 195.8 L948.5 194.3 L951.4 133.0 L954.3 134.4 L957.2 197.0 L960.0 201.8 L962.9 200.0 L965.8 197.7 L968.7 184.7 L971.6 185.2 L974.4 201.6 L977.3 197.0 L980.2 188.8 L983.1 195.7 L986.0 203.7 L988.8 167.2 L991.7 200.4 L994.6 191.8 L997.5 189.8 L1000.4 203.6 L1003.2 199.3 L1006.1 211.2 L1009.0 195.1 L1011.9 202.5 L1014.7 213.0 L1017.6 204.7 L1020.5 189.3 L1023.4 189.3 L1026.3 187.0 L1029.1 198.0 L1032.0 173.1 L1034.9 176.7 L1037.8 192.4 L1040.7 188.6 L1043.5 195.1 L1046.4 186.6 L1049.3 188.8 L1052.2 190.2 L1055.1 189.0 L1057.9 193.8 L1060.8 188.2 L1063.7 186.5 L1066.6 172.3 L1069.5 188.4 L1072.3 191.0 L1075.2 184.2 L1078.1 188.7 L1081.0 185.4 L1083.8 193.9 L1086.7 191.1 L1089.6 193.7 L1092.5 187.6 L1095.4 193.8 L1098.2 190.1 L1101.1 188.1 L1104.0 190.0" class="peak"/>
+<line x1="56" x2="1104" y1="38.5" y2="38.5" class="limit"/>
+<text x="64" y="30.5" class="lab">Example contract, 7,500 kW</text>
+<text x="64" y="75.2" class="lab strong">1,548 kW paid for and never drawn</text>
+<circle cx="505.1" cy="102.0" r="4.5" class="dot"/>
+<text x="495.1" y="122.0" class="lab" text-anchor="end">Highest draw of the year, 5,952 kW on June 6</text>
+<text x="46" y="14" class="ax" text-anchor="end">kW</text></svg>
+<p class="cap">Figures computed by BramiqAI from the Perlmutter system power dataset, 499,205 readings, published by Lawrence Livermore National Laboratory under CC BY 4.0. No reading is altered or filled in. The contract line is an example, not Perlmutter's contract.</p></div></div>
+<div class="wrap">
+<section id="questions"><h2>Three questions every data center gets asked</h2>
+<p class="intro">Landlords, power companies and states now ask for evidence. Each answer comes from the site's own readings, with the working shown.</p>
+<div class="three">
+<div class="card"><h3>Am I paying for power I never use?</h3><p class="who">Tenants and operators</p><p>Peak and mean draw against the contract, a forecast of the peak, the minimum bill floor, and what the unused part costs at your rate.</p></div>
+<div class="card"><h3>Will the site stay connected when the grid has a problem?</h3><p class="who">Engineers connecting large sites</p><p>A recorded grid event read against the published ride-through table, beside what the site's model predicted.</p></div>
+<div class="card"><h3>Have we reported what the law requires?</h3><p class="who">Compliance and sustainability leads</p><p>The reporting rules of 42 states and the federal law signed on December 3, 2026, with energy and water drafts prepared from the meter file.</p></div>
+</div></section>
+<section id="agents"><div class="duo"><div class="text"><h2>Four agents work through a site in order</h2>
+<ol><li><span><b>Watcher.</b> Reads the power file and GPU readings and flags problems in the file.</span></li>
+<li><span><b>Forecaster.</b> Projects the peak forward and finds the quiet hours of the day.</span></li>
+<li><span><b>Planner.</b> Lists the actions worth taking and the kilowatts each one frees.</span></li>
+<li><span><b>Enforcer.</b> Records who approved each action and what the power file showed before and after.</span></li></ol>
+<p class="fine">A person approves and carries out every action. BramiqAI sends nothing to equipment.</p></div>
+<div class="pic"><img src="agents-risk.png" alt="The risk meter on the Agents screen, showing six checks with their levels and thresholds" width="1038" height="674"></div></div></section>
+<section id="sources"><h2>Where the figures come from</h2>
+<p class="intro">The public record and the demonstrations run on open data, so every figure can be traced to its source.</p>
+<ul class="src">
+<li><b>IM3 Open Source Data Center Atlas</b>Locations of existing U.S. data centers from Pacific Northwest National Laboratory.</li>
+<li><b>U.S. Energy Information Administration</b>Hourly generation by energy source for each grid region.</li>
+<li><b>Perlmutter system power, 2023</b>Whole-system power every 60 seconds from the supercomputer at NERSC.</li>
+<li><b>Lassen job energy, 2018 to 2020</b>Node and GPU energy for each job at Lawrence Livermore National Laboratory.</li>
+<li><b>National Weather Service, ERCOT and U.S. EPA eGRID</b>Weather observations, grid prices and emissions rates.</li>
+<li><b>Published rules and recognized methods</b>ERCOT's ride-through table, and state and federal reporting rules read against bill text.</li>
+</ul></section>
+<section><div class="founder"><h2>I trained as an environmental scientist. I want the evidence before the claim.</h2>
+<p>A data center's power, water and energy figures are often estimates passed along as facts. The people deciding on contracts, grid connections and permits deserve figures they can check.</p>
+<p>BramiqAI is early. It runs today, and anyone can create an account and try it on their own data. Some parts have not yet been tried on data from a working site, and each screen says so where that is true.</p>
+<p class="sig">Ayobami Adegbite, PhD. Founder, BramiqAI</p></div></section>
 </div>
-<p class="caption">Actual BramiqAI application capture from an isolated demonstration environment. Not live customer telemetry.</p>
-
-<main>
-<section class="frontier-topology" aria-labelledby="frontier-topology-title">
-  <div class="frontier-topology-head">
-    <div><div class="frontier-kicker">The infrastructure beneath every decision</div>
-      <h2 id="frontier-topology-title">From grid connection to defensible evidence.</h2></div>
-    <p>Power enters a facility, becomes available capacity and supports computing infrastructure. BramiqAI brings the readings, rules and supporting records into one inspectable view.</p>
-  </div>
-  <figure>
-    <img src="assets/infrastructure-systems.svg" alt="Conceptual topology of grid input, switchgear, data hall racks, cooling and evidence flows. Not a live facility." loading="lazy" width="1320" height="590">
-    <figcaption>Illustrative infrastructure system. This schematic is not live telemetry or a representation of a specific facility.</figcaption>
-  </figure>
-</section>
-
-<section class="frontier-photography" aria-labelledby="frontier-photography-title">
-  <div class="frontier-photo-copy">
-    <span class="frontier-photo-number">01 / THE PHYSICAL WORLD</span>
-    <h2 id="frontier-photography-title">Every megawatt has a physical consequence.</h2>
-    <p>Power contracts, cooling systems, grid events and computing load are connected. BramiqAI makes the evidence behind those relationships easier to inspect.</p>
-    <a href="https://app.bramiqai.com/headroom">Explore power headroom <span aria-hidden="true">↗</span></a>
-  </div>
-  <figure>
-    <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=1600&amp;q=85" alt="Illustrative photograph of racks and equipment in a data center." loading="lazy" width="1600" height="1000" referrerpolicy="no-referrer">
-    <figcaption>Infrastructure photograph for illustration only. Not a BramiqAI customer facility. Image: Unsplash.</figcaption>
-  </figure>
-</section>
-
-<section class="section wrap" id="value" aria-labelledby="value-h">
-  <div class="head reveal">
-    <div class="eyebrow">What you get</div>
-    <h2 id="value-h">Six ways to turn infrastructure readings into decisions.</h2>
-    <p class="lead">Every result shows how it was worked out. You sign up, upload a file and read the result yourself.</p>
-  </div>
-  <div class="live">
-    <div class="livecard reveal"><h3>Your contract</h3><p class="sub">Power you pay for and never draw</p><canvas id="fxCells" role="img" aria-label="A grid of 80 squares. About three quarters fill in to show the peak draw, and the remaining quarter is outlined as unused contracted power."></canvas><small>Measured peak of 5,952 kW against an example contract of 8,000 kW.</small></div>
-    <div class="livecard reveal"><h3>Your year</h3><p class="sub">Where the peak is heading</p><canvas id="fxYear" role="img" aria-label="A line of daily peak power across one year, drawn under a dashed contract limit and a dotted usable limit."></canvas><small>Measured daily peaks, Perlmutter system, 2023. The limits are example inputs.</small></div>
-    <div class="livecard reveal"><h3>Your grid event</h3><p class="sub">How the site rode through it</p><canvas id="fxEvent" role="img" aria-label="Voltage drops to 0.6 per unit and returns, while site power falls and recovers, drawn against a shaded band where the site must stay connected."></canvas><small>An example event file, shown for illustration. Voltage in mint, site power in yellow.</small></div>
-  </div>
-  <div class="grid3">
-    <div class="stat"><b style="font-size:22px">Stop paying for power you never use</b><p>See your peak and average draw against the power in your contract, what the unused part costs at your own rate, and whether you fall below the minimum your contract bills.</p><small>Headroom</small></div>
-    <div class="stat"><b style="font-size:22px">Fit more equipment under the power you have</b><p>See where the peak is heading, how many more servers fit under your limit, and what a power cap on each GPU would have changed.</p><small>Headroom forecast, plan and GPU view</small></div>
-    <div class="stat"><b style="font-size:22px">Show the power company how the site behaves</b><p>Set a recorded grid event against the published ride-through table, and compare what the site did with what the model predicted.</p><small>Grid behavior</small></div>
-    <div class="stat"><b style="font-size:22px">Draft the state reports from the meter</b><p>Prepare energy and water reports from your meter file, with every missing item listed before you file.</p><small>Filings, and water, energy and carbon</small></div>
-    <div class="stat"><b style="font-size:22px">Know every site before you sign or object</b><p>Look up 1,479 mapped U.S. data center records with their operator, grid region, electricity mix and state rules. The rules screen also covers the federal law signed on December 3, 2026, which has data centers bear the full cost of the electric service they request. No account is needed.</p><small>Facilities, operators, rules and grid mix</small></div>
-    <div class="stat"><b style="font-size:22px">Ask in plain words</b><p>Type a question about your own sites or the public record and get an answer that names the figures it used.</p><small>Ask</small></div>
-  </div>
-</section>
-
-<section class="section wrap" id="lookup" aria-labelledby="lookup-h">
-  <div class="head reveal">
-    <div class="eyebrow">The public record</div>
-    <h2 id="lookup-h">A public record that is useful before any operator takes part.</h2>
-  </div>
-  <div class="grid3">
-    <div class="stat"><b>1,479</b><p>mapped records of existing U.S. data center campuses and buildings, each showing what is publicly known and what is not disclosed. A campus and its buildings can both be listed.</p><small>IM3 Open Source Data Center Atlas, Pacific Northwest National Laboratory, from OpenStreetMap</small></div>
-    <div class="stat"><b>73</b><p>U.S. grid regions with their electricity mix by hour: renewable, nuclear, fossil and other. Most records are linked to the grid operators that serve their county.</p><small>U.S. Energy Information Administration, Form EIA-930 and Form EIA-861</small></div>
-    <div class="stat"><b style="font-size:34px">Not disclosed</b><p>is what each record says for power, water and carbon, because the open sources hold none of those figures. An operator can claim its record and publish a checked summary of its own meter data.</p><small>BramiqAI facility record</small></div>
-  </div>
-  <div class="grid3" style="margin-top:22px">
-    <div class="stat"><b style="font-size:22px">1. Anyone looks it up</b><p>Residents, journalists and officials find a site by state, county or operator. No account is needed.</p></div>
-    <div class="stat"><b style="font-size:22px">2. The operator claims it</b><p>BramiqAI reviews each claim. The operator then publishes a summary of its own readings, and the record states what was checked and what was not.</p></div>
-    <div class="stat"><b style="font-size:22px">3. Tenants and engineers add their own data</b><p>Signed-in users upload their own readings and get the reports on this page. Only their organization sees them.</p></div>
-  </div>
-</section>
-
-<section class="section wrap" aria-labelledby="why-now">
-  <div class="head reveal">
-    <div class="eyebrow">Why now</div>
-    <h2 id="why-now">Landlords, power companies and states are asking data centers the same thing: show me.</h2>
-  </div>
-  <div class="grid3">
-    <div class="stat"><b>$198B</b><p>of data center projects blocked or delayed by local opposition in the first half of 2026.</p><small>Data Center Watch, via Statista</small></div>
-    <div class="stat"><b>300+</b><p>state data center bills in the first six weeks of 2026, most moving toward water disclosure and permitting rules.</p><small>Capacity, August 2026</small></div>
-    <div class="stat"><b>474 GW</b><p>of large loads were seeking a connection to the Texas grid as of June 2026, about 90% of them data centers. Since August 1, 2026 the largest must stay connected through grid disturbances.</p><small>ERCOT testimony to the Texas Senate, July 29, 2026. ERCOT NOGRR 282.</small></div>
-  </div>
-</section>
-
-<section class="section wrap" id="reports" aria-labelledby="reports-h">
-  <div class="head reveal">
-    <div class="eyebrow">What it shows</div>
-    <h2 id="reports-h">The three reports people ask a data center for.</h2>
-    <p class="lead">Each report states how every figure was worked out and how complete the data was. Where something has not been checked, the report says so.</p>
-  </div>
-  <div class="tabs">
-    <div class="tablist" role="tablist" aria-label="Reports">
-      <button class="tab" role="tab" id="tab-water" aria-controls="panel-water" aria-selected="true"><b>Am I paying for power I never use?</b><span>For companies that rent data center space</span></button>
-      <button class="tab" role="tab" id="tab-verify" aria-controls="panel-verify" aria-selected="false" tabindex="-1"><b>Will the site stay connected when the grid has a problem?</b><span>For engineers building and connecting large sites</span></button>
-      <button class="tab" role="tab" id="tab-gpu" aria-controls="panel-gpu" aria-selected="false" tabindex="-1"><b>Have we reported what the state requires?</b><span>For compliance and sustainability leads</span></button>
-    </div>
-    <div class="tabpanel-frame">
-      <div class="tabpanel" role="tabpanel" id="panel-water" aria-labelledby="tab-water">
-        <h3>Headroom report</h3>
-        <p>Shows how much of the power you contracted for you actually draw, where the peak is heading, and what the unused part costs.</p>
-        <dl><dt>Decision it supports</dt><dd>Whether to add equipment under the current contract, or hand capacity back at renewal.</dd></dl>
-        <dl><dt>What is in the report</dt><dd>
-          <ul class="checks">
-            <li><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.500l3.200 3.200L14 5.500" stroke="#0D4135" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>Peak and average draw against your contracted power</li>
-            <li><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.500l3.200 3.200L14 5.500" stroke="#0D4135" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>A straight-line forecast of the peak, with the method stated</li>
-            <li><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.500l3.200 3.200L14 5.500" stroke="#0D4135" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>How many more servers fit under your limit</li>
-            <li><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.500l3.200 3.200L14 5.500" stroke="#0D4135" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>Dollar figures only when you enter your own rate</li>
-          </ul></dd></dl>
-      </div>
-      <div class="tabpanel" role="tabpanel" id="panel-verify" aria-labelledby="tab-verify" hidden>
-        <h3>Grid behavior report</h3>
-        <p>Reads a recorded event from the site's own meter or fault recorder and sets it against the grid operator's published ride-through table. Add the simulated response for the same event to see how far the model is from what the site did.</p>
-        <dl><dt>Decision it supports</dt><dd>Whether the site and its model are ready to show the utility.</dd></dl>
-        <dl><dt>What is in the report</dt><dd>
-          <ul class="checks">
-            <li><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.500l3.200 3.200L14 5.500" stroke="#0D4135" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>Time beyond each voltage threshold, set against the table</li>
-            <li><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.500l3.200 3.200L14 5.500" stroke="#0D4135" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>How far power fell and how fast it came back</li>
-            <li><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.500l3.200 3.200L14 5.500" stroke="#0D4135" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>Power factor and frequency through the event</li>
-            <li><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.500l3.200 3.200L14 5.500" stroke="#0D4135" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>Measured against simulated, with no pass mark invented</li>
-          </ul></dd></dl>
-        <p style="font-size:14px;opacity:.8">Evidence for an engineer to read. It is not a compliance ruling. The event files are read and discarded, not stored.</p>
-      </div>
-      <div class="tabpanel" role="tabpanel" id="panel-gpu" aria-labelledby="tab-gpu" hidden>
-        <h3>State filing draft</h3>
-        <p>Prepares a draft of a state energy or water report. Electricity comes from your meter file, and you enter the items a meter cannot supply.</p>
-        <dl><dt>Decision it supports</dt><dd>Whether a report is ready to file, and what is still missing.</dd></dl>
-        <dl><dt>What is in the report</dt><dd>
-          <ul class="checks">
-            <li><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.500l3.200 3.200L14 5.500" stroke="#0D4135" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>Items taken from your meter file, marked as such</li>
-            <li><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.500l3.200 3.200L14 5.500" stroke="#0D4135" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>Items you entered, and items calculated from them</li>
-            <li><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.500l3.200 3.200L14 5.500" stroke="#0D4135" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>A list of what is still missing</li>
-            <li><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.500l3.200 3.200L14 5.500" stroke="#0D4135" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>A draft worksheet, not a filing and not legal advice</li>
-          </ul></dd></dl>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section wrap" id="how" aria-labelledby="how-h">
-  <div class="head reveal">
-    <div class="eyebrow">How it works</div>
-    <h2 id="how-h">From raw readings to a report someone else can check.</h2>
-  </div>
-  <div class="grid3">
-    <div class="step"><i>1</i><h3>Bring your own readings</h3><p>Upload a file of site power, a log from NVIDIA's own GPU tool, or a recorded grid event. Equinix customers can read their figures from their own account. Nothing sends a command to your equipment.</p></div>
-    <div class="step"><i>2</i><h3>Check against the contract or the rule</h3><p>Enter your contract terms, or choose the published rule. Open data adds the grid region and the state reporting rules for the site.</p></div>
-    <div class="step"><i>3</i><h3>Report, with the working shown</h3><p>Every figure traces back to a reading or a stated assumption. Where a number is calculated and not metered, the report says so.</p></div>
-  </div>
-</section>
-
-<section class="section wrap" id="why" aria-labelledby="why-h">
-  <div class="split">
-    <div class="box">
-      <div class="eyebrow">Why BramiqAI</div>
-      <h2 id="why-h">One evidence layer for power, grid behavior and reporting.</h2>
-    </div>
-    <div class="box">
-      <p style="font-size:18px">Control software manages power. Grid consultants study disturbances. Certifiers audit sustainability. Filing tools handle one state form. Each needs its own contract and its own copy of your data. BramiqAI covers cost, grid and reporting in one account, from the same readings, with the working shown.</p>
-      <a class="btn btn-soft" style="align-self:flex-start" href="mailto:info@bramiqai.com?subject=BramiqAI%20walkthrough">Ask us how <span aria-hidden="true">→</span></a>
-    </div>
-  </div>
-  <div class="table-wrap" role="region" tabindex="0" aria-label="Feature comparison, horizontally scrollable on smaller screens">
-    <table>
-      <thead><tr><th scope="col"><span style="position:absolute;left:-9999px">Topic</span></th><th scope="col">Other tools and services</th><th scope="col" class="us">BramiqAI</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">What it does</th><td>One question each: cost, grid or reporting</td><td class="us">All three, from the same readings</td></tr>
-        <tr><th scope="row">Access to equipment</th><td>Often controls or installs something</td><td class="us">None. Read-only</td></tr>
-        <tr><th scope="row">How you start</th><td>A sales call and a project</td><td class="us">An account and a file</td></tr>
-        <tr><th scope="row">What you get</th><td>A report weeks later, or a dashboard to learn</td><td class="us">A plain report in minutes, working shown</td></tr>
-        <tr><th scope="row">What it is not</th><td></td><td class="us">A certification or a compliance ruling</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section class="section wrap" id="data" aria-labelledby="data-h">
-  <div class="two">
-    <div style="display:flex;flex-direction:column;gap:16px">
-      <div class="eyebrow">Built on open data</div>
-      <h2 id="data-h" style="font-size:clamp(28px,3.2vw,42px)">Real measurements and recognized methods.</h2>
-      <p class="lead">The facility record, the grid mix and the report demonstrations all run on public sources, so you can check every figure against where it came from.</p>
-    </div>
-    <div class="sources">
-      <div><b>IM3 Open Source Data Center Atlas</b>Locations of existing U.S. data centers from Pacific Northwest National Laboratory, derived from OpenStreetMap. Open Database License.</div>
-      <div><b>U.S. Energy Information Administration</b>Hourly generation by energy source for each grid region (Form EIA-930), and the counties each grid operator serves (Form EIA-861, through the PUDL project, CC BY 4.0).</div>
-      <div><b>Perlmutter system power, 2023</b>Whole-system power every 60 seconds from the supercomputer at NERSC. Published by Lawrence Livermore National Laboratory under CC BY 4.0.</div>
-      <div><b>Lassen job energy, 2018 to 2020</b>Node energy and GPU energy for each job on 792 nodes at Lawrence Livermore National Laboratory. Used under CC BY 4.0.</div>
-      <div><b>National Weather Service, ERCOT, and U.S. EPA eGRID</b>Weather observations, grid prices, and grid emissions rates.</div>
-      <div><b>Published rules and recognized methods</b>ERCOT's ride-through table for large computational loads, shown on screen with how far it was checked. Meter before, meter after baselines for load reductions. The federal cooling tower formula for water.</div>
-    </div>
-  </div>
-</section>
-
-<section class="section wrap" aria-labelledby="v3-audience"><div class="head"><div class="eyebrow">Intelligence for decisions</div><h2 id="v3-audience">One physical world. Different decisions.</h2></div><div class="v3-audiences"><article><h3>Operators</h3><p>Understand contracted power and measured draw.</p><a href="https://app.bramiqai.com/headroom">Explore capability ↗</a></article><article><h3>Developers</h3><p>Explore facility and grid context.</p><a href="https://app.bramiqai.com/facilities">Explore capability ↗</a></article><article><h3>Utilities</h3><p>Inspect regional grid information.</p><a href="https://app.bramiqai.com/grid">Explore capability ↗</a></article><article><h3>Capital providers</h3><p>Explore GPU collateral records.</p><a href="https://app.bramiqai.com/collateral">Explore capability ↗</a></article><article><h3>Sustainability teams</h3><p>Review energy and water reporting.</p><a href="https://app.bramiqai.com/report">Explore capability ↗</a></article><article><h3>Risk and compliance teams</h3><p>Inspect independent verification records.</p><a href="https://app.bramiqai.com/verification">Explore capability ↗</a></article></div></section><section class="section wrap" id="company" aria-labelledby="note-h">
-  <div class="note">
-    <div class="eyebrow">A note from the founder</div>
-    <h2 id="note-h">I trained as an environmental scientist. I want the evidence before the claim.</h2>
-    <p>A data center's power, water and energy figures are often estimates passed along as facts. The people deciding on contracts, grid connections and permits deserve figures they can check.</p>
-    <p>BramiqAI is early. It runs today, and anyone can create an account and try it on their own data. Some parts have not yet been tried on data from a working site, and each screen says so where that is true. If you rent space in, build, connect or report on data centers, I would like to show you what it does and hear what you need.</p>
-    <div class="sign"><b>Ayobami Adegbite, PhD</b><span>Founder, BramiqAI</span></div>
-  </div>
-</section>
-
-<section class="section wrap" aria-labelledby="cta-h">
-  <div class="cta">
-    <div style="flex:1 1 460px;min-width:0">
-      <h2 id="cta-h">Try it on your own data, or look up a site near you.</h2>
-      <p>Looking up a site needs no account. With an account you can add your own readings, and only your organization sees them.</p>
-    </div>
-    <div>
-      <a class="btn btn-gold" href="https://app.bramiqai.com/login">Create an account <span aria-hidden="true">→</span></a>
-      <div class="mail">Or write to info@bramiqai.com</div>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<footer>
-  <div class="wrap">
-    <div class="foot">
-      <div>
-        <a class="brand" href="#top" aria-label="BramiqAI home" style="display:flex"><img class="frontier-brand-img" src="logo.svg" alt="BramiqAI" width="164" height="37"></a>
-        <p style="margin-top:10px">Know what your power can do. Prove it to everyone who asks.</p>
-      </div>
-      <div><b>Reports</b><a href="#reports">Headroom</a><a href="#reports">Grid behavior</a><a href="#reports">State filings</a></div>
-      <div><b>Company</b><a href="#company">About</a><a href="#data">Data and methods</a><a href="https://app.bramiqai.com/login">Sign in</a><a href="https://app.bramiqai.com/terms">Terms of Service</a><a href="https://app.bramiqai.com/privacy">Privacy Policy</a><a href="mailto:info@bramiqai.com">info@bramiqai.com</a></div>
-    </div>
-    <div class="legal">
-      <div>© 2026 BramiqAI</div>
-      <div>Perlmutter and Lassen data: Lawrence Livermore National Laboratory, LAST repository, CC BY 4.0. Figures on this page are from public sources named beside each one.</div>
-    </div>
-  </div>
-</footer>
-
-<script>
-  // Report tabs: click or use the arrow keys to switch panels.
-  (function () {
-    var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
-    function select(tab) {
-      tabs.forEach(function (t) {
-        var on = t === tab;
-        t.setAttribute('aria-selected', on ? 'true' : 'false');
-        t.tabIndex = on ? 0 : -1;
-        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-      });
-    }
-    tabs.forEach(function (tab, i) {
-      tab.addEventListener('click', function () { select(tab); });
-      tab.addEventListener('keydown', function (e) {
-        var next = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? tabs[(i + 1) % tabs.length]
-                 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? tabs[(i - 1 + tabs.length) % tabs.length] : null;
-        if (next) { e.preventDefault(); select(next); next.focus(); }
-      });
-    });
-  })();
-</script>
-<script>
-(function(){
-var PEAKS=[3547,3453,3535,3291,3246,3518,3893,3362,4400,3437,3414,3329,3228,3165,2884,2910,2992,3003,1930,3189,3189,3310,3046,2715,2393,3373,3253,2930,3073,2967,3209,2963,2881,2826,3035,2878,2898,2959,3061,3238,2697,2923,2662,2696,2678,3170,3094,3269,3164,3454,3750,3530,3379,3280,3411,3516,3614,2496,2545,2495,2806,2789,2571,2826,2041,2152,1920,3200,3208,3329,2659,2971,3153,3356,3516,3539,3678,3488,3173,3387,3572,3556,3897,3629,3460,3490,3735,3755,3435,3328,3686,3282,3270,3341,3241,3577,3315,3352,2969,3060,2519,3181,3819,3691,4342,3326,3382,3658,3510,2787,1899,3100,3545,3175,3673,3930,4009,4002,3846,3772,3940,3808,3468,3201,3892,3752,3745,3628,3943,3576,3636,3578,3454,3467,4099,4082,3668,3540,3509,3981,3301,3115,3746,3749,3358,3964,4063,4182,4139,4054,3653,3743,4122,3818,4662,3510,5952,5931,3706,3380,3274,3129,3416,3432,3075,3441,3849,3800,3735,3184,3269,3307,3375,3447,3538,3692,3897,3676,3974,4054,3410,3739,3322,3397,3343,4400,4344,3968,4173,3253,3387,3349,3404,3577,3441,3378,3673,3652,3448,3306,3171,3643,3474,3487,3568,3542,3756,3328,3492,2507,2716,3047,2506,3359,2393,2669,2467,2697,2568,2763,2867,2911,2572,2463,2738,2668,2648,2638,2560,3046,2422,2555,2868,2680,2572,2355,2649,2498,2627,2688,2738,2560,2607,2618,2713,3223,2733,2482,2624,2700,2681,2581,2725,2584,3537,3547,3510,3571,3588,3417,3415,3214,2193,3244,3359,3616,4549,3464,3765,3613,3574,3571,4461,3460,5067,3581,3317,4599,4645,4714,3393,3365,5831,3451,3759,4832,4570,3850,3938,4095,3867,3973,3677,3696,3498,3934,3741,3925,3566,3489,3664,3701,5194,5160,3634,3516,3561,3616,3934,3921,3522,3633,3833,3667,3471,4360,3552,3761,3809,3474,3578,3287,3680,3501,3245,3446,3821,3823,3879,3609,4217,4129,3746,3840,3680,3889,3835,3799,3829,3711,3848,3890,4236,3843,3780,3946,3836,3916,3710,3777,3714,3863,3711,3802,3852,3804], EVT=[[0.0,1.0,100.0],[0.04,1.0,100.0],[0.08,1.0,100.0],[0.12,1.0,100.0],[0.16,1.0,100.0],[0.2,1.0,100.0],[0.24,1.0,100.0],[0.28,1.0,100.0],[0.32,1.0,100.0],[0.36,1.0,100.0],[0.4,1.0,100.0],[0.44,1.0,100.0],[0.48,1.0,100.0],[0.52,1.0,100.0],[0.56,1.0,100.0],[0.6,1.0,100.0],[0.64,1.0,100.0],[0.68,1.0,100.0],[0.72,1.0,100.0],[0.76,1.0,100.0],[0.8,1.0,100.0],[0.84,1.0,100.0],[0.88,1.0,100.0],[0.92,1.0,100.0],[0.96,1.0,100.0],[1.0,1.0,100.0],[1.04,1.0,100.0],[1.08,1.0,100.0],[1.12,1.0,100.0],[1.16,1.0,100.0],[1.2,1.0,100.0],[1.24,1.0,100.0],[1.28,1.0,100.0],[1.32,1.0,100.0],[1.36,1.0,100.0],[1.4,1.0,100.0],[1.44,1.0,100.0],[1.48,1.0,100.0],[1.52,1.0,100.0],[1.56,1.0,100.0],[1.6,1.0,100.0],[1.64,1.0,100.0],[1.68,1.0,100.0],[1.72,1.0,100.0],[1.76,1.0,100.0],[1.8,1.0,100.0],[1.84,1.0,100.0],[1.88,1.0,100.0],[1.92,1.0,100.0],[1.96,1.0,100.0],[2.0,0.6,55.0],[2.04,0.6,55.0],[2.08,0.6,55.0],[2.12,0.6,55.0],[2.16,0.6,55.0],[2.2,0.6,55.0],[2.24,0.6,55.0],[2.28,0.6,55.0],[2.32,1.0,55.64],[2.36,1.0,56.93],[2.4,1.0,58.21],[2.44,1.0,59.5],[2.48,1.0,60.79],[2.52,1.0,62.07],[2.56,1.0,63.36],[2.6,1.0,64.64],[2.64,1.0,65.93],[2.68,1.0,67.21],[2.72,1.0,68.5],[2.76,1.0,69.79],[2.8,1.0,71.07],[2.84,1.0,72.36],[2.88,1.0,73.64],[2.92,1.0,74.93],[2.96,1.0,76.21],[3.0,1.0,77.5],[3.04,1.0,78.79],[3.08,1.0,80.07],[3.12,1.0,81.36],[3.16,1.0,82.64],[3.2,1.0,83.93],[3.24,1.0,85.21],[3.28,1.0,86.5],[3.32,1.0,87.79],[3.36,1.0,89.07],[3.4,1.0,90.36],[3.44,1.0,91.64],[3.48,1.0,92.93],[3.52,1.0,94.21],[3.56,1.0,95.5],[3.6,1.0,96.79],[3.64,1.0,98.07],[3.68,1.0,99.36],[3.72,1.0,100.0],[3.76,1.0,100.0],[3.8,1.0,100.0],[3.84,1.0,100.0],[3.88,1.0,100.0],[3.92,1.0,100.0],[3.96,1.0,100.0],[4.0,1.0,100.0],[4.04,1.0,100.0],[4.08,1.0,100.0],[4.12,1.0,100.0],[4.16,1.0,100.0],[4.2,1.0,100.0],[4.24,1.0,100.0],[4.28,1.0,100.0],[4.32,1.0,100.0],[4.36,1.0,100.0],[4.4,1.0,100.0],[4.44,1.0,100.0],[4.48,1.0,100.0],[4.52,1.0,100.0],[4.56,1.0,100.0],[4.6,1.0,100.0],[4.64,1.0,100.0],[4.68,1.0,100.0],[4.72,1.0,100.0],[4.76,1.0,100.0],[4.8,1.0,100.0],[4.84,1.0,100.0],[4.88,1.0,100.0],[4.92,1.0,100.0],[4.96,1.0,100.0],[5.0,1.0,100.0],[5.04,1.0,100.0],[5.08,1.0,100.0],[5.12,1.0,100.0],[5.16,1.0,100.0],[5.2,1.0,100.0],[5.24,1.0,100.0],[5.28,1.0,100.0],[5.32,1.0,100.0],[5.36,1.0,100.0],[5.4,1.0,100.0],[5.44,1.0,100.0],[5.48,1.0,100.0],[5.52,1.0,100.0],[5.56,1.0,100.0],[5.6,1.0,100.0],[5.64,1.0,100.0],[5.68,1.0,100.0],[5.72,1.0,100.0],[5.76,1.0,100.0],[5.8,1.0,100.0],[5.84,1.0,100.0],[5.88,1.0,100.0],[5.92,1.0,100.0],[5.96,1.0,100.0],[6.0,1.0,100.0],[6.04,1.0,100.0],[6.08,1.0,100.0],[6.12,1.0,100.0],[6.16,1.0,100.0],[6.2,1.0,100.0],[6.24,1.0,100.0],[6.28,1.0,100.0],[6.32,1.0,100.0],[6.36,1.0,100.0],[6.4,1.0,100.0],[6.44,1.0,100.0],[6.48,1.0,100.0],[6.52,1.0,100.0],[6.56,1.0,100.0],[6.6,1.0,100.0],[6.64,1.0,100.0],[6.68,1.0,100.0],[6.72,1.0,100.0],[6.76,1.0,100.0],[6.8,1.0,100.0],[6.84,1.0,100.0],[6.88,1.0,100.0],[6.92,1.0,100.0],[6.96,1.0,100.0],[7.0,1.0,100.0],[7.04,1.0,100.0],[7.08,1.0,100.0],[7.12,1.0,100.0],[7.16,1.0,100.0],[7.2,1.0,100.0],[7.24,1.0,100.0],[7.28,1.0,100.0],[7.32,1.0,100.0],[7.36,1.0,100.0],[7.4,1.0,100.0],[7.44,1.0,100.0],[7.48,1.0,100.0],[7.52,1.0,100.0],[7.56,1.0,100.0],[7.6,1.0,100.0],[7.64,1.0,100.0],[7.68,1.0,100.0],[7.72,1.0,100.0],[7.76,1.0,100.0],[7.8,1.0,100.0],[7.84,1.0,100.0],[7.88,1.0,100.0],[7.92,1.0,100.0],[7.96,1.0,100.0],[8.0,1.0,100.0]];
-var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-var GOLD='#F3C25B', MINT='#AAD7C2';
-function fit(c){var d=Math.min(window.devicePixelRatio||1,2),w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d);}var x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return {x:x,w:w,h:h};}
-function glow(x,px,py,r){var g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,'rgba(243,194,91,.95)');g.addColorStop(.35,'rgba(243,194,91,.35)');g.addColorStop(1,'rgba(243,194,91,0)');x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,6.283);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(px,py,1.8,0,6.283);x.fill();}
-function pts(data,w,h,lo,hi,padT,padB){var n=data.length,o=[];for(var i=0;i<n;i++){o.push([i/(n-1)*w, padT+(1-(data[i]-lo)/(hi-lo))*(h-padT-padB)]);}return o;}
-function at(P,f){var k=Math.max(0,Math.min(1,f))*(P.length-1),i=Math.floor(k),t=k-i,a=P[i],b=P[Math.min(P.length-1,i+1)];return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];}
-function trace(x,P,f,color,lw,fillH){var k=Math.max(0,Math.min(1,f))*(P.length-1),i=Math.floor(k),e=at(P,f);x.beginPath();x.moveTo(P[0][0],P[0][1]);for(var j=1;j<=i;j++)x.lineTo(P[j][0],P[j][1]);x.lineTo(e[0],e[1]);x.strokeStyle=color;x.lineWidth=lw;x.lineJoin='round';x.stroke();if(fillH){x.lineTo(e[0],fillH);x.lineTo(P[0][0],fillH);x.closePath();var g=x.createLinearGradient(0,0,0,fillH);g.addColorStop(0,'rgba(170,215,194,.22)');g.addColorStop(1,'rgba(170,215,194,0)');x.fillStyle=g;x.fill();}return e;}
-function dash(x,y,w,color,pat){x.save();x.setLineDash(pat);x.strokeStyle=color;x.lineWidth=1.2;x.beginPath();x.moveTo(0,y);x.lineTo(w,y);x.stroke();x.restore();}
-function label(x,t,px,py,color,align){x.font='600 12px Inter, sans-serif';x.textAlign=align||'left';x.fillStyle=color;x.fillText(t,px,py);}
-var LIM=8000,USE=6400,LO=0,HI=8600;
-function yOf(v,h,pt,pb){return pt+(1-(v-LO)/(HI-LO))*(h-pt-pb);}
-function drawHero(c,t){var o=fit(c),x=o.x,w=o.w,h=o.h,P=pts(PEAKS,w,h,LO,HI,24,10);var f=RM?1:Math.min(1,t/7);dash(x,yOf(LIM,h,24,10),w,'rgba(255,255,255,.55)',[7,6]);label(x,'Contract limit',w,yOf(LIM,h,24,10)-8,'rgba(255,255,255,.75)','right');var e=trace(x,P,f,'rgba(170,215,194,.9)',1.6,h);if(RM)return;if(f<1){glow(x,e[0],e[1],16);}else{for(var k=0;k<3;k++){var q=((t-7)*0.06+k/3)%1,p=at(P,q);glow(x,p[0],p[1],13);}}}
-function drawYear(c,t){var o=fit(c),x=o.x,w=o.w,h=o.h,P=pts(PEAKS,w,h,LO,HI,22,22);var cyc=RM?1:((t%11)/6.5),f=Math.min(1,cyc);var yl=yOf(LIM,h,22,22),yu=yOf(USE,h,22,22);dash(x,yl,w,'rgba(255,255,255,.6)',[7,6]);label(x,'Contracted 8,000 kW',w,yl-7,'rgba(255,255,255,.8)','right');dash(x,yu,w,'rgba(243,194,91,.8)',[2,5]);label(x,'Usable limit',w,yu+16,GOLD,'right');var e=trace(x,P,f,MINT,1.6,h-22);x.strokeStyle='rgba(255,255,255,.25)';x.lineWidth=1;x.beginPath();x.moveTo(0,h-22);x.lineTo(w,h-22);x.stroke();label(x,'Jan',0,h-6,'rgba(255,255,255,.6)');label(x,'Dec',w,h-6,'rgba(255,255,255,.6)','right');if(!RM&&f<1)glow(x,e[0],e[1],12);}
-function drawCells(c,t){var o=fit(c),x=o.x,w=o.w,h=o.h,cols=10,rows=8,gap=5,cw=(w-gap*(cols-1))/cols,ch=(h-gap*(rows-1))/rows,total=cols*rows,used=Math.round(total*5952/8000);var f=RM?1:Math.min(1,(t%10)/3.2),shown=Math.round(used*f);for(var i=0;i<total;i++){var r=rows-1-Math.floor(i/cols),cc=i%cols,px=cc*(cw+gap),py=r*(ch+gap);x.beginPath();if(x.roundRect)x.roundRect(px,py,cw,ch,4);else x.rect(px,py,cw,ch);if(i<shown){x.fillStyle='rgba(170,215,194,.55)';x.fill();}else if(i>=used){x.strokeStyle='rgba(243,194,91,.75)';x.lineWidth=1.1;x.stroke();}else{x.strokeStyle='rgba(170,215,194,.25)';x.lineWidth=1;x.stroke();}}var uy=(rows-Math.ceil(used/cols))*(ch+gap)-gap/2;if(f>=1||RM){x.fillStyle='#0D4135';var tw=118;x.beginPath();if(x.roundRect)x.roundRect(w/2-tw/2,uy/2-13,tw,26,13);else x.rect(w/2-tw/2,uy/2-13,tw,26);x.fill();label(x,'Unused 25.6%',w/2,uy/2+4,GOLD,'center');x.fillStyle='#0D4135';x.beginPath();if(x.roundRect)x.roundRect(8,uy+ (h-uy)/2-13,132,26,13);else x.rect(8,uy+(h-uy)/2-13,132,26);x.fill();label(x,'Peak draw 74.4%',74,uy+(h-uy)/2+4,'#fff','center');}}
-function drawEvent(c,t){var o=fit(c),x=o.x,w=o.w,h=o.h,pt=20,pb=22;var V=[],PW=[];for(var i=0;i<EVT.length;i++){V.push(EVT[i][1]);PW.push(EVT[i][2]);}var PV=pts(V,w,h,0.4,1.15,pt,pb),PP=pts(PW,w,h,0,125,pt,pb);function yv(v){return pt+(1-(v-0.4)/(0.75))*(h-pt-pb);}x.fillStyle='rgba(170,215,194,.12)';x.fillRect(0,yv(1.10),w,yv(0.90)-yv(1.10));label(x,'Stay connected: 0.90 to 1.10',6,yv(1.10)-6,'rgba(255,255,255,.75)');dash(x,yv(0.90),w,'rgba(255,255,255,.45)',[5,5]);var f=RM?1:Math.min(1,(t%10)/5.5);var e1=trace(x,PV,f,MINT,1.8,0),e2=trace(x,PP,f,GOLD,1.8,0);x.strokeStyle='rgba(255,255,255,.25)';x.lineWidth=1;x.beginPath();x.moveTo(0,h-pb);x.lineTo(w,h-pb);x.stroke();label(x,'0 s',0,h-6,'rgba(255,255,255,.6)');label(x,'8 s',w,h-6,'rgba(255,255,255,.6)','right');if(!RM&&f<1){glow(x,e1[0],e1[1],11);glow(x,e2[0],e2[1],11);}}
-var items=[['fxHero',drawHero],['fxCells',drawCells],['fxYear',drawYear],['fxEvent',drawEvent]].map(function(a){var c=document.getElementById(a[0]);return c?{c:c,d:a[1],on:false,t0:null}:null;}).filter(Boolean);
-function frame(now){for(var i=0;i<items.length;i++){var it=items[i];if(!it.on||!it.c.clientWidth)continue;if(it.t0===null)it.t0=now;it.d(it.c,(now-it.t0)/1000);}if(!RM)requestAnimationFrame(frame);}
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){items.forEach(function(it){if(it.c===e.target){it.on=e.isIntersecting;if(RM&&it.on)it.d(it.c,99);}});if(e.target.classList.contains('reveal')&&e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.15});items.forEach(function(it){io.observe(it.c);});document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});}else{items.forEach(function(it){it.on=true;});document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});}
-if(!RM)requestAnimationFrame(frame);else window.addEventListener('resize',function(){items.forEach(function(it){if(it.on)it.d(it.c,99);});});
-/* rotating figures */
-var T=[{n:474,pre:'',suf:' GW',txt:'of large loads were seeking a connection to the Texas grid as of June 2026. About 90% are data centers.',src:'Source: ERCOT testimony to the Texas Senate, July 29, 2026.'},{n:42,pre:'',suf:' laws',txt:'came from 486 data center measures filed in state legislatures in 2025 and 2026.',src:'Source: Quorum 50-state report, October 2026.'},{n:198,pre:'$',suf:'B',txt:'of data center projects were blocked or delayed by local opposition in the first half of 2026.',src:'Source: Data Center Watch, via Statista.'}];
-var num=document.getElementById('tkNum'),txt=document.getElementById('tkTxt'),src=document.getElementById('tkSrc'),box=document.getElementById('ticker');
-if(num&&box){var dots=box.querySelectorAll('.dot'),pp=document.getElementById('tkPause'),cur=0,paused=RM,timer=null;
-function show(i,anim){cur=i;var d=T[i];txt.textContent=d.txt;src.textContent=d.src;for(var k=0;k<dots.length;k++)dots[k].setAttribute('aria-current',k===i?'true':'false');if(!anim||RM){num.textContent=d.pre+d.n+d.suf;return;}var s=performance.now();(function step(now){var p=Math.min(1,(now-s)/900),v=Math.round(d.n*(1-Math.pow(1-p,3)));num.textContent=d.pre+v+d.suf;if(p<1)requestAnimationFrame(step);})(s);}
-function play(){clearInterval(timer);if(!paused)timer=setInterval(function(){show((cur+1)%T.length,true);},5500);}
-for(var k=0;k<dots.length;k++)(function(k){dots[k].addEventListener('click',function(){show(k,true);play();});})(k);
-pp.addEventListener('click',function(){paused=!paused;pp.setAttribute('aria-pressed',paused?'true':'false');pp.textContent=paused?'Play':'Pause';play();});
-if(RM){pp.textContent='Play';pp.setAttribute('aria-pressed','true');}
-show(0,true);play();}
-})();
-</script>
-<script>try{if(navigator.sendBeacon&&location.hostname.indexOf('bramiqai.com')>-1)navigator.sendBeacon('https://app.bramiqai.com/visit','landing');}catch(e){}</script>
-</body>
-</html>
+<div class="end"><div class="wrap"><h2>Try it on your own data, or look up a site near you.</h2>
+<div class="actions" style="margin-top:30px"><a class="btn sun" href="https://app.bramiqai.com/login?create=1">Create account</a><a class="btn ghost" href="https://app.bramiqai.com/facilities">Look up a data center</a></div></div></div>
+<div class="wrap"><footer><span>BramiqAI</span><a href="mailto:info@bramiqai.com">info@bramiqai.com</a><a href="https://app.bramiqai.com/security">Security</a><a href="https://app.bramiqai.com/terms">Terms</a><a href="https://app.bramiqai.com/privacy">Privacy</a></footer></div>
+</body></html>
