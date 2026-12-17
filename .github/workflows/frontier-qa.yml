@@ -1,0 +1,48 @@
+name: Frontier design browser QA
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+on:
+  push:
+    branches: [redesign/bramiq-ui-v2]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install QA dependencies
+        run: npm install --no-audit --no-fund
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Benchmark live public reference pages in Chromium
+        run: node tests/reference-benchmark.cjs
+      - name: Upload reference design research screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bramiqai-reference-design-benchmark
+          path: artifacts/reference-benchmark/
+          if-no-files-found: warn
+      - name: Render seven viewport sizes and verify interactions
+        run: npm run qa:visual
+      - name: Lighthouse performance and accessibility baseline
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/bramiq-landing-http.log 2>&1 &
+          export CHROME_PATH="$(node -p "require('playwright').chromium.executablePath()")"
+          npx --yes lighthouse http://127.0.0.1:4173/ --quiet --output json --output html --output-path artifacts/visual-qa/lighthouse-landing --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage"
+          node -e "const f=require('./artifacts/visual-qa/lighthouse-landing.report.json'); console.log('Lighthouse',Object.fromEntries(Object.entries(f.categories).map(([k,v])=>[k,Math.round(v.score*100)])))"
+      - name: Upload screenshots and check report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bramiqai-landing-visual-qa
+          path: artifacts/visual-qa/
+          if-no-files-found: warn
