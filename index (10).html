@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BramiqAI. Know what your power can do.</title>
+<meta name="description" content="BramiqAI reads the power files, GPU logs and contract terms a data center already has, and turns them into figures other people can check.">
+<meta property="og:title" content="BramiqAI. Know what your power can do.">
+<meta property="og:description" content="BramiqAI reads the power files, GPU logs and contract terms a data center already has, and turns them into figures other people can check.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg">
+<style>
+@font-face{font-family:"Newsreader";src:url(newsreader.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(newsreader-italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url(plex-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url(plex-sans-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(plex-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{--paper:#F5F1E8;--paper-2:#ECE6D8;--ink:#0F2A1F;--ink-2:#4A5A51;--rule:rgb(15 42 31 / 18%);--forest:#123D2C;--mint:#A8D5BA;--signal:#E8B931;--font-sans:"IBM Plex Sans",sans-serif;--font-serif:"Newsreader",Georgia,serif;--font-mono:"IBM Plex Mono",monospace}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:32px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure,blockquote,dl,dd{margin:0}
+h1,h2,h3{font-family:var(--font-serif);font-weight:400;line-height:1.05;letter-spacing:-.025em}
+h2{font-size:clamp(2.25rem,3.5vw,3.25rem)}
+a{color:inherit;text-decoration:none}
+button,a{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:5px}
+::selection{background:var(--ink);color:var(--paper)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.page-width{width:min(1240px,calc(100% - 96px));margin-inline:auto}
+.site-header{border-bottom:1px solid var(--rule)}
+.header-inner{min-height:96px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo-link{display:inline-flex}
+.wordmark-image{width:150px;height:38px;object-fit:contain;object-position:left center;display:block}
+.desktop-nav{display:flex;align-items:center;gap:clamp(18px,2vw,30px);font-size:15px}
+.text-link,.site-footer a{position:relative}
+.text-link::after,.site-footer a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform 180ms ease}
+.text-link:hover::after,.site-footer a:hover::after{transform:scaleX(1)}
+.button{display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:2px;padding:14px 23px;min-height:50px;font-size:15px;font-weight:500;line-height:1.3;text-align:center}
+.button:hover{text-decoration:underline;text-underline-offset:4px}
+.button-ink{background:var(--ink);color:var(--paper)}
+.desktop-nav .button{padding:12px 18px;min-height:44px}
+.button-signal{background:var(--signal);color:var(--ink)}
+.button-outline{border-color:var(--mint);color:var(--paper)}
+.menu-toggle{display:none;width:44px;height:44px;border:1px solid var(--rule);background:none;padding:12px}
+.menu-toggle span{display:block;height:1px;background:var(--ink);margin:5px 0}
+.mobile-menu{background:var(--paper);color:var(--ink);position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:24px;margin:0}
+.mobile-menu:not([open]){display:none}
+.mobile-menu::backdrop{background:var(--paper)}
+.mobile-menu-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:30px;border-bottom:1px solid var(--rule)}
+.mobile-menu nav{display:flex;flex-direction:column;align-items:flex-start;gap:24px;margin-top:44px;font-size:23px}
+.close-menu span:first-child{transform:translateY(3px) rotate(45deg)}
+.close-menu span:last-child{transform:translateY(-3px) rotate(-45deg)}
+.hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px;padding-top:100px;padding-bottom:128px}
+.hero-copy{grid-column:span 7;padding-right:35px;animation:hero-enter 400ms ease-out both}
+.hero-label,.section-marker,.small-label{font-family:var(--font-mono);font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.08em}
+.hero-label{max-width:48ch;line-height:1.7;margin-bottom:30px}
+.hero h1{font-size:clamp(2.75rem,6vw,5.25rem);line-height:1.05;max-width:13.5ch}
+.hero-description{margin-top:30px;font-size:18px;line-height:1.55;max-width:49ch;color:var(--ink-2)}
+.action-row{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.hero-actions{margin-top:36px;gap:24px}
+.secondary-link{font-size:15px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--rule);transition:text-decoration-color 180ms}
+.secondary-link:hover{text-decoration-color:var(--ink)}
+.secondary-link span{margin-left:6px}
+.headroom-figure{grid-column:span 5;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);align-self:start;margin-top:1px}
+.figure-caption{font-family:var(--font-mono);font-size:12px;line-height:1.7;padding:18px 0 22px;max-width:49ch}
+.figure-row{padding:18px 0 17px;border-top:1px solid var(--rule);display:flex;flex-direction:column-reverse;gap:6px}
+.figure-row dd{font-family:var(--font-mono);font-size:clamp(2rem,3.25vw,3rem);line-height:1.15;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.figure-unit{font-size:.6em;letter-spacing:-.035em}
+.figure-row dt{font-size:14px;color:var(--ink-2)}
+.bar-block{margin-top:23px;position:relative;--used:79.36%}
+.headroom-bar{display:block;width:100%;height:14px;transform-origin:left}
+.entered .headroom-bar{animation:rule-enter 700ms ease-out both}
+.bar-used{fill:var(--ink)}
+.bar-unused{fill:var(--mint)}
+.hatch-line{stroke:var(--ink);stroke-opacity:.35;stroke-width:1;fill:none}
+.bar-marker{width:2px;height:22px;background:var(--signal);position:absolute;left:var(--used);top:-4px}
+.bar-axis{position:relative;display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10px;margin-top:12px}
+.peak-axis{position:absolute;left:var(--used);transform:translateX(-100%)}
+.figure-footnote{font-family:var(--font-mono);color:var(--ink-2);font-size:12px;line-height:1.7;margin-top:26px;padding-bottom:21px}
+.record-section{position:relative;padding:120px 0 128px}
+.record-section::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:var(--rule);transform-origin:left}
+.record-section.entered::before{animation:rule-enter 700ms ease-out both}
+.record-layout{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:28px}
+.section-marker{grid-column:span 3;padding-top:8px}
+.section-content{grid-column:span 9;min-width:0}
+.section-content>h2{max-width:22ch}
+.section-intro{margin-top:24px;color:var(--ink-2);max-width:62ch;font-size:18px}
+.question-ledger{margin-top:46px}
+.question-row{display:grid;grid-template-columns:30px 1.3fr .8fr 1.45fr;column-gap:24px;padding:32px 0;border-top:1px solid var(--rule);align-items:start}
+.question-row:last-child{border-bottom:1px solid var(--rule)}
+.question-index,.reference-index{font-family:var(--font-mono);font-size:12px;padding-top:4px}
+.question-row h3{font-size:28px;line-height:1.12}
+.small-label{display:block;color:var(--ink-2)}
+.question-audience p{font-family:var(--font-mono);font-size:12px;line-height:1.7;margin-top:9px}
+.question-answer{font-family:var(--font-mono);font-size:12px;line-height:1.8;color:var(--ink-2)}
+.agent-sequence{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;padding:0;margin:52px 0 0}
+.agent-sequence li{position:relative;padding:28px 24px 0 0;border-top:1px solid var(--rule)}
+.agent-sequence li::before{content:"";width:6px;height:6px;position:absolute;left:0;top:-3px;background:var(--ink)}
+.agent-sequence h3{font-size:26px;margin-top:15px}
+.agent-sequence p{font-size:15px;color:var(--ink-2);margin-top:15px;line-height:1.6}
+.approval-statement{border-left:2px solid var(--ink);padding-left:24px;margin:52px 0 42px;font-family:var(--font-serif);font-size:26px;font-style:italic;line-height:1.25;max-width:48ch}
+.risk-board{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:44px;align-items:start;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:34px 0 30px}
+.risk-dial svg{display:block;width:100%;max-width:280px;height:auto;overflow:visible}
+.risk-dial text{font-family:var(--font-mono);font-size:9px;fill:var(--ink-2)}
+.arc{fill:none;stroke-width:15;stroke-dasharray:72;stroke-dashoffset:0;transition:stroke-dashoffset 420ms ease-out}
+.arc-1{stroke:#2E7D5B}.arc-2{stroke:var(--signal);transition-delay:160ms}.arc-3{stroke:#D9822B;transition-delay:320ms}.arc-4{stroke:#B23A2E;transition-delay:480ms}
+.motion .risk-figure:not(.entered) .arc{stroke-dashoffset:72}
+.needle{transform-origin:110px 110px;transform:rotate(0deg);transition:transform 1300ms cubic-bezier(.2,.9,.25,1.12) 650ms}
+.needle line{stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}
+.motion .risk-figure:not(.entered) .needle{transform:rotate(-90deg)}
+.hub{fill:var(--ink)}
+.risk-level{font-family:var(--font-serif);font-size:28px;letter-spacing:-.02em;line-height:1.1;margin-top:20px;display:flex;align-items:center;gap:12px}
+.risk-dot{width:12px;height:12px;border-radius:50%;background:#B23A2E;flex:none}
+.risk-count{font-family:var(--font-mono);font-size:12px;line-height:1.7;color:var(--ink-2);margin-top:10px}
+.check-ledger{list-style:none;margin:0;padding:0}
+.check-ledger li{display:grid;grid-template-columns:1.1fr 128px 1.5fr;column-gap:20px;align-items:baseline;padding:15px 0;border-top:1px solid var(--rule);transition:opacity 420ms ease-out,transform 420ms ease-out}
+.check-ledger li:first-child{border-top:0;padding-top:0}
+.motion .risk-figure:not(.entered) .check-ledger li{opacity:0;transform:translateY(6px)}
+.check-ledger li:nth-child(1){transition-delay:900ms}.check-ledger li:nth-child(2){transition-delay:1020ms}.check-ledger li:nth-child(3){transition-delay:1140ms}.check-ledger li:nth-child(4){transition-delay:1260ms}.check-ledger li:nth-child(5){transition-delay:1380ms}.check-ledger li:nth-child(6){transition-delay:1500ms}
+.check-name{font-size:15px;font-weight:500;line-height:1.4}
+.check-level{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.check-level::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--rule);flex:none}
+.level-low::before{background:#2E7D5B}.level-watch::before{background:#D9822B}.level-high::before{background:#B23A2E}.level-not{color:var(--ink-2)}
+.check-found{font-family:var(--font-mono);font-size:12px;line-height:1.7;color:var(--ink-2)}
+.agent-sequence{position:relative}
+.agent-sequence::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:100%;background:var(--ink);transform-origin:left;transition:transform 1800ms ease-in-out}
+.motion .agent-sequence:not(.entered)::before{transform:scaleX(0)}
+.agent-sequence li::before{transition:transform 260ms ease-out}
+.agent-sequence li>*{transition:opacity 420ms ease-out,transform 420ms ease-out}
+.motion .agent-sequence:not(.entered) li::before{transform:scale(0)}
+.motion .agent-sequence:not(.entered) li>*{opacity:0;transform:translateY(6px)}
+.agent-sequence li:nth-child(1)::before,.agent-sequence li:nth-child(1)>*{transition-delay:100ms}.agent-sequence li:nth-child(2)::before,.agent-sequence li:nth-child(2)>*{transition-delay:550ms}.agent-sequence li:nth-child(3)::before,.agent-sequence li:nth-child(3)>*{transition-delay:1000ms}.agent-sequence li:nth-child(4)::before,.agent-sequence li:nth-child(4)>*{transition-delay:1450ms}
+.risk-figure figcaption{font-family:var(--font-mono);font-size:12px;color:var(--ink-2);margin-top:13px}
+.reference-list{display:grid;grid-template-columns:1fr 1fr;list-style:none;padding:0;margin:45px 0 0;column-gap:36px}
+.reference-list li{display:grid;grid-template-columns:30px 1fr;gap:14px;padding:25px 0 28px;border-top:1px solid var(--rule)}
+.reference-list h3{font-family:var(--font-sans);font-size:16px;line-height:1.5;letter-spacing:0;font-weight:500}
+.reference-list p{font-size:15px;line-height:1.6;margin-top:9px;color:var(--ink-2)}
+.alternate-section{background:var(--paper-2)}
+.founder-letter{max-width:58ch}
+.founder-letter h2{max-width:22ch}
+.founder-letter>p{margin-top:27px;font-size:18px;color:var(--ink-2)}
+.founder-letter .founder-signature{font-family:var(--font-mono);font-size:12px;margin-top:40px;color:var(--ink)}
+.closing-band{background:var(--forest);color:var(--paper)}
+.closing-section{padding-top:120px;padding-bottom:112px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px}
+.closing-content{grid-column:4 / 13}
+.closing-section h2{font-size:clamp(2.75rem,4.5vw,4.25rem);max-width:22ch}
+.closing-section .action-row{margin-top:36px}
+.closing-band :focus-visible{outline-color:var(--mint)}
+.site-footer{border-top:1px solid var(--mint)}
+.footer-inner{display:flex;flex-wrap:wrap;align-items:center;gap:18px;padding-block:32px;font-family:var(--font-mono);font-size:12px}
+@keyframes hero-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes rule-enter{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (min-width:1440px){.hero{column-gap:40px}.hero-copy{padding-right:48px}}
+@media (max-width:1099px){
+.desktop-nav{display:none}.menu-toggle{display:block}
+.hero{gap:30px}.hero-copy{padding-right:0}
+.hero-actions{align-items:flex-start;flex-direction:column;gap:22px}
+.question-row{grid-template-columns:28px 1.1fr 1fr;gap:20px}
+.question-audience{grid-column:2;grid-row:2}.question-answer{grid-column:3;grid-row:1 / 3}
+.record-layout{grid-template-columns:2fr 7fr}.section-marker,.section-content{grid-column:span 1}
+}
+@media (max-width:767px){
+.page-width{width:calc(100% - 40px)}
+.header-inner{min-height:80px}
+.hero{grid-template-columns:1fr;padding-top:62px;padding-bottom:72px;gap:54px}
+.hero-copy,.headroom-figure{grid-column:1}
+.hero h1{font-size:clamp(2.75rem,8.7vw,4rem);max-width:14ch}
+.hero-label{font-size:10px;max-width:42ch;margin-bottom:25px}
+.hero-description{font-size:17px;margin-top:24px}
+.hero-actions{margin-top:28px}
+.figure-row dd{font-size:38px}
+.figure-row{padding-block:21px}
+.figure-caption{font-size:11px}
+.record-section{padding:72px 0}
+.record-layout{display:block}
+.section-marker{padding-top:0;margin-bottom:30px}
+h2{font-size:36px}
+.section-intro{font-size:17px;margin-top:22px}
+.question-ledger{margin-top:34px}
+.question-row{grid-template-columns:30px 1fr;gap:16px;padding:27px 0}
+.question-audience{grid-column:2;grid-row:auto}
+.question-answer{grid-column:2;grid-row:auto;font-size:13px}
+.agent-sequence{display:block;margin-top:38px;border-left:1px solid var(--rule)}
+.agent-sequence li{border-top:0;padding:0 0 34px 27px}
+.agent-sequence li:last-child{padding-bottom:0}
+.agent-sequence li::before{left:-3.5px;top:6px}
+.agent-sequence h3{margin-top:10px}
+.agent-sequence p{margin-top:10px;font-size:17px;max-width:45ch}
+.approval-statement{font-size:24px;margin:40px 0 34px;padding-left:20px}
+.agent-sequence::before{display:none}
+.risk-board{grid-template-columns:1fr;gap:28px;padding:26px 0}
+.check-ledger li{grid-template-columns:1fr auto;row-gap:6px}
+.check-found{grid-column:1 / -1}
+.reference-list{grid-template-columns:1fr;margin-top:34px}
+.reference-list li{padding-block:24px}
+.founder-letter>p{font-size:17px}
+.founder-letter .founder-signature{line-height:1.8}
+.closing-section{display:block;padding:72px 0}
+.closing-section h2{font-size:42px}
+.closing-section .action-row{align-items:flex-start;gap:16px}
+.footer-inner{gap:12px;font-size:11px;padding-block:28px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="page-width header-inner">
+    <a href="#" class="logo-link" aria-label="bramiqai"><img class="wordmark-image" src="logo.svg" alt="bramiqai"></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a class="text-link" href="#questions">What it answers</a><a class="text-link" href="#agents">Agents</a><a class="text-link" href="#sources">Sources</a><a class="text-link" href="https://app.bramiqai.com/guide">Free guide</a><a class="text-link" href="https://app.bramiqai.com/facilities">Look up a data center</a><a class="text-link" href="https://app.bramiqai.com/login">Sign in</a>
+      <a class="button button-ink" href="https://app.bramiqai.com/login?create=1">Create account</a>
+    </nav>
+    <button type="button" class="menu-toggle" id="menu-open" aria-label="Open menu" aria-haspopup="dialog"><span></span><span></span></button>
+  </div>
+  <dialog class="mobile-menu" id="menu" aria-label="Navigation menu">
+    <div class="mobile-menu-top"><img class="wordmark-image" src="logo.svg" alt="bramiqai"><button type="button" class="menu-toggle close-menu" id="menu-close" aria-label="Close menu"><span></span><span></span></button></div>
+    <nav aria-label="Mobile navigation"><a href="#questions">What it answers</a><a href="#agents">Agents</a><a href="#sources">Sources</a><a href="https://app.bramiqai.com/guide">Free guide</a><a href="https://app.bramiqai.com/facilities">Look up a data center</a><a href="https://app.bramiqai.com/login">Sign in</a><a class="button button-ink" href="https://app.bramiqai.com/login?create=1">Create account</a></nav>
+  </dialog>
+</header>
+<main>
+<section class="hero page-width" aria-labelledby="hero-heading">
+  <div class="hero-copy">
+    <p class="hero-label">For the people who rent, build, connect and report on data centers</p>
+    <h1 id="hero-heading">Know what your power can do. Prove it to everyone who asks.</h1>
+    <p class="hero-description">BramiqAI reads the power files, GPU logs and contract terms a data center already has, and turns them into figures other people can check.</p>
+    <div class="action-row hero-actions"><a class="button button-signal" href="https://app.bramiqai.com/try">Try it with your own file</a><a class="secondary-link" href="https://app.bramiqai.com/facilities">Look up a data center <span aria-hidden="true">↗</span></a></div>
+  </div>
+  <figure class="headroom-figure" data-enter>
+    <figcaption class="figure-caption">Fig. 1. Headroom. Perlmutter system power, 2023. A public demonstration file.</figcaption>
+    <dl class="headroom-values">
+      <div class="figure-row"><dt>Example contract limit</dt><dd><span aria-hidden="true"><span data-count="7500">7,500</span><span class="figure-unit"> kW</span></span><span class="sr-only">7,500 kW</span></dd></div>
+      <div class="figure-row"><dt>Highest draw of the year, June 6</dt><dd><span aria-hidden="true"><span data-count="5952">5,952</span><span class="figure-unit"> kW</span></span><span class="sr-only">5,952 kW</span></dd></div>
+      <div class="figure-row"><dt>Paid for and never drawn</dt><dd><span aria-hidden="true"><span data-count="1548">1,548</span><span class="figure-unit"> kW</span></span><span class="sr-only">1,548 kW</span></dd></div>
+    </dl>
+    <div class="bar-block">
+      <svg class="headroom-bar" viewBox="0 0 7500 14" preserveAspectRatio="none" role="img" aria-label="5,952 kW drawn of 7,500 kW. 79.36% drawn, 20.64% unused">
+        <defs><pattern id="unused-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="scale(16 1)"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" class="hatch-line"/></pattern></defs>
+        <rect width="5952" height="14" class="bar-used"/><rect x="5952" width="1548" height="14" class="bar-unused"/><rect x="5952" width="1548" height="14" fill="url(#unused-hatch)"/>
+      </svg>
+      <span class="bar-marker" aria-hidden="true"></span>
+      <div class="bar-axis" aria-hidden="true"><span>0</span><span class="peak-axis">5,952</span><span>7,500 kW</span></div>
+    </div>
+    <p class="figure-footnote">Figures computed by BramiqAI from the Perlmutter system power dataset, 499,205 readings, published by Lawrence Livermore National Laboratory under CC BY 4.0. No reading is altered or filled in. The contract line is an example, not Perlmutter's contract.</p>
+  </figure>
+</section>
+
+<section id="questions" class="record-section" data-enter aria-labelledby="questions-heading"><div class="page-width record-layout"><div class="section-marker">01 / Questions</div><div class="section-content">
+  <h2 id="questions-heading">Three questions every data center gets asked</h2>
+  <p class="section-intro">Landlords, power companies and states now ask for evidence. Each answer comes from the site's own readings, with the working shown.</p>
+  <div class="question-ledger">
+    <article class="question-row" aria-labelledby="question-Q1"><span class="question-index">Q1</span><h3 id="question-Q1">Am I paying for power I never use?</h3><div class="question-audience"><span class="small-label">Asked by</span><p>Tenants and operators</p></div><p class="question-answer">Peak and mean draw against the contract, a forecast of the peak, the minimum bill floor, and what the unused part costs at your rate.</p></article>
+    <article class="question-row" aria-labelledby="question-Q2"><span class="question-index">Q2</span><h3 id="question-Q2">Will the site stay connected when the grid has a problem?</h3><div class="question-audience"><span class="small-label">Asked by</span><p>Engineers connecting large sites</p></div><p class="question-answer">A recorded grid event read against the published ride-through table, beside what the site's model predicted.</p></article>
+    <article class="question-row" aria-labelledby="question-Q3"><span class="question-index">Q3</span><h3 id="question-Q3">Have we reported what the law requires?</h3><div class="question-audience"><span class="small-label">Asked by</span><p>Compliance and sustainability leads</p></div><p class="question-answer">The reporting rules of 42 states and the federal law signed on December 3, 2026, with energy and water drafts prepared from the meter file.</p></article>
+  </div>
+</div></div></section>
+
+<section id="agents" class="record-section" data-enter aria-labelledby="agents-heading"><div class="page-width record-layout"><div class="section-marker">02 / Agents</div><div class="section-content">
+  <h2 id="agents-heading">Four agents work through a site in order</h2>
+  <ol class="agent-sequence" data-enter>
+    <li><span class="small-label">Step 1</span><h3>Watcher</h3><p>Reads the power file and GPU readings and flags problems in the file.</p></li>
+    <li><span class="small-label">Step 2</span><h3>Forecaster</h3><p>Projects the peak forward and finds the quiet hours of the day.</p></li>
+    <li><span class="small-label">Step 3</span><h3>Planner</h3><p>Lists the actions worth taking and the kilowatts each one frees.</p></li>
+    <li><span class="small-label">Step 4</span><h3>Enforcer</h3><p>Records who approved each action and what the power file showed before and after.</p></li>
+  </ol>
+  <blockquote class="approval-statement">A person approves and carries out every action. BramiqAI sends nothing to equipment.</blockquote>
+  <figure class="risk-figure" data-enter>
+    <div class="risk-board">
+      <div class="risk-dial">
+        <svg viewBox="0 0 220 128" role="img" aria-label="Risk meter reading High, with the needle at the middle of the dial">
+          <path d="M20 110 A90 90 0 0 1 46.4 46.4" class="arc arc-1"/><path d="M46.4 46.4 A90 90 0 0 1 110 20" class="arc arc-2"/><path d="M110 20 A90 90 0 0 1 173.6 46.4" class="arc arc-3"/><path d="M173.6 46.4 A90 90 0 0 1 200 110" class="arc arc-4"/>
+          <g class="needle"><line x1="110" y1="110" x2="110" y2="34"/></g><circle cx="110" cy="110" r="5.5" class="hub"/>
+          <text x="20" y="126" text-anchor="middle">Low</text><text x="200" y="126" text-anchor="middle">High</text>
+        </svg>
+        <p class="risk-level"><span class="risk-dot"></span>Risk level High</p>
+        <p class="risk-count">2 high, 1 watch and 2 low across 5 checks. 1 not assessed.</p>
+      </div>
+      <ol class="check-ledger"><li><span class="check-name">Peak against the usable limit</span><span class="check-level level-low">Low</span><span class="check-found">Peak draw of 690 kW is 34.5% of the usable limit of 2,000 kW.</span></li><li><span class="check-name">Forecast peak against the usable limit</span><span class="check-level level-low">Low</span><span class="check-found">The forecast peak of 1,590 kW in 90 days is 79.5% of the usable limit.</span></li><li><span class="check-name">Draw against the minimum bill floor</span><span class="check-level level-high">High</span><span class="check-found">Mean draw is 312 kW and peak draw is 690 kW against a floor of 1,250 kW.</span></li><li><span class="check-name">Power file</span><span class="check-level level-high">High</span><span class="check-found">The file holds 1.7% of the readings expected in the period.</span></li><li><span class="check-name">Renewal date</span><span class="check-level level-watch">Watch</span><span class="check-found">The renewal date entered is 46 days away.</span></li><li><span class="check-name">GPU temperature</span><span class="check-level level-not">Not assessed</span><span class="check-found">No GPU readings are held for this period.</span></li></ol>
+    </div>
+    <figcaption>Fig. 2. The risk meter on the Agents screen, from a run on a test file. Each check is set against a threshold shown in the app.</figcaption>
+  </figure>
+</div></div></section>
+
+<section id="sources" class="record-section" data-enter aria-labelledby="sources-heading"><div class="page-width record-layout"><div class="section-marker">03 / Sources</div><div class="section-content">
+  <h2 id="sources-heading">Where the figures come from</h2>
+  <p class="section-intro">The public record and the demonstrations run on open data, so every figure can be traced to its source.</p>
+  <ol class="reference-list">
+    <li><span class="reference-index">[1]</span><div><h3>IM3 Open Source Data Center Atlas</h3><p>Locations of existing U.S. data centers from Pacific Northwest National Laboratory.</p></div></li>
+    <li><span class="reference-index">[2]</span><div><h3>U.S. Energy Information Administration</h3><p>Hourly generation by energy source for each grid region.</p></div></li>
+    <li><span class="reference-index">[3]</span><div><h3>Perlmutter system power, 2023</h3><p>Whole-system power every 60 seconds from the supercomputer at NERSC.</p></div></li>
+    <li><span class="reference-index">[4]</span><div><h3>Lassen job energy, 2018 to 2020</h3><p>Node and GPU energy for each job at Lawrence Livermore National Laboratory.</p></div></li>
+    <li><span class="reference-index">[5]</span><div><h3>National Weather Service, ERCOT and U.S. EPA eGRID</h3><p>Weather observations, grid prices and emissions rates.</p></div></li>
+    <li><span class="reference-index">[6]</span><div><h3>Published rules and recognized methods</h3><p>ERCOT's ride-through table, and state and federal reporting rules read against bill text.</p></div></li>
+  </ol>
+</div></div></section>
+
+<section id="founder" class="record-section alternate-section" data-enter aria-labelledby="founder-heading"><div class="page-width record-layout"><div class="section-marker">04 / Founder note</div><div class="section-content"><div class="founder-letter">
+  <h2 id="founder-heading">I trained as an environmental scientist. I want the evidence before the claim.</h2>
+  <p>A data center's power, water and energy figures are often estimates passed along as facts. The people deciding on contracts, grid connections and permits deserve figures they can check.</p>
+  <p>BramiqAI is early. It runs today, and anyone can create an account and try it on their own data. Some parts have not yet been tried on data from a working site, and each screen says so where that is true.</p>
+  <p class="founder-signature">Ayobami Adegbite, PhD. Founder, BramiqAI</p>
+</div></div></div></section>
+</main>
+<div class="closing-band">
+  <section class="closing-section page-width" aria-labelledby="closing-heading"><div class="closing-content"><h2 id="closing-heading">Try it on your own data, or look up a site near you.</h2><div class="action-row"><a class="button button-signal" href="https://app.bramiqai.com/login?create=1">Create account</a><a class="button button-outline" href="https://app.bramiqai.com/facilities">Look up a data center</a></div></div></section>
+  <footer class="site-footer"><div class="page-width footer-inner"><span>BramiqAI</span><span aria-hidden="true">·</span><a href="mailto:info@bramiqai.com">info@bramiqai.com</a><span aria-hidden="true">·</span><a href="https://app.bramiqai.com/guide">Power contract guide</a><span aria-hidden="true">·</span><a href="https://app.bramiqai.com/security">Security</a><span aria-hidden="true">·</span><a href="https://app.bramiqai.com/terms">Terms</a><span aria-hidden="true">·</span><a href="https://app.bramiqai.com/privacy">Privacy</a></div></footer>
+</div>
+<script>
+(function () {
+  document.documentElement.classList.add("motion");
+  var menu = document.getElementById("menu"), wide = window.matchMedia("(min-width: 1100px)");
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.getElementById("menu-open").addEventListener("click", function () { menu.showModal(); document.body.style.overflow = "hidden"; });
+  document.getElementById("menu-close").addEventListener("click", function () { menu.close(); });
+  menu.addEventListener("close", function () { document.body.style.overflow = ""; });
+  menu.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { menu.close(); }); });
+  wide.addEventListener("change", function () { if (wide.matches && menu.open) menu.close(); });
+  function count(el) {
+    var target = Number(el.dataset.count), start = performance.now();
+    (function tick(now) {
+      var p = Math.min((now - start) / 700, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))).toLocaleString("en-US");
+      if (p < 1) requestAnimationFrame(tick);
+    })(start);
+  }
+  function enter(el) { el.classList.add("entered"); if (!still) el.querySelectorAll("[data-count]").forEach(count); }
+  var marked = document.querySelectorAll("[data-enter]");
+  if (!("IntersectionObserver" in window)) { marked.forEach(enter); return; }
+  var seen = new IntersectionObserver(function (entries) { entries.forEach(function (e) { if (e.isIntersecting) { enter(e.target); seen.unobserve(e.target); } }); }, { threshold: 0.15 });
+  marked.forEach(function (el) { seen.observe(el); });
+})();
+</script>
+</body>
+</html>
