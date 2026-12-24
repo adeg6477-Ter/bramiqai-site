@@ -219,6 +219,13 @@ h2{font-size:36px}
 [data-theme="light"] .closing-band{background:var(--ink);color:#fff;border:0}
 [data-theme="light"] .closing-band .button-outline{border-color:rgb(255 255 255 / 55%);color:#fff}
 [data-theme="light"] .closing-band h2,[data-theme="light"] .closing-band p{color:#fff}
+.partner-ways{list-style:none;margin:30px 0 0;padding:0;max-width:62ch}
+.partner-ways li{padding:16px 0;border-top:1px solid var(--rule)}
+.partner-ways li:last-child{border-bottom:1px solid var(--rule)}
+.partner-ways b{display:block;font-weight:500;color:var(--ink);margin-bottom:4px}
+.partner-ways span{color:var(--ink-2);font-size:16px}
+.desktop-nav a,.desktop-nav button{white-space:nowrap}
+@media (max-width:1240px){.desktop-nav{gap:16px;font-size:14px}}
 </style>
 <script>
 (function(){var k="bramiq-look",l="dark";try{var q=new URLSearchParams(location.search),a=q.get("look");if(a==="light"||a==="dark"){l=a;try{localStorage.setItem(k,l)}catch(e){}q.delete("look");var r=q.toString();history.replaceState(null,"",location.pathname+(r?"?"+r:"")+location.hash)}else{var s=null;try{s=localStorage.getItem(k)}catch(e){}if(s==="light"||s==="dark")l=s}}catch(e){}document.documentElement.setAttribute("data-theme",l);window.__look=l})();
@@ -229,7 +236,7 @@ h2{font-size:36px}
   <div class="page-width header-inner">
     <a href="/" class="logo-link" aria-label="bramiqai"><img class="wordmark-image" src="logo.svg" alt="bramiqai"></a>
     <nav class="desktop-nav" aria-label="Main navigation">
-      <a class="text-link" href="#questions">What it answers</a><a class="text-link" href="#agents">Agents</a><a class="text-link" href="#sources">Sources</a><a class="text-link" href="https://app.bramiqai.com/guide">Free guide</a><a class="text-link" href="https://app.bramiqai.com/facilities">Look up a data center</a><a class="text-link" href="https://app.bramiqai.com/login">Sign in</a>
+      <a class="text-link" href="#questions">What it answers</a><a class="text-link" href="#agents">Agents</a><a class="text-link" href="#sources">Sources</a><a class="text-link" href="https://app.bramiqai.com/guide">Free guide</a><a class="text-link" href="https://app.bramiqai.com/pricing">Pricing</a><a class="text-link" href="#partners">Partners</a><a class="text-link" href="https://app.bramiqai.com/login">Sign in</a>
       <a class="button button-ink" href="https://app.bramiqai.com/login?create=1">Create account</a>
       <button type="button" class="look-switch" data-look></button>
     </nav>
@@ -237,7 +244,7 @@ h2{font-size:36px}
   </div>
   <dialog class="mobile-menu" id="menu" aria-label="Navigation menu">
     <div class="mobile-menu-top"><img class="wordmark-image" src="logo.svg" alt="bramiqai"><button type="button" class="menu-toggle close-menu" id="menu-close" aria-label="Close menu"><span></span><span></span></button></div>
-    <nav aria-label="Mobile navigation"><a href="#questions">What it answers</a><a href="#agents">Agents</a><a href="#sources">Sources</a><a href="https://app.bramiqai.com/guide">Free guide</a><a href="https://app.bramiqai.com/facilities">Look up a data center</a><a href="https://app.bramiqai.com/login">Sign in</a><a class="button button-ink" href="https://app.bramiqai.com/login?create=1">Create account</a><button type="button" class="look-switch" data-look></button></nav>
+    <nav aria-label="Mobile navigation"><a href="#questions">What it answers</a><a href="#agents">Agents</a><a href="#sources">Sources</a><a href="https://app.bramiqai.com/guide">Free guide</a><a href="https://app.bramiqai.com/pricing">Pricing</a><a href="#partners">Partners</a><a href="https://app.bramiqai.com/facilities">Look up a data center</a><a href="https://app.bramiqai.com/login">Sign in</a><a class="button button-ink" href="https://app.bramiqai.com/login?create=1">Create account</a><button type="button" class="look-switch" data-look></button></nav>
   </dialog>
 </header>
 <main>
@@ -319,13 +326,22 @@ h2{font-size:36px}
 <section id="founder" class="record-section alternate-section" data-enter aria-labelledby="founder-heading"><div class="page-width record-layout"><div class="section-marker">04 / Founder note</div><div class="section-content"><div class="founder-letter">
   <h2 id="founder-heading">I trained as an environmental scientist. I want the evidence before the claim.</h2>
   <p>A data center's power, water and energy figures are often estimates passed along as facts. The people deciding on contracts, grid connections and permits deserve figures they can check.</p>
-  <p>BramiqAI is early. It runs today, and anyone can create an account and try it on their own data. Some parts have not yet been tried on data from a working site, and each screen says so where that is true.</p>
+  <p>BramiqAI is early. It runs today, and anyone can try it on their own power file without an account. Some parts have not yet been tried on data from a working site, and each screen says so where that is true.</p>
   <p class="founder-signature">Ayobami Adegbite, PhD. Founder, BramiqAI</p>
+</div></div></div></section>
+<section id="partners" class="record-section" data-enter aria-labelledby="partners-heading"><div class="page-width record-layout"><div class="section-marker">05 / Partners</div><div class="section-content"><div class="founder-letter">
+  <h2 id="partners-heading">Work with us on your sites, your customers or your research.</h2>
+  <ul class="partner-ways">
+    <li><b>Run it on your own data</b><span>A pilot on one site, with your power file and your contract terms.</span></li>
+    <li><b>Bring it to your customers</b><span>For colocation providers, equipment makers and advisors whose customers ask what their power can do.</span></li>
+    <li><b>Research and public data</b><span>For utilities, public bodies and researchers working on large loads.</span></li>
+  </ul>
+  <div class="action-row" style="margin-top:34px"><a class="button button-signal" href="https://app.bramiqai.com/partners">Fill in the partner form</a><a class="text-link" href="https://app.bramiqai.com/pricing">See pricing</a></div>
 </div></div></div></section>
 </main>
 <div class="closing-band">
   <section class="closing-section page-width" aria-labelledby="closing-heading"><div class="closing-content"><h2 id="closing-heading">Try it on your own data, or look up a site near you.</h2><div class="action-row"><a class="button button-signal" href="https://app.bramiqai.com/login?create=1">Create account</a><a class="button button-outline" href="https://app.bramiqai.com/facilities">Look up a data center</a></div></div></section>
-  <footer class="site-footer"><div class="page-width footer-inner"><span>BramiqAI</span><span aria-hidden="true">·</span><a href="mailto:info@bramiqai.com">info@bramiqai.com</a><span aria-hidden="true">·</span><a href="https://app.bramiqai.com/guide">Power contract guide</a><span aria-hidden="true">·</span><a href="https://app.bramiqai.com/security">Security</a><span aria-hidden="true">·</span><a href="https://app.bramiqai.com/terms">Terms</a><span aria-hidden="true">·</span><a href="https://app.bramiqai.com/privacy">Privacy</a></div></footer>
+  <footer class="site-footer"><div class="page-width footer-inner"><span>BramiqAI</span><span aria-hidden="true">·</span><a href="mailto:info@bramiqai.com">info@bramiqai.com</a><span aria-hidden="true">·</span><a href="https://app.bramiqai.com/pricing">Pricing</a><span aria-hidden="true">·</span><a href="https://app.bramiqai.com/partners">Partner with us</a><span aria-hidden="true">·</span><a href="https://app.bramiqai.com/guide">Power contract guide</a><span aria-hidden="true">·</span><a href="https://app.bramiqai.com/security">Security</a><span aria-hidden="true">·</span><a href="https://app.bramiqai.com/terms">Terms</a><span aria-hidden="true">·</span><a href="https://app.bramiqai.com/privacy">Privacy</a></div></footer>
 </div>
 <script>
 (function () {
