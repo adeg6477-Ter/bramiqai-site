@@ -72,7 +72,18 @@ dialog nav .btn{margin-top:14px}
 .hero-top{display:grid;grid-template-columns:1.25fr 1fr;gap:30px 72px;align-items:end}
 .hero-top p{font-size:19px}
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:26px}
-.year{margin-top:30px}
+.year{margin:0;min-width:0}
+.story{display:grid;grid-template-columns:minmax(290px,.62fr) 1.38fr;gap:64px;padding-bottom:30px;scroll-margin-top:10px}
+.stick{position:sticky;top:max(24px,calc(50vh - 280px))}
+.step{min-height:78vh;display:flex;flex-direction:column;justify-content:center;opacity:.38;transition:opacity .35s}
+.step:first-child{min-height:62vh}.step.on,.step:focus-within{opacity:1}
+.step p{margin-top:12px}.step b{font-weight:600}
+.limit,.unused{transition:top .7s cubic-bezier(.3,.8,.3,1),height .7s cubic-bezier(.3,.8,.3,1),opacity .4s}.over{transition:clip-path .7s cubic-bezier(.3,.8,.3,1)}
+.held .limit,.held .unused,.held .over{transition:none}
+.no-limit .limit{opacity:0;pointer-events:none}.no-limit .unused{opacity:0}.no-limit .over{visibility:hidden}
+.peak{position:absolute;opacity:0;transition:opacity .4s;pointer-events:none;background:var(--paper);padding:1px 7px;border-radius:3px;font-size:15px;white-space:nowrap}.peak b{font-weight:600}.show-peak .peak{opacity:1}
+.dot2{position:absolute;width:11px;height:11px;border-radius:50%;background:var(--signal);transform:translate(-50%,-50%);opacity:0;transition:opacity .4s}.show-peak .dot2{opacity:1}
+.who{margin-top:22px}.who>div{display:grid;grid-template-columns:.7fr 1.3fr;gap:6px 48px;padding:20px 0;border-top:1px solid var(--rule)}.who dt{font-weight:600;font-size:1.15rem;line-height:1.4}
 .year figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px;font-size:15.5px;margin-bottom:14px}
 .plot{position:relative;height:360px;cursor:crosshair;touch-action:pan-y;border-bottom:1px solid var(--ink)}
 [data-theme="light"] .plot{background-image:linear-gradient(to right,#E9EAED 1px,transparent 1px),linear-gradient(to bottom,#E9EAED 1px,transparent 1px);background-size:calc(100%/24) 42.5px}
@@ -88,12 +99,12 @@ dialog nav .btn{margin-top:14px}
 .mark{position:absolute;top:0;bottom:0;width:1px;background:var(--soft);pointer-events:none}
 .tipbox,.bq-tip{position:absolute;z-index:5;pointer-events:none;background:var(--paper);border:1px solid var(--soft);border-radius:4px;padding:10px 14px;font-size:15px;line-height:1.5;box-shadow:0 6px 20px rgb(0 0 0 / 16%);white-space:nowrap}
 .tipbox b,.bq-tip b{font-weight:600;font-variant-numeric:tabular-nums}.tipbox .soft{display:block}
-.calc{display:grid;grid-template-columns:240px 190px 1fr;gap:16px 36px;align-items:center;margin-top:22px}
+.calc{display:grid;grid-template-columns:1fr 130px;gap:14px 22px;align-items:end;margin-top:20px}
 .calc label{font-size:15px;color:var(--soft);display:grid;gap:6px}
 .calc input{font:inherit;font-size:17px;color:var(--ink);accent-color:var(--signal)}
 .calc input[type=number]{background:var(--paper);border:1px solid var(--soft);border-radius:4px;padding:7px 10px;width:100%}
 .calc input[type=range]{width:100%;height:32px;margin:0;cursor:pointer}
-.calc p{font-size:19px;line-height:1.45}.calc b{font-weight:600}
+.calc p{grid-column:1/-1;font-size:18px;line-height:1.5;margin:0;min-height:5.6em}.calc b{font-weight:600}
 .tag{position:absolute;font-size:15px;line-height:1.35}
 .tag b{font-weight:500}
 .narrow{display:none}
@@ -123,8 +134,8 @@ section.s{padding:44px 0 28px}
 .foot a{text-decoration:none}.foot a:hover{text-decoration:underline}
 .look{background:none;border:0;color:var(--soft);padding:0;text-align:left;font-size:15.5px}
 .look:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
-@media (max-width:1040px){.nav{display:none}.menu-btn{display:block}.hero-top,.two{grid-template-columns:minmax(0,1fr);gap:28px}.shot{margin-right:0}.calc{grid-template-columns:1fr 1fr}.calc p{grid-column:1/-1}.run{grid-template-columns:1fr}}
-@media (max-width:720px){.wrap{width:calc(100% - 40px)}body{font-size:16.5px}.hero{padding:48px 0 56px}.year{margin-top:48px}.plot{height:260px}.plot path{stroke-width:1}.tag{font-size:13.5px}.months{font-size:12px}.months span:nth-child(even){display:none}section.s{padding:34px 0 18px}.run{padding:24px 20px}.check-ledger li{grid-template-columns:1fr auto}.check-ledger .fd{grid-column:1/-1}.gap,.wide{display:none!important}.narrow{display:inline}}
+@media (max-width:1040px){.nav{display:none}.menu-btn{display:block}.hero-top,.two{grid-template-columns:minmax(0,1fr);gap:28px}.shot{margin-right:0}.story{grid-template-columns:minmax(0,1fr);gap:0}.year{order:-1;position:sticky;top:0;z-index:4;background:var(--paper);padding:14px 0 6px;border-bottom:1px solid var(--rule)}.stick{position:static}.year .src{display:none}.step{min-height:62vh}.who>div{grid-template-columns:1fr}.run{grid-template-columns:1fr}}
+@media (max-width:720px){.wrap{width:calc(100% - 40px)}body{font-size:16.5px}.hero{padding:48px 0 56px}.year{margin-top:48px}.plot{height:210px}.plot path{stroke-width:1}.tag{font-size:13.5px}.months{font-size:12px}.months span:nth-child(even){display:none}section.s{padding:34px 0 18px}.run{padding:24px 20px}.check-ledger li{grid-template-columns:1fr auto}.check-ledger .fd{grid-column:1/-1}.gap,.wide{display:none!important}.narrow{display:inline}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <script>
@@ -147,56 +158,58 @@ section.s{padding:44px 0 28px}
 <section class="hero wrap" aria-labelledby="hero-heading">
   <div class="hero-top">
     <h1 id="hero-heading">See how much of your data center's power you actually use</h1>
-    <div><p>Upload a power file and enter a few contract terms. We'll show you how close you get to your limit, what the unused part costs and where the numbers came from.</p>
-    <div class="acts"><a class="btn" href="https://app.bramiqai.com/try">Try it with your own file</a></div></div>
+    <div><p>Here is one real site and one real year. Follow it down the page, then try it with your own file.</p>
+    <div class="acts"><a class="btn" href="https://app.bramiqai.com/try">Try it with your own file</a><a href="#story">Follow the year</a></div></div>
   </div>
-  <figure class="year" id="year">
-    <figcaption><span>One year of power at the Perlmutter supercomputer, with an example contract</span><span class="soft">Drag the line to change the contract</span></figcaption>
+</section>
+
+<section id="story" class="wrap story" aria-label="One year of power at one site">
+  <div class="steps">
+    <div class="step" data-step="1"><h2>Start with the readings</h2><p>This is the power drawn by the Perlmutter supercomputer in 2023. Each bar is one day, from its lowest reading to its highest. The gap in June is a stretch with no readings.</p></div>
+    <div class="step" data-step="2"><h2>Find the busiest day</h2><p>On June 6 it reached <b>5,952 kW</b>, the highest reading of the year. Only six days went above 5,000 kW.</p></div>
+    <div class="step" data-step="3"><h2>Set it against a contract</h2><p>Say the site had reserved 7,500 kW. The shaded part was paid for and never drawn. At $150 per kW a month, that comes to <b>$232,200 every month</b>.</p></div>
+    <div class="step" data-step="4"><h2>See what a smaller one does</h2><p>Reserve 4,100 kW and the site runs over on <b>26 days</b>, shown in red. The right number sits somewhere in between, and you need the readings to find it.</p></div>
+    <div class="step" data-step="5"><h2>Now move the line yourself</h2><p>Drag it on the chart, or use the slider.</p>
+    <div class="calc">
+      <label>Contract limit<input type="range" id="c-limit" min="3000" max="8000" step="50" value="7500" aria-describedby="c-out"></label>
+      <label>Rate, $ per kW<input type="number" id="c-rate" min="0" max="1000" step="5" value="150" inputmode="decimal"></label>
+      <p id="c-out" role="status">With a <b>7,500 kW</b> contract, <b>1,548 kW</b> was never drawn all year. At $150 per kW a month, that costs <b>$232,200</b> a month.</p>
+    </div>
+      <div class="acts"><a class="btn" href="https://app.bramiqai.com/try">Do this with your own file</a></div></div>
+  </div>
+  <figure class="year" id="year"><div class="stick">
+    <figcaption><span id="year-title">Perlmutter supercomputer, 2023</span><span class="soft" id="year-hint">Point at a day to read it</span></figcaption>
     <div class="plot" id="plot" tabindex="0" role="img" aria-label="Lowest to highest power reading for each day of 2023. The highest reading is 5,952 kW on June 6. There are no readings from June 17 to 25. Use the left and right arrow keys to read each day.">
       <div class="unused" id="unused" style="top:12.791%;height:18.0%"></div>
       <svg viewBox="0 0 1240 360" preserveAspectRatio="none" aria-hidden="true"><path d="M1.7 264.6V211.5M5.1 266.0V215.5M8.5 271.2V212.0M11.9 259.2V222.2M15.3 268.2V224.1M18.7 266.0V212.7M22.1 256.1V197.0M25.5 262.4V219.3M28.9 276.0V175.8M32.3 268.3V216.1M35.7 269.7V217.1M39.1 271.8V220.6M42.5 271.8V224.9M45.9 260.6V227.5M49.3 281.6V239.3M52.7 263.2V238.2M56.1 276.7V234.8M59.5 353.1V234.3M62.8 348.3V279.2M66.2 352.4V226.5M69.6 260.7V226.5M73.0 264.3V221.4M76.4 282.6V232.5M79.8 312.1V246.3M83.2 334.1V259.8M86.6 334.5V218.8M90.0 273.7V223.8M93.4 273.5V237.3M96.8 272.6V231.4M100.2 271.2V235.8M103.6 282.8V225.7M107.0 339.3V236.0M110.4 285.6V239.4M113.8 272.8V241.7M117.2 278.0V233.0M120.6 273.2V239.5M124.0 269.2V238.7M127.4 277.7V236.1M130.8 271.1V231.9M134.2 352.5V224.5M137.6 348.1V247.1M141.0 294.0V237.6M144.4 276.6V248.6M147.8 289.8V247.1M151.2 296.6V247.9M154.6 348.3V227.3M158.0 348.3V230.5M161.4 294.5V223.2M164.8 266.2V227.6M168.2 262.1V215.4M171.6 261.6V203.0M175.0 250.7V212.2M178.4 267.1V218.6M181.8 351.5V222.7M185.2 352.0V217.2M188.5 251.5V212.8M191.9 272.1V208.7M195.3 292.7V255.5M198.7 292.6V253.5M202.1 297.1V255.6M205.5 293.1V242.5M208.9 303.2V243.3M212.3 304.4V252.4M215.7 300.6V241.7M219.1 304.0V274.6M222.5 301.4V269.9M225.9 355.0V279.6M229.3 354.1V226.0M232.7 294.7V225.7M236.1 292.1V220.6M239.5 296.0V248.7M242.9 297.2V235.6M246.3 290.8V228.0M249.7 294.2V219.5M253.1 347.4V212.8M256.5 281.0V211.9M259.9 273.1V206.0M263.3 273.9V214.0M266.7 280.3V227.2M270.1 292.5V218.2M273.5 265.1V210.5M276.9 271.1V211.1M280.3 269.0V196.9M283.7 253.6V208.1M287.1 263.0V215.2M290.5 251.7V213.9M293.9 255.7V203.7M297.3 255.9V202.8M300.7 312.7V216.2M304.1 288.4V220.7M307.5 276.5V205.7M310.8 269.0V222.6M314.2 269.2V223.1M317.6 273.8V220.1M321.0 271.1V224.3M324.4 275.5V210.3M327.8 270.2V221.2M331.2 265.5V219.7M334.6 262.6V235.7M338.0 352.4V231.9M341.4 348.4V254.6M344.8 347.4V226.8M348.2 268.4V200.1M351.6 286.7V205.5M355.0 262.9V178.2M358.4 256.1V220.8M361.8 347.5V218.4M365.2 320.4V206.9M368.6 287.3V213.1M372.0 359.9V243.3M375.4 349.0V280.5M378.8 288.2V230.2M382.2 252.5V211.6M385.6 272.7V227.1M389.0 258.2V206.2M392.4 287.0V195.5M395.8 286.5V192.2M399.2 295.2V192.5M402.6 280.5V199.0M406.0 263.4V202.1M409.4 274.4V195.1M412.8 267.9V200.6M416.2 259.9V214.8M419.6 358.3V226.0M423.0 286.2V197.1M426.4 268.6V202.9M429.8 266.8V203.2M433.2 268.7V208.1M436.5 280.6V194.9M439.9 269.0V210.3M443.3 282.3V207.8M446.7 259.9V210.2M450.1 255.7V215.4M453.5 258.2V214.9M456.9 258.9V188.4M460.3 257.4V189.1M463.7 243.0V206.5M467.1 290.0V211.8M470.5 292.1V213.1M473.9 248.8V193.4M477.3 272.5V221.8M480.7 348.3V229.6M484.1 348.2V203.2M487.5 254.4V203.1M490.9 351.7V219.4M494.3 351.5V194.1M497.7 252.1V189.9M501.1 247.8V184.9M504.5 249.0V186.7M507.9 261.0V190.3M511.3 251.7V207.1M514.7 285.2V203.3M518.1 251.1V187.5M521.5 249.2V200.2M524.9 265.4V164.8M528.3 254.9V213.1M531.7 285.7V110.8M535.1 280.2V111.7M538.5 350.7V204.9M541.9 290.3V218.5M545.3 287.8V222.9M548.7 284.0V229.0M552.1 287.2V217.0M555.5 287.4V216.3M558.8 347.0V231.3M562.2 286.7V216.0M565.6 257.5V198.9M599.6 283.9V200.9M603.0 302.9V203.7M606.4 304.4V226.7M609.8 304.4V223.2M613.2 303.2V221.6M616.6 305.2V218.7M620.0 303.4V215.7M623.4 299.6V211.9M626.8 306.0V205.5M630.2 309.8V196.9M633.6 301.0V206.1M637.0 304.0V193.6M640.4 296.7V190.3M643.8 305.2V217.3M647.2 303.4V203.5M650.6 257.1V220.9M654.0 255.7V217.8M657.4 347.9V220.1M660.8 273.4V175.8M664.2 274.8V178.2M667.6 269.5V193.9M671.0 264.5V185.3M674.4 280.6V223.8M677.8 305.6V218.2M681.2 263.1V219.8M684.5 275.4V217.5M687.9 279.6V210.3M691.3 283.1V216.0M694.7 269.7V218.6M698.1 258.0V206.2M701.5 266.7V207.1M704.9 263.1V215.7M708.3 267.2V221.6M711.7 283.6V227.3M715.1 265.3V207.5M718.5 266.1V214.6M721.9 253.9V214.0M725.3 269.3V210.6M728.7 252.4V211.7M732.1 284.8V202.8M735.5 266.6V220.7M738.9 272.9V213.8M742.3 284.7V255.1M745.7 289.1V246.3M749.1 298.5V232.5M752.5 294.7V255.1M755.9 292.2V219.4M759.3 295.5V259.8M762.7 301.8V248.3M766.1 298.6V256.7M769.5 295.9V247.1M772.9 351.1V252.5M776.3 302.8V244.3M779.7 296.7V240.0M783.1 296.6V238.1M786.5 301.5V252.3M789.9 299.7V256.9M793.3 292.8V245.4M796.7 290.0V248.3M800.1 298.5V249.2M803.5 297.5V249.6M806.8 297.6V252.8M810.2 299.1V232.5M813.6 303.4V258.6M817.0 298.3V253.0M820.4 300.6V239.9M823.8 302.1V247.8M827.2 299.8V252.3M830.6 306.6V261.4M834.0 304.0V249.1M837.4 305.3V255.4M840.8 313.7V250.0M844.2 298.5V247.5M847.6 297.2V245.4M851.0 296.7V252.8M854.4 298.4V250.9M857.8 304.2V250.4M861.2 301.5V246.4M864.6 298.4V225.1M868.0 278.0V245.6M871.4 265.7V256.1M874.8 270.3V250.2M878.2 272.6V247.0M881.6 277.5V247.8M885.0 275.9V252.0M888.4 277.7V245.9M891.8 291.5V251.8M895.2 277.6V211.9M898.6 248.7V211.5M902.0 248.5V213.1M905.4 247.1V210.5M908.8 268.4V209.8M912.2 238.2V217.0M915.6 264.6V217.0M919.0 357.7V225.5M922.4 341.8V268.2M925.8 279.1V224.2M929.2 250.8V219.4M932.5 256.8V208.6M935.9 251.3V169.6M939.3 239.1V215.0M942.7 341.7V202.4M946.1 233.3V208.8M949.5 243.5V210.4M952.9 248.2V210.5M956.3 256.7V173.3M959.7 352.1V215.2M963.1 347.1V147.9M966.5 271.0V210.1M969.9 294.2V221.1M973.3 249.4V167.5M976.7 240.9V165.6M980.1 247.9V162.7M983.5 258.3V218.0M986.9 347.8V219.1M990.3 347.1V115.9M993.7 246.2V215.5M997.1 243.1V202.6M1000.5 245.7V157.7M1003.9 239.4V168.7M1007.3 236.1V198.8M1010.7 233.1V195.2M1014.1 248.0V188.6M1017.5 247.5V198.1M1020.9 253.0V193.7M1024.3 274.8V206.1M1027.7 244.8V205.3M1031.1 237.2V213.6M1034.5 245.0V195.3M1037.9 242.7V203.4M1041.3 238.9V195.7M1044.7 238.8V210.7M1048.1 243.8V213.9M1051.5 248.9V206.6M1054.8 243.0V205.1M1058.2 277.2V142.6M1061.6 277.3V144.0M1065.0 233.1V207.9M1068.4 230.8V212.8M1071.8 306.5V210.9M1075.2 246.1V208.6M1078.6 246.3V195.3M1082.0 248.2V195.9M1085.4 245.1V212.6M1088.8 277.7V207.9M1092.2 244.5V199.5M1095.6 244.5V206.5M1099.0 252.0V214.7M1102.4 234.6V177.5M1105.8 236.7V211.3M1109.2 230.7V202.6M1112.6 247.4V200.6M1116.0 249.9V214.6M1119.4 250.6V210.2M1122.8 275.7V222.4M1126.2 263.8V206.0M1129.6 347.1V213.4M1133.0 347.1V224.2M1136.4 261.7V215.7M1139.8 234.7V200.1M1143.2 244.7V200.0M1146.6 233.8V197.6M1150.0 249.6V208.9M1153.4 351.3V183.5M1156.8 244.0V187.2M1160.2 258.1V203.2M1163.6 237.7V199.3M1167.0 246.2V206.0M1170.4 238.4V197.2M1173.8 226.6V199.5M1177.2 242.7V201.0M1180.5 241.8V199.7M1183.9 231.7V204.7M1187.3 246.4V198.9M1190.7 232.2V197.2M1194.1 232.8V182.7M1197.5 230.6V199.1M1200.9 351.3V201.8M1204.3 347.1V194.8M1207.7 225.8V199.4M1211.1 225.5V196.1M1214.5 225.0V204.7M1217.9 220.7V201.9M1221.3 231.6V204.5M1224.7 244.2V198.3M1228.1 238.1V204.7M1231.5 236.7V200.8M1234.9 233.8V198.8M1238.3 228.9V200.8" vector-effect="non-scaling-stroke"/></svg>
       <svg class="over" id="over" viewBox="0 0 1240 360" preserveAspectRatio="none" aria-hidden="true" style="clip-path:inset(0 0 87.209% 0)"><path d="M1.7 264.6V211.5M5.1 266.0V215.5M8.5 271.2V212.0M11.9 259.2V222.2M15.3 268.2V224.1M18.7 266.0V212.7M22.1 256.1V197.0M25.5 262.4V219.3M28.9 276.0V175.8M32.3 268.3V216.1M35.7 269.7V217.1M39.1 271.8V220.6M42.5 271.8V224.9M45.9 260.6V227.5M49.3 281.6V239.3M52.7 263.2V238.2M56.1 276.7V234.8M59.5 353.1V234.3M62.8 348.3V279.2M66.2 352.4V226.5M69.6 260.7V226.5M73.0 264.3V221.4M76.4 282.6V232.5M79.8 312.1V246.3M83.2 334.1V259.8M86.6 334.5V218.8M90.0 273.7V223.8M93.4 273.5V237.3M96.8 272.6V231.4M100.2 271.2V235.8M103.6 282.8V225.7M107.0 339.3V236.0M110.4 285.6V239.4M113.8 272.8V241.7M117.2 278.0V233.0M120.6 273.2V239.5M124.0 269.2V238.7M127.4 277.7V236.1M130.8 271.1V231.9M134.2 352.5V224.5M137.6 348.1V247.1M141.0 294.0V237.6M144.4 276.6V248.6M147.8 289.8V247.1M151.2 296.6V247.9M154.6 348.3V227.3M158.0 348.3V230.5M161.4 294.5V223.2M164.8 266.2V227.6M168.2 262.1V215.4M171.6 261.6V203.0M175.0 250.7V212.2M178.4 267.1V218.6M181.8 351.5V222.7M185.2 352.0V217.2M188.5 251.5V212.8M191.9 272.1V208.7M195.3 292.7V255.5M198.7 292.6V253.5M202.1 297.1V255.6M205.5 293.1V242.5M208.9 303.2V243.3M212.3 304.4V252.4M215.7 300.6V241.7M219.1 304.0V274.6M222.5 301.4V269.9M225.9 355.0V279.6M229.3 354.1V226.0M232.7 294.7V225.7M236.1 292.1V220.6M239.5 296.0V248.7M242.9 297.2V235.6M246.3 290.8V228.0M249.7 294.2V219.5M253.1 347.4V212.8M256.5 281.0V211.9M259.9 273.1V206.0M263.3 273.9V214.0M266.7 280.3V227.2M270.1 292.5V218.2M273.5 265.1V210.5M276.9 271.1V211.1M280.3 269.0V196.9M283.7 253.6V208.1M287.1 263.0V215.2M290.5 251.7V213.9M293.9 255.7V203.7M297.3 255.9V202.8M300.7 312.7V216.2M304.1 288.4V220.7M307.5 276.5V205.7M310.8 269.0V222.6M314.2 269.2V223.1M317.6 273.8V220.1M321.0 271.1V224.3M324.4 275.5V210.3M327.8 270.2V221.2M331.2 265.5V219.7M334.6 262.6V235.7M338.0 352.4V231.9M341.4 348.4V254.6M344.8 347.4V226.8M348.2 268.4V200.1M351.6 286.7V205.5M355.0 262.9V178.2M358.4 256.1V220.8M361.8 347.5V218.4M365.2 320.4V206.9M368.6 287.3V213.1M372.0 359.9V243.3M375.4 349.0V280.5M378.8 288.2V230.2M382.2 252.5V211.6M385.6 272.7V227.1M389.0 258.2V206.2M392.4 287.0V195.5M395.8 286.5V192.2M399.2 295.2V192.5M402.6 280.5V199.0M406.0 263.4V202.1M409.4 274.4V195.1M412.8 267.9V200.6M416.2 259.9V214.8M419.6 358.3V226.0M423.0 286.2V197.1M426.4 268.6V202.9M429.8 266.8V203.2M433.2 268.7V208.1M436.5 280.6V194.9M439.9 269.0V210.3M443.3 282.3V207.8M446.7 259.9V210.2M450.1 255.7V215.4M453.5 258.2V214.9M456.9 258.9V188.4M460.3 257.4V189.1M463.7 243.0V206.5M467.1 290.0V211.8M470.5 292.1V213.1M473.9 248.8V193.4M477.3 272.5V221.8M480.7 348.3V229.6M484.1 348.2V203.2M487.5 254.4V203.1M490.9 351.7V219.4M494.3 351.5V194.1M497.7 252.1V189.9M501.1 247.8V184.9M504.5 249.0V186.7M507.9 261.0V190.3M511.3 251.7V207.1M514.7 285.2V203.3M518.1 251.1V187.5M521.5 249.2V200.2M524.9 265.4V164.8M528.3 254.9V213.1M531.7 285.7V110.8M535.1 280.2V111.7M538.5 350.7V204.9M541.9 290.3V218.5M545.3 287.8V222.9M548.7 284.0V229.0M552.1 287.2V217.0M555.5 287.4V216.3M558.8 347.0V231.3M562.2 286.7V216.0M565.6 257.5V198.9M599.6 283.9V200.9M603.0 302.9V203.7M606.4 304.4V226.7M609.8 304.4V223.2M613.2 303.2V221.6M616.6 305.2V218.7M620.0 303.4V215.7M623.4 299.6V211.9M626.8 306.0V205.5M630.2 309.8V196.9M633.6 301.0V206.1M637.0 304.0V193.6M640.4 296.7V190.3M643.8 305.2V217.3M647.2 303.4V203.5M650.6 257.1V220.9M654.0 255.7V217.8M657.4 347.9V220.1M660.8 273.4V175.8M664.2 274.8V178.2M667.6 269.5V193.9M671.0 264.5V185.3M674.4 280.6V223.8M677.8 305.6V218.2M681.2 263.1V219.8M684.5 275.4V217.5M687.9 279.6V210.3M691.3 283.1V216.0M694.7 269.7V218.6M698.1 258.0V206.2M701.5 266.7V207.1M704.9 263.1V215.7M708.3 267.2V221.6M711.7 283.6V227.3M715.1 265.3V207.5M718.5 266.1V214.6M721.9 253.9V214.0M725.3 269.3V210.6M728.7 252.4V211.7M732.1 284.8V202.8M735.5 266.6V220.7M738.9 272.9V213.8M742.3 284.7V255.1M745.7 289.1V246.3M749.1 298.5V232.5M752.5 294.7V255.1M755.9 292.2V219.4M759.3 295.5V259.8M762.7 301.8V248.3M766.1 298.6V256.7M769.5 295.9V247.1M772.9 351.1V252.5M776.3 302.8V244.3M779.7 296.7V240.0M783.1 296.6V238.1M786.5 301.5V252.3M789.9 299.7V256.9M793.3 292.8V245.4M796.7 290.0V248.3M800.1 298.5V249.2M803.5 297.5V249.6M806.8 297.6V252.8M810.2 299.1V232.5M813.6 303.4V258.6M817.0 298.3V253.0M820.4 300.6V239.9M823.8 302.1V247.8M827.2 299.8V252.3M830.6 306.6V261.4M834.0 304.0V249.1M837.4 305.3V255.4M840.8 313.7V250.0M844.2 298.5V247.5M847.6 297.2V245.4M851.0 296.7V252.8M854.4 298.4V250.9M857.8 304.2V250.4M861.2 301.5V246.4M864.6 298.4V225.1M868.0 278.0V245.6M871.4 265.7V256.1M874.8 270.3V250.2M878.2 272.6V247.0M881.6 277.5V247.8M885.0 275.9V252.0M888.4 277.7V245.9M891.8 291.5V251.8M895.2 277.6V211.9M898.6 248.7V211.5M902.0 248.5V213.1M905.4 247.1V210.5M908.8 268.4V209.8M912.2 238.2V217.0M915.6 264.6V217.0M919.0 357.7V225.5M922.4 341.8V268.2M925.8 279.1V224.2M929.2 250.8V219.4M932.5 256.8V208.6M935.9 251.3V169.6M939.3 239.1V215.0M942.7 341.7V202.4M946.1 233.3V208.8M949.5 243.5V210.4M952.9 248.2V210.5M956.3 256.7V173.3M959.7 352.1V215.2M963.1 347.1V147.9M966.5 271.0V210.1M969.9 294.2V221.1M973.3 249.4V167.5M976.7 240.9V165.6M980.1 247.9V162.7M983.5 258.3V218.0M986.9 347.8V219.1M990.3 347.1V115.9M993.7 246.2V215.5M997.1 243.1V202.6M1000.5 245.7V157.7M1003.9 239.4V168.7M1007.3 236.1V198.8M1010.7 233.1V195.2M1014.1 248.0V188.6M1017.5 247.5V198.1M1020.9 253.0V193.7M1024.3 274.8V206.1M1027.7 244.8V205.3M1031.1 237.2V213.6M1034.5 245.0V195.3M1037.9 242.7V203.4M1041.3 238.9V195.7M1044.7 238.8V210.7M1048.1 243.8V213.9M1051.5 248.9V206.6M1054.8 243.0V205.1M1058.2 277.2V142.6M1061.6 277.3V144.0M1065.0 233.1V207.9M1068.4 230.8V212.8M1071.8 306.5V210.9M1075.2 246.1V208.6M1078.6 246.3V195.3M1082.0 248.2V195.9M1085.4 245.1V212.6M1088.8 277.7V207.9M1092.2 244.5V199.5M1095.6 244.5V206.5M1099.0 252.0V214.7M1102.4 234.6V177.5M1105.8 236.7V211.3M1109.2 230.7V202.6M1112.6 247.4V200.6M1116.0 249.9V214.6M1119.4 250.6V210.2M1122.8 275.7V222.4M1126.2 263.8V206.0M1129.6 347.1V213.4M1133.0 347.1V224.2M1136.4 261.7V215.7M1139.8 234.7V200.1M1143.2 244.7V200.0M1146.6 233.8V197.6M1150.0 249.6V208.9M1153.4 351.3V183.5M1156.8 244.0V187.2M1160.2 258.1V203.2M1163.6 237.7V199.3M1167.0 246.2V206.0M1170.4 238.4V197.2M1173.8 226.6V199.5M1177.2 242.7V201.0M1180.5 241.8V199.7M1183.9 231.7V204.7M1187.3 246.4V198.9M1190.7 232.2V197.2M1194.1 232.8V182.7M1197.5 230.6V199.1M1200.9 351.3V201.8M1204.3 347.1V194.8M1207.7 225.8V199.4M1211.1 225.5V196.1M1214.5 225.0V204.7M1217.9 220.7V201.9M1221.3 231.6V204.5M1224.7 244.2V198.3M1228.1 238.1V204.7M1231.5 236.7V200.8M1234.9 233.8V198.8M1238.3 228.9V200.8" vector-effect="non-scaling-stroke"/></svg>
       <span class="gap" style="left:45.75%;width:2.47%;display:grid;place-items:center start">No readings</span>
+      <i class="dot2" aria-hidden="true" style="left:42.877%;top:30.791%"></i><span class="peak" style="right:calc(57.123% + 12px);top:calc(30.791% - 13px)"><b>5,952 kW</b> on June 6</span>
       <i class="mark" id="mark" hidden></i>
       <div class="limit" id="limit" style="top:12.791%"><span class="tag" id="limit-tag">Contract, <b>7,500 kW</b></span><i class="grip" aria-hidden="true"></i></div>
       <div class="tipbox" id="tip" hidden></div>
     </div>
     <div class="months" aria-hidden="true"><span style="left:0.0%">Jan</span><span style="left:8.49%">Feb</span><span style="left:16.16%">Mar</span><span style="left:24.66%">Apr</span><span style="left:32.88%">May</span><span style="left:41.37%">Jun</span><span style="left:49.59%">Jul</span><span style="left:58.08%">Aug</span><span style="left:66.58%">Sep</span><span style="left:74.79%">Oct</span><span style="left:83.29%">Nov</span><span style="left:91.51%">Dec</span></div>
-    <div class="calc">
-      <label>Contract limit<input type="range" id="c-limit" min="3000" max="8000" step="50" value="7500" aria-describedby="c-out"></label>
-      <label>Rate, $ per kW a month<input type="number" id="c-rate" min="0" max="1000" step="5" value="150" inputmode="decimal"></label>
-      <p id="c-out" role="status">With a <b>7,500 kW</b> contract, <b>1,548 kW</b> was never drawn all year. At $150 per kW a month, that costs <b>$232,200</b> a month.</p>
-    </div>
     <p class="src">Data from Lawrence Livermore National Laboratory (CC BY 4.0), 499,205 readings. The contract and the rate are examples and are not Perlmutter's.</p>
-  </figure>
+  </div></figure>
 </section>
 
 <section id="questions" class="s side"><div class="wrap two">
-  <div><h2>What you can do with it</h2>
-  <div class="uses">
-    <div><h3>Check your contract</h3><p>Compare your highest and average use with the power you've reserved, and see the cost of what you don't use. <a href="https://app.bramiqai.com/try">Try it with a file</a>.</p></div>
-    <div><h3>Review a grid event</h3><p>Upload a recording from your meter or fault recorder and see how your site behaved. You can compare it with a published ride-through table and with your own simulation.</p></div>
-    <div><h3>Prepare a state report</h3><p>Look up the data center reporting laws in six states and the federal law signed on December 3, 2026, and draft reports from your meter file. <a href="https://app.bramiqai.com/rules">Read the rules</a>.</p></div>
-  </div></div>
+  <div><h2>Then look at your own site</h2>
+  <div class="prose"><p>Upload your power file, enter your contract limit, and the same report opens for your site. You'll see your busiest reading, how much room is left, where the peak is heading and what the unused part costs.</p>
+  <p>If your file has gaps or odd jumps, the report says so before you rely on it.</p></div></div>
   <figure class="shot">
-    <img class="d" src="headroom-dark.webp" width="1920" height="1200" alt="The Headroom screen. It lists the key findings, shows a peak draw of 5,952 kW against 7,500 kW committed, and charts the highest reading of each day.">
-    <img class="l" src="headroom-light.webp" width="1920" height="1200" alt="The Headroom screen. It lists the key findings, shows a peak draw of 5,952 kW against 7,500 kW committed, and charts the highest reading of each day.">
+    <img class="d" src="headroom-dark.webp" width="1920" height="1200" alt="The Headroom screen. It opens with the busiest reading, 5,952 kW against 7,500 kW reserved, and what the unused part costs, followed by the key findings.">
+    <img class="l" src="headroom-light.webp" width="1920" height="1200" alt="The Headroom screen. It opens with the busiest reading, 5,952 kW against 7,500 kW reserved, and what the unused part costs, followed by the key findings.">
     <figcaption>The Headroom screen with our public demonstration file and an example contract.</figcaption>
   </figure>
 </div></section>
 
-<section id="map-section" class="s"><div class="wrap">
-  <h2>Find a data center</h2>
-  <div class="prose"><p>Every dot is a record in a public dataset from Pacific Northwest National Laboratory. Point at one for its name and operator. Choose a state to move in, and then select a dot to open its record in the app.</p></div>
-  <div id="map" class="mapbox"><p class="soft">Loading the map</p></div>
-  <p class="src">IM3 Open Source Data Center Atlas. Locations from OpenStreetMap contributors, Open Database License 1.0. A campus and its buildings can both appear, so this is not a count of data centers. Two of the 1,479 records fall outside this map. <a href="https://app.bramiqai.com/facilities">See the full list</a>.</p>
-</div></section>
-
 <section id="agents" class="s"><div class="wrap">
-  <h2>How the four agents help</h2>
+  <h2>Decide what to change</h2>
   <div class="prose">
-    <p>Once you've added a site, you can run four AI agents on it. The Watcher checks your files for problems. The Forecaster estimates where your peak is going. The Planner lists changes you could make and how many kilowatts each would free up. The Enforcer keeps a record of what you approved and what happened to your power use afterward.</p>
-    <p>They don't control anything. We only read your files, so someone on your team decides what to do and does it.</p>
+    <p>Four AI agents then work through the same file. The Watcher checks it for problems, the Forecaster looks ahead, and the Planner lists changes you could make and the kilowatts each would free up. The Enforcer keeps a record of what you approved and what happened to your power use afterward.</p>
+    <p>Your team makes every change. BramiqAI only reads files today. Sending commands to equipment is on our roadmap, together with deeper privacy and compliance work.</p>
   </div>
   <figure class="run">
     <div>
@@ -209,20 +222,39 @@ section.s{padding:44px 0 28px}
   </figure>
 </div></section>
 
+<section id="answers" class="s"><div class="wrap">
+  <h2>Answer the people who ask</h2>
+  <dl class="who">
+    <div><dt>Your utility asks you to use less power</dt><dd>Draft a one-page request for your team, and check your meter data afterward to see whether the cut happened. <a href="https://app.bramiqai.com/load-cut">Check a load reduction</a></dd></div>
+    <div><dt>The grid has a problem</dt><dd>Upload a recording of the event and see how your site behaved against a published ride-through table.</dd></div>
+    <div><dt>Your state wants a report</dt><dd>Look up the reporting laws in six states and the federal law signed on December 3, 2026, and draft the report from your meter file. <a href="https://app.bramiqai.com/rules">Read the rules</a></dd></div>
+  </dl>
+</div></section>
+
+<section id="map-section" class="s"><div class="wrap">
+  <h2>See what has already been built</h2>
+  <div class="prose"><p>Every dot is a record in a public dataset from Pacific Northwest National Laboratory. Point at one for its name and operator. Choose a state to move in, and then select a dot to open its record in the app.</p></div>
+  <div id="map" class="mapbox"><p class="soft">Loading the map</p></div>
+  <p class="src">IM3 Open Source Data Center Atlas. Locations from OpenStreetMap contributors, Open Database License 1.0. A campus and its buildings can both appear, so this is not a count of data centers. Two of the 1,479 records fall outside this map. <a href="https://app.bramiqai.com/facilities">See the full list</a>.</p>
+</div></section>
+
 <section id="sources" class="s"><div class="wrap">
   <h2>Where our public data comes from</h2>
   <div class="prose">
     <p>Data center locations come from the IM3 Open Source Data Center Atlas, published by Pacific Northwest National Laboratory. The hourly grid mix comes from the U.S. Energy Information Administration. We also use National Weather Service observations, prices from the Texas grid operator ERCOT, and emissions rates from the U.S. Environmental Protection Agency.</p>
-    <p>The demonstration files are measurements from two national laboratory computers, Perlmutter and Lassen. Each reporting rule links to its sources and says how much of it we checked.</p>
+    <p>The example files are measurements from four supercomputers. Perlmutter and Lassen are at U.S. national laboratories, LUMI is in Finland and Hawk is in Germany. Lawrence Livermore National Laboratory publishes all four under a Creative Commons license (CC BY 4.0). Each reporting rule links to its sources and says how much of it we checked.</p>
   </div>
 </div></section>
 
 <section id="founder" class="s"><div class="wrap">
   <h2>Why I started BramiqAI</h2>
   <div class="prose">
-    <p>I'm an environmental scientist by training, so I like to see the data before I believe a claim. A lot of the power and water figures people quote for data centers are estimates. If you're signing a contract or approving a permit, you should be able to check them.</p>
-    <p>BramiqAI is still early. It works today and you can try it without an account, but some parts haven't been used on data from a working site yet. Where that's the case, the screen tells you.</p>
-    <p class="soft">Ayobami Adegbite, PhD, founder</p>
+    <p>Data centers used about 4.4% of U.S. electricity in 2023, and <a href="https://newscenter.lbl.gov/2025/01/15/berkeley-lab-report-evaluates-increase-in-electricity-demand-from-data-centers/">Berkeley Lab expects</a> that to reach between 6.7% and 12% by 2028. Even the national total is an estimate, because so little is published about what each site draws.</p>
+    <p>That gap costs individual sites money. AEP Ohio, for example, can bill a large new data center for <a href="https://www.aepohio.com/company/about/rates/data-center-tariff">up to 85% of the power it reserved</a>, whether or not it uses it. If you reserve too much, you pay every month for power you never draw. If you reserve too little, you go over your limit, or you have no room for the next row of servers.</p>
+    <p>BramiqAI starts with the site's own meter file. It finds the busiest reading, works out how much of the contract went unused and puts a price on it. Four AI agents then check the file, look ahead, suggest what to change and keep a record of what you approve. When the utility asks for a cut or the state asks for a report, you answer from the same readings, and the report shows how each figure was worked out.</p>
+    <p>The people outside the building have a stake in this too. Utilities plan power lines and plants around what data centers say they'll need, and everyone on that grid lives with the result. A number that both sides can check makes for a fairer contract and a better decision.</p>
+    <p>I've led products in liquid cooling and sustainable computing, and I co-founded an online commerce platform that reached more than 50 countries. I started BramiqAI so the people who buy power, sell it and approve it can work from the same facts.</p>
+    <p class="soft">Ayobami Adegbite, PhD<br>Founder, BramiqAI. <a href="https://www.linkedin.com/in/ayodamia">Connect on LinkedIn</a></p>
   </div>
 </div></section>
 
@@ -279,9 +311,18 @@ paint()})();
   plot.addEventListener("pointermove", function (e) { var r = plot.getBoundingClientRect(); if (held) { set((1 - (e.clientY - r.top) / r.height) * TOP); hide(); return; } read(Math.floor((e.clientX - r.left) / r.width * 365)); });
   plot.addEventListener("pointerleave", function () { if (!held) hide(); }); plot.addEventListener("blur", hide);
   plot.addEventListener("keydown", function (e) { var k = { ArrowRight: 1, ArrowLeft: -1, PageDown: 30, PageUp: -30 }[e.key]; if (e.key === "Escape") return hide(); if (!k) return; e.preventDefault(); read(at === null ? 0 : at + k); });
-  line.addEventListener("pointerdown", function (e) { held = true; plot.setPointerCapture(e.pointerId); e.preventDefault(); });
-  ["pointerup", "pointercancel"].forEach(function (t) { plot.addEventListener(t, function () { held = false; }); });
-  range.addEventListener("input", function () { set(+range.value); }); rate.addEventListener("input", function () { set(+range.value); }); set(+range.value);
+  line.addEventListener("pointerdown", function (e) { held = true; plot.classList.add("held"); plot.setPointerCapture(e.pointerId); e.preventDefault(); });
+  ["pointerup", "pointercancel"].forEach(function (t) { plot.addEventListener(t, function () { held = false; plot.classList.remove("held"); }); });
+  range.addEventListener("input", function () { plot.classList.add("held"); set(+range.value); }); range.addEventListener("change", function () { plot.classList.remove("held"); }); rate.addEventListener("input", function () { set(+range.value); }); set(+range.value);
+  /* The chart follows the story as it scrolls. */
+  var steps = [].slice.call(document.querySelectorAll(".step")), now = 0, title = document.getElementById("year-title"), hint = document.getElementById("year-hint");
+  function go(k) {
+    if (k === now) return; var was = now; now = k; steps.forEach(function (q, i) { q.classList.toggle("on", i + 1 === k); }); plot.classList.toggle("no-limit", k < 3); plot.classList.toggle("show-peak", k === 2);
+    if (k === 3) set(7500); if (k === 4) set(4100); if (k === 5 && was !== 5) set(+range.value);
+    title.textContent = k < 3 ? "Perlmutter supercomputer, 2023" : "Perlmutter supercomputer, 2023, with an example contract"; hint.textContent = k < 3 ? "Point at a day to read it" : "Drag the line to change the contract";
+  }
+  function follow() { var mid = innerHeight * (innerWidth < 1041 ? .72 : .5), best = 1, d = 1e9; steps.forEach(function (q, i) { var b = q.getBoundingClientRect(), m = Math.abs((b.top + b.bottom) / 2 - mid); if (m < d) { d = m; best = i + 1; } }); go(best); }
+  addEventListener("scroll", follow, { passive: true }); addEventListener("resize", follow); follow();
   var box = document.getElementById("map");
   fetch("us-map.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { BQmap(box, d, { onPick: function (key) { location.href = "https://app.bramiqai.com/facilities?record=" + encodeURIComponent(key); } }); }).catch(function () { box.innerHTML = '<p>The map did not load. You can <a href="https://app.bramiqai.com/facilities">see the full list in the app</a>.</p>'; });
 })();
