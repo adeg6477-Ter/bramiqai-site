@@ -164,6 +164,7 @@ section.s{padding:44px 0 28px}
 .ticks{position:relative;height:26px;font-size:14px;color:var(--soft);margin-top:8px}.ticks span{position:absolute;transform:translateX(-50%)}.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
 .size{display:grid;grid-template-columns:auto minmax(180px,420px) auto;justify-content:start;align-items:center;gap:6px 22px;margin-top:14px;font-size:16px}.size input{width:100%;height:44px;accent-color:var(--signal);cursor:pointer}.size label{min-width:270px}.size b{font-weight:600}.size .look{min-height:44px}
 .pull{position:absolute;bottom:0;left:61.25%;width:28px;height:64px;margin-left:-14px;cursor:ew-resize;touch-action:none;z-index:2}.pull::before{content:"";position:absolute;left:11px;top:18px;width:6px;height:28px;border-radius:3px;background:var(--ink)}
+.scale{cursor:crosshair;touch-action:pan-y;outline-offset:8px}.scale.grab{cursor:ew-resize}.scale .see{display:none;position:absolute;top:-6px;bottom:0;height:auto;width:1px;background:var(--ink);z-index:3;pointer-events:none}.scale .see.on{display:block}.scale .tipbox{bottom:auto;top:calc(100% + 34px);z-index:6}.scale .hot{filter:brightness(1.25)}[data-theme="light"] .scale .ask.hot{filter:brightness(.9)}
 .reads{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 32px;margin-top:22px}.reads dt{font-size:15px;color:var(--soft)}.reads dd{font-size:1.4rem;line-height:1.3;font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px}
 .pick button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}section.lead{padding-bottom:36px}
 @media (max-width:720px){.size{grid-template-columns:1fr auto}.size label{grid-column:1/-1;min-width:0}.reads{grid-template-columns:1fr 1fr}.reads dd{font-size:1.2rem}.hold .pick{flex-direction:column}.hold .pick button{text-align:left}.hold .say{font-size:17.5px;min-height:6.4em}.scale>span{font-size:13.5px}.nm-now{left:8px}.nm-ask{left:calc(30% + 8px)}}
@@ -196,10 +197,10 @@ section.s{padding:44px 0 28px}
     <div class="pick" id="hold-pick" role="group" aria-label="Step through the example"><button type="button" aria-pressed="true">1. Before the change</button><button type="button" aria-pressed="false">2. The switchgear changes</button><button type="button" aria-pressed="false">3. An engineer approves again</button></div>
     <p class="say" id="hold-say" role="status">An engineer approved this figure, and nothing it relies on has changed. A tenant asking for 500&nbsp;kW of servers would fit.</p>
     <div class="size"><label for="ask-r">Servers the tenant wants <b id="ask-out">500 kW</b></label><input type="range" id="ask-r" min="0" max="1000" step="10" value="500"><button type="button" class="look" id="hold-play">Pause</button></div>
-    <div class="scale" id="hold-scale" role="img" aria-label="Forecast demand of 9.1 MW plus a new request of 0.625 MW, against 10.1 MW you can plan on.">
+    <div class="scale" id="hold-scale" tabindex="0" role="img" aria-label="Forecast demand of 9.1 MW plus a new request of 0.625 MW, against 10.1 MW you can plan on.">
       <div class="now"></div><div class="ask"></div><div class="past"></div>
       <i class="pull" id="pull" aria-hidden="true"></i><span class="nm-now">Demand<b>9.1 MW</b></span><span class="nm-ask">Request<b id="ask-kw">625 kW</b></span>
-      <div class="line"><span id="hold-tag">You can plan on <b>10.1 MW</b></span></div>
+      <div class="see" id="hold-see"></div><div class="tipbox" id="hold-tip" hidden></div><div class="line"><span id="hold-tag">You can plan on <b>10.1 MW</b></span></div>
     </div>
     <div class="ticks" aria-hidden="true"><span style="left:0">8.5 MW</span><span style="left:25%">9</span><span style="left:50%">9.5</span><span style="left:75%">10</span><span style="left:100%">10.5</span></div>
     <dl class="reads"><div><dt>Power you can plan on</dt><dd id="h-plan">10.1 MW</dd></div><div><dt>Left after the request</dt><dd id="h-left">375 kW</dd></div><div><dt>Possible income</dt><dd id="h-money">$21,250 a month</dd></div><div><dt>Status of the figure</dt><dd id="h-state">Current</dd></div></dl>
@@ -425,7 +426,26 @@ box.setAttribute("aria-label","Demand of 9.1 MW plus a new request of "+kw(add)+
 function stop(){if(auto){clearTimeout(auto);auto=null}go.textContent="Play"}
 function next(){at=(at+1)%3;draw();auto=setTimeout(next,4200)}
 bs.forEach(function(b,i){b.onclick=function(){stop();at=i;draw()}});r.addEventListener("input",function(){stop();draw()});go.onclick=function(){if(auto)stop();else{go.textContent="Pause";auto=setTimeout(next,300)}};
-$("pull").addEventListener("pointerdown",function(e){e.preventDefault();stop();h.classList.add("held");function mv(m){var b=box.getBoundingClientRect(),v=LO+(m.clientX-b.left)/b.width*W;r.value=(v-DEM)/1.25;draw()}function up(){h.classList.remove("held");removeEventListener("pointermove",mv);removeEventListener("pointerup",up);removeEventListener("pointercancel",up)}addEventListener("pointermove",mv);addEventListener("pointerup",up);addEventListener("pointercancel",up)});
+var see=$("hold-see"),tip=$("hold-tip"),spot=null,drag=false,nowBar=box.querySelector(".now");
+function val(e){var b=box.getBoundingClientRect();return Math.max(LO,Math.min(LO+W,LO+(e.clientX-b.left)/b.width*W))}
+function look(v){spot=v;var L=LIM[at],end=DEM+r.value*1.25,name,more,hot=null;
+if(v<=DEM){name="Power the site already needs";more=mw(DEM)+" at its forecast peak";hot=nowBar}
+else if(v<=end&&(L===null||v<=L)){name="The tenant's request";more=kw(end-DEM)+" in all"+(L===null?", with no approved limit to check it against":end>L?", and "+kw(L-DEM)+" of it fits":", and all of it fits");hot=now}
+else if(L===null){name="No approved limit";more="Nobody can promise this power until an engineer signs off"}
+else if(v<=end){name="Over the limit";more=kw(end-L)+" of the request doesn't fit";hot=past}
+else if(v<=L){name="Room left";more=kw(L-end)+" free after the request"}
+else{name="Above the limit";more="An engineer has approved "+mw(L)+" for planning"}
+[nowBar,now,past].forEach(function(q){q.classList.toggle("hot",q===hot)});see.classList.add("on");see.style.left=pc(v)+"%";tip.hidden=false;tip.textContent="";
+[["b",name],["div",more],["div","Pointing at "+(v/1000).toFixed(2)+" MW"]].forEach(function(q,i){var n=document.createElement(q[0]);n.textContent=q[1];if(i===2)n.className="soft";tip.appendChild(n)});tip.style.whiteSpace=innerWidth<560?"normal":"";
+var w=box.clientWidth,t=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(w-t,pc(v)/100*w-t/2))+"px"}
+function away(){spot=null;see.classList.remove("on");tip.hidden=true;[nowBar,now,past].forEach(function(q){q.classList.remove("hot")})}
+function size(v){r.value=(v-DEM)/1.25;draw();look(DEM+r.value*1.25)}
+box.addEventListener("pointermove",function(e){if(drag)return size(val(e));var v=val(e);box.classList.toggle("grab",v>DEM);stop();look(v)});
+box.addEventListener("pointerleave",function(e){if(!drag&&e.pointerType!=="touch")away()});
+box.addEventListener("pointerdown",function(e){stop();var v=val(e);look(v);if(e.pointerType==="touch"&&e.target!==$("pull"))return;if(v>DEM||e.target===$("pull")){e.preventDefault();drag=true;h.classList.add("held");box.setPointerCapture(e.pointerId);size(v)}});
+["pointerup","pointercancel"].forEach(function(t){box.addEventListener(t,function(){drag=false;h.classList.remove("held")})});
+document.addEventListener("pointerdown",function(e){if(!box.contains(e.target))away()});
+box.addEventListener("keydown",function(e){var k=e.key==="ArrowRight"?25:e.key==="ArrowLeft"?-25:0;if(e.key==="Escape")return away();if(!k)return;e.preventDefault();stop();look(Math.max(LO,Math.min(LO+W,(spot===null?DEM:spot)+k)))});box.addEventListener("blur",away);
 draw();go.textContent="Play";if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&window.IntersectionObserver){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go.textContent="Pause";auto=setTimeout(next,4200)}},{threshold:.4});io.observe(box)}})();
 </script>
 </body>
