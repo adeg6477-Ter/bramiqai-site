@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BramiqAI | Know how much power you can still promise</title>
 <meta name="description" content="Keep track of your data center's power limits, know when a change means they need a new approval, and see how much of the power you pay for you really use.">
-<meta name="theme-color" content="#1A1C1D">
+<meta name="theme-color" content="#1D1D1D">
 <meta property="og:title" content="BramiqAI | Know how much power you can still promise">
 <meta property="og:description" content="Keep track of your data center's power limits, know when a change means they need a new approval, and see how much of the power you pay for you really use.">
 <meta property="og:type" content="website">
@@ -15,8 +15,8 @@
 <style>
 @font-face{font-family:"Source Serif 4";src:url(source-serif-4.woff2) format("woff2");font-weight:200 900;font-style:normal;font-display:swap}
 @font-face{font-family:"Source Sans 3";src:url(source-sans-3.woff2) format("woff2");font-weight:200 900;font-style:normal;font-display:swap}
-:root{--paper:#1A1C1D;--raised:#212425;--ink:#ECEDEB;--soft:#ADB3B1;--rule:#363B3C;--bar:#C4C9C6;--signal:#8FACFF;--signal-ink:#0B1433;--over:#F28B80;--tint:255 255 255;--map-line:#474D50;--logo:brightness(0) invert(1);color-scheme:dark}
-:root[data-theme="light"]{--paper:#FFFFFF;--raised:#F5F6F8;--ink:#0A0A0A;--soft:#565A61;--rule:#D9DADD;--bar:#2B2D31;--signal:#0038FF;--signal-ink:#FFFFFF;--over:#D13C34;--tint:0 0 0;--map-line:#C4C8CD;--logo:brightness(0);color-scheme:light}
+:root{--paper:#1D1D1D;--raised:#2B2C2C;--ink:#FFFFFF;--soft:#C6C4BF;--rule:#3F4146;--bar:#C6C4BF;--signal:#8897AE;--signal-text:#C7CFDA;--signal-ink:#1D1D1D;--btn:#F6F6F6;--over:#E80058;--lv1:#2E9E5B;--lv2:#F4D03F;--lv3:#E08A1E;--lv4:#D64545;--tint:255 255 255;--map-line:#565B63;--logo:brightness(0) invert(1);color-scheme:dark}
+:root[data-theme="light"]{--paper:#F6F6F6;--raised:#FFFFFF;--ink:#1D1D1D;--soft:#5F5C57;--rule:#DAD8D4;--bar:#32302D;--signal:#536072;--signal-text:#384555;--signal-ink:#FFFFFF;--btn:#1D1D1D;--lv3:#E08A1E;--tint:29 29 29;--map-line:#C6C4BF;--logo:brightness(0);color-scheme:light}
 *,*::before,*::after{box-sizing:border-box}
 html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 "Source Sans 3","Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
@@ -50,7 +50,7 @@ button{font:inherit;cursor:pointer}
 .nav{display:flex;align-items:center;gap:28px;font-size:15.5px;white-space:nowrap}
 .nav a:not(.btn){text-decoration:none}
 .nav a:not(.btn):hover{text-decoration:underline}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:11px 22px;border-radius:4px;background:var(--signal);color:var(--signal-ink);font-weight:500;font-size:16px;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:11px 22px;border-radius:4px;background:var(--btn);color:var(--signal-ink);font-weight:500;font-size:16px;text-decoration:none}
 .btn:hover{text-decoration:underline}
 .btn.line{background:none;color:var(--ink);border:1px solid var(--soft)}.btn.line:hover{border-color:var(--ink)}
 .nav .btn{min-height:42px;padding:8px 16px;font-size:15px}
@@ -87,16 +87,16 @@ dialog nav .btn{margin-top:14px}
 .who{margin-top:22px}.who>div{display:grid;grid-template-columns:.7fr 1.3fr;gap:6px 48px;padding:20px 0;border-top:1px solid var(--rule)}.who dt{font-weight:600;font-size:1.15rem;line-height:1.4}
 .year figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px;font-size:15.5px;margin-bottom:14px}
 .plot{position:relative;height:360px;cursor:crosshair;touch-action:pan-y;border-bottom:1px solid var(--ink)}
-[data-theme="light"] .plot{background-image:linear-gradient(to right,#E9EAED 1px,transparent 1px),linear-gradient(to bottom,#E9EAED 1px,transparent 1px);background-size:calc(100%/24) 42.5px}
+[data-theme="light"] .plot{background-image:linear-gradient(to right,#E2E2E2 1px,transparent 1px),linear-gradient(to bottom,#E2E2E2 1px,transparent 1px);background-size:calc(100%/24) 42.5px}
 .plot svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .plot path{stroke:var(--bar);stroke-width:2.1;fill:none}
-.unused{position:absolute;left:0;right:0;background:var(--signal);opacity:.13;pointer-events:none}
+.unused{position:absolute;left:0;right:0;background:var(--signal);opacity:.3;pointer-events:none}
 .over{pointer-events:none}.plot .over path{stroke:var(--over)}
 .limit{position:absolute;left:0;right:0;height:34px;margin-top:-17px;cursor:ns-resize;touch-action:none}
-.limit::before{content:"";position:absolute;left:0;right:0;top:16px;border-top:2px solid var(--signal)}
+.limit::before{content:"";position:absolute;left:0;right:0;top:16px;border-top:2px solid var(--ink)}
 .limit .tag{right:44px;bottom:21px;background:var(--paper);padding:0 6px;border-radius:3px;white-space:nowrap}
-.grip{position:absolute;right:8px;top:7px;width:26px;height:20px;border-radius:4px;background:var(--signal)}
-.grip::before,.grip::after{content:"";position:absolute;left:7px;right:7px;border-top:2px solid var(--signal-ink)}.grip::before{top:6px}.grip::after{top:12px}
+.grip{position:absolute;right:8px;top:7px;width:26px;height:20px;border-radius:4px;background:var(--ink)}
+.grip::before,.grip::after{content:"";position:absolute;left:7px;right:7px;border-top:2px solid var(--paper)}.grip::before{top:6px}.grip::after{top:12px}
 .veil{position:absolute;top:0;bottom:0;left:100%;right:0;background:var(--paper);opacity:.86;pointer-events:none}.mark{position:absolute;top:0;bottom:0;width:1px;background:var(--soft);pointer-events:none}
 .tipbox,.bq-tip{position:absolute;z-index:5;pointer-events:none;background:var(--paper);border:1px solid var(--soft);border-radius:4px;padding:10px 14px;font-size:15px;line-height:1.5;box-shadow:0 6px 20px rgb(0 0 0 / 16%);white-space:nowrap}
 .tipbox b,.bq-tip b{font-weight:600;font-variant-numeric:tabular-nums}.tipbox .soft{display:block}
@@ -131,7 +131,7 @@ section.s{padding:44px 0 28px}
 .check-ledger .nm{font-weight:500}
 .check-ledger .fd{color:var(--soft)}
 .lv::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;background:var(--soft)}
-.lv.level-low::before{background:#2E9E5B}.lv.level-watch::before{background:#E08A1E}.lv.level-high::before{background:#D64545}
+.lv:not(.level-low):not(.level-watch):not(.level-high)::before{background:none;box-shadow:inset 0 0 0 1.5px var(--soft)}.lv.level-low::before{background:var(--lv1)}.lv.level-watch::before{background:var(--lv3)}.lv.level-high::before{background:var(--lv4)}
 .site-footer{border-top:1px solid var(--rule);margin-top:44px;padding:26px 0 40px;font-size:15.5px}
 .foot{display:flex;flex-wrap:wrap;gap:10px 28px}
 .foot a{text-decoration:none}.foot a:hover{text-decoration:underline}
@@ -148,7 +148,7 @@ section.s{padding:44px 0 28px}
 .moment{font-family:"Source Serif 4",Georgia,serif;font-size:1.4rem;line-height:1.35;font-weight:600;max-width:34em}
 .track{position:relative;margin-top:26px}.track svg{position:absolute;left:0;top:112px;width:100%;height:76px;overflow:visible}.track path{fill:none;stroke:var(--signal);stroke-width:2;vector-effect:non-scaling-stroke}
 .track ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:326px}
-.track li{position:relative;padding:0 12px 0 0;font-size:16px;line-height:1.42}.track li p{margin:2px 0 0}.track .by{font-size:14.5px;color:var(--soft)}.track li.us .by{color:var(--signal);font-weight:600}.track small{display:block;font-size:14.5px;color:var(--soft);margin-top:3px}
+.track li{position:relative;padding:0 12px 0 0;font-size:16px;line-height:1.42}.track li p{margin:2px 0 0}.track .by{font-size:14.5px;color:var(--soft)}.track li.us .by{color:var(--signal-text);font-weight:600}.track small{display:block;font-size:14.5px;color:var(--soft);margin-top:3px}
 .track li.me{display:flex;flex-direction:column;justify-content:flex-end;height:98px}.track li.us{padding-top:204px}
 .track li::after{content:"";position:absolute;left:50%;width:13px;height:13px;margin:-6.5px;border-radius:50%;background:var(--paper);border:2px solid var(--signal)}.track li.me::after{top:112px}.track li.us::after{top:188px;background:var(--signal)}
 .go .track svg{animation:jline 1.5s cubic-bezier(.45,.1,.3,1) both}.go .track li{animation:jin .45s ease-out both;animation-delay:calc(var(--i)*.26s)}
@@ -160,7 +160,7 @@ section.s{padding:44px 0 28px}
 .scale{position:relative;height:104px;margin-top:62px;border-bottom:1px solid var(--ink)}
 .scale>div{position:absolute;bottom:0}.scale .now{left:0;width:30%;height:64px;background:var(--bar)}.scale .ask{left:30%;width:31.25%;height:64px;background:rgb(var(--tint) / 9%);border:1.5px solid var(--ink);border-left:0;border-bottom:0}
 .scale .past{left:40%;width:21.25%;height:64px;background:var(--over);opacity:0;transition:opacity .35s .25s}
-.scale .line{left:80%;top:-18px;border-left:3px solid var(--signal);transition:left .7s cubic-bezier(.3,.8,.3,1),opacity .35s}
+.scale .line{left:80%;top:-18px;border-left:3px solid var(--ink);transition:left .7s cubic-bezier(.3,.8,.3,1),opacity .35s}
 .scale .line span{position:absolute;right:10px;top:-14px;white-space:nowrap;font-size:16px}.scale b{font-weight:600}
 .scale>span{position:absolute;bottom:9px;font-size:15px;line-height:1.3;pointer-events:none}.scale>span b{display:block}.nm-now{left:14px;color:var(--paper)}.nm-ask{left:calc(30% + 14px)}
 .hold[data-at="2"] .line{opacity:0}.hold[data-at="3"] .line{left:40%}.hold[data-at="3"] .line span{right:auto;left:10px}
@@ -172,6 +172,15 @@ section.s{padding:44px 0 28px}
 .pick button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}section.lead{padding-bottom:36px}
 @media (max-width:720px){.size{grid-template-columns:1fr auto}.size label{grid-column:1/-1;min-width:0}.reads{grid-template-columns:1fr 1fr}.reads dd{font-size:1.2rem}.hold .pick{flex-direction:column}.hold .pick button{text-align:left}.hold .say{font-size:17.5px;min-height:6.4em}.scale>span{font-size:13.5px}.nm-now{left:8px}.nm-ask{left:calc(30% + 8px)}}
 @media (prefers-reduced-motion:reduce){.scale .line,.scale .past{transition:none}}
+.strip{display:block;width:100%;height:auto;aspect-ratio:1800/420;object-fit:cover;margin:26px 0 8px}
+.crew{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;list-style:none;margin:24px 0 26px;padding:0}
+.crew li{min-height:330px;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;background:#1D1D1D center top/cover no-repeat;color:#FFFFFF}
+.crew h3{font-size:1.35rem;margin-bottom:6px}.crew p{margin:0;font-size:16px;line-height:1.42;color:#DAD8D4;min-height:7.1em}
+.crew li:nth-child(1){background-image:url(agent-1.webp)}.crew li:nth-child(2){background-image:url(agent-2.webp)}.crew li:nth-child(3){background-image:url(agent-3.webp)}.crew li:nth-child(4){background-image:url(agent-4.webp)}
+.band{margin-top:44px;background:#0B0A09 url(fan.webp) center/cover no-repeat;color:#FFFFFF}.band .wrap{min-height:460px;display:flex;flex-direction:column;justify-content:flex-end;padding:56px 0}.band h2{font-size:clamp(2rem,3.6vw,3rem);max-width:12em;color:#FFFFFF}.band .btn{background:#F6F6F6;color:#1D1D1D}.band .btn.line{background:rgb(0 0 0/45%);color:#FFFFFF;border-color:#C6C4BF}
+.band+*{margin-top:0}
+@media (max-width:1040px){.crew{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:720px){.strip{aspect-ratio:1800/620}.crew li{min-height:290px;padding:16px}.crew h3{font-size:1.15rem}.crew p{font-size:15px;min-height:8.4em}.band{background-position:62% 50%}.band .wrap{min-height:400px;padding:40px 0}}
 </style>
 <script>
 (function(){var k="bramiq-look",l="light";try{var q=new URLSearchParams(location.search),a=q.get("look");if(a==="light"||a==="dark"){l=a;try{localStorage.setItem(k,l)}catch(e){}q.delete("look");var r=q.toString();history.replaceState(null,"",location.pathname+(r?"?"+r:"")+location.hash)}else{var s=null;try{s=localStorage.getItem(k)}catch(e){}if(s==="light"||s==="dark")l=s}}catch(e){}document.documentElement.setAttribute("data-theme",l);window.__look=l})();
@@ -210,6 +219,8 @@ section.s{padding:44px 0 28px}
     <figcaption class="src">This site and its numbers are made up. Every kW of servers also needs a quarter of a kW for cooling and losses, and brings in $42.50 a month after costs. Demand is a forecast. The scale starts at 8.5 MW.</figcaption>
   </figure>
 </section>
+
+<img class="strip" src="grid.webp" width="1800" height="420" loading="lazy" alt="Three illustrations. Power lines under a cloudy sky, the columns of a government building, and an electrical substation.">
 
 <section id="evidence" class="s"><div class="wrap">
   <h2>What BramiqAI keeps for you</h2>
@@ -274,13 +285,16 @@ section.s{padding:44px 0 28px}
 <section id="agents" class="s"><div class="wrap">
   <h2>Find out what you could change</h2>
   <div class="prose">
-    <p>Four agents check your site one after another. The Watcher checks your power file. The Forecaster works out where your demand is heading. The Planner suggests changes and shows how many kilowatts each one would free up. The Enforcer hides any limit that needs a new approval, and keeps a record of what you decided and what happened next.</p>
+    <p>Four agents check your site one after another.</p>
+  </div>
+  <ol class="crew"><li><h3>Watcher</h3><p>Checks your power file.</p></li><li><h3>Forecaster</h3><p>Works out where your demand is heading.</p></li><li><h3>Planner</h3><p>Suggests changes and shows how many kilowatts each one would free up.</p></li><li><h3>Enforcer</h3><p>Hides any limit that needs a new approval, and keeps a record of what you decided and what happened next.</p></li></ol>
+  <div class="prose">
     <p>The numbers come from fixed calculations, so the same file always gives the same answer. AI is used on the Ask screen, where you can type a question about your data.</p>
     <p>Nothing changes on your site unless your team does it, because BramiqAI only reads your files. Sending commands to equipment is planned for later, along with more work on privacy and compliance.</p>
   </div>
   <figure class="run">
     <div class="dial" id="dial" tabindex="0">
-      <svg viewBox="0 0 220 128" role="img" aria-label="Risk meter with the needle at the middle of the dial. The level is High."><g fill="none" stroke-width="15"><path d="M20 110 A90 90 0 0 1 46.4 46.4" stroke="#2E9E5B"/><path d="M46.4 46.4 A90 90 0 0 1 110 20" stroke="#F4D03F"/><path d="M110 20 A90 90 0 0 1 173.6 46.4" stroke="#E08A1E"/><path d="M173.6 46.4 A90 90 0 0 1 200 110" stroke="#D64545"/></g><line x1="110" y1="110" x2="110" y2="34" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/><circle cx="110" cy="110" r="5.5" fill="var(--ink)"/></svg>
+      <svg viewBox="0 0 220 128" role="img" aria-label="Risk meter with the needle at the middle of the dial. The level is High."><g fill="none" stroke-width="15"><path d="M20 110 A90 90 0 0 1 46.4 46.4" style="stroke:var(--lv1)"/><path d="M46.4 46.4 A90 90 0 0 1 110 20" style="stroke:var(--lv2)"/><path d="M110 20 A90 90 0 0 1 173.6 46.4" style="stroke:var(--lv3)"/><path d="M173.6 46.4 A90 90 0 0 1 200 110" style="stroke:var(--lv4)"/></g><line x1="110" y1="110" x2="110" y2="34" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/><circle cx="110" cy="110" r="5.5" fill="var(--ink)"/></svg>
       <p class="level">Risk level High</p>
       <p class="small">Two of the five checks are High. The needle shows the average.</p>
       <div class="dial-tip" id="dial-tip" role="status" hidden><b>High, 2 checks</b><p>Use against the minimum bill floor. Power file.</p><b>Watch, 1 check</b><p>Renewal date.</p><b>Low, 2 checks</b><p>Peak and forecast peak against the usable limit.</p></div>
@@ -349,6 +363,10 @@ section.s{padding:44px 0 28px}
     <div class="acts"><a class="btn" href="https://app.bramiqai.com/partners?about=demo">Request a demo</a><a href="https://app.bramiqai.com/partners">Contact us</a><a href="https://app.bramiqai.com/pricing">See pricing</a></div>
   </div>
 </div></section>
+<section class="band" aria-labelledby="band-h"><div class="wrap">
+  <h2 id="band-h">Find out how much power you still have</h2>
+  <div class="acts"><a class="btn" href="https://app.bramiqai.com/login?create=1&amp;next=/center">Try the free example</a><a class="btn line" href="https://app.bramiqai.com/partners?about=demo">Request a demo</a></div>
+</div></section>
 </main>
 <footer class="site-footer"><div class="wrap foot"><a href="#how">How it works</a><a href="#about">About us</a><a href="https://app.bramiqai.com/facilities">Look up a data center</a><a href="https://app.bramiqai.com/guide">Power contract guide</a><a href="https://app.bramiqai.com/security">Security</a><a href="https://app.bramiqai.com/terms">Terms</a><a href="https://app.bramiqai.com/privacy">Privacy</a><a href="mailto:info@bramiqai.com">info@bramiqai.com</a></div></footer>
 <script>
@@ -365,7 +383,7 @@ section.s{padding:44px 0 28px}
 (function(){var k="bramiq-look",root=document.documentElement,bs=document.querySelectorAll("[data-look]");
 function cur(){return root.getAttribute("data-theme")==="light"?"light":"dark"}
 function paint(){var l=cur(),n=l==="dark"?"light":"dark";for(var i=0;i<bs.length;i++){bs[i].textContent=n==="light"?"Light mode":"Dark mode";bs[i].setAttribute("aria-label","Switch to "+n+" mode")}
-var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",l==="light"?"#FFFFFF":"#1A1C1D");
+var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",l==="light"?"#F6F6F6":"#1D1D1D");
 var as=document.querySelectorAll('a[href^="https://app.bramiqai.com"]');for(var j=0;j<as.length;j++){try{var u=new URL(as[j].getAttribute("href"));u.searchParams.set("look",l);as[j].setAttribute("href",u.toString())}catch(e){}}}
 for(var i=0;i<bs.length;i++)bs[i].addEventListener("click",function(){var n=cur()==="dark"?"light":"dark";root.setAttribute("data-theme",n);try{localStorage.setItem(k,n)}catch(e){}paint()});
 paint()})();
