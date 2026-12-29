@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BramiqAI for Africa | How much power can you still sell?</title>
+<meta name="description" content="What published figures show about data center power in Nigeria, South Africa and Kenya, and how BramiqAI works out how much a site can still sell.">
+<meta name="theme-color" content="#0B0B0B">
+<meta property="og:title" content="BramiqAI for Africa | How much power can you still sell?">
+<meta property="og:description" content="What published figures show about data center power in Nigeria, South Africa and Kenya, and how BramiqAI works out how much a site can still sell.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://bramiqai.com/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg">
+<style>
+@font-face{font-family:"Source Serif 4";src:url(/source-serif-4.woff2) format("woff2");font-weight:200 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url(/source-sans-3.woff2) format("woff2");font-weight:200 900;font-style:normal;font-display:swap}
+:root{--paper:#0B0B0B;--raised:#1A1A1A;--ink:#FFFFFF;--soft:#CFCDC8;--rule:#3A3A3A;--bar:#E2DFD8;--signal:#7FB0FF;--signal-text:#A9CAFF;--signal-ink:#0B0B0B;--btn:#FFFFFF;--over:#FF1469;--lv1:#2E9E5B;--lv2:#F4D03F;--lv3:#E08A1E;--lv4:#D64545;--tint:255 255 255;--map-line:#6A6F78;--logo:brightness(0) invert(1);color-scheme:dark}
+:root[data-theme="light"]{--over:#E80058;--paper:#FFFFFF;--raised:#F3F3F2;--ink:#0B0B0B;--soft:#494742;--rule:#CFCDC8;--bar:#0B0B0B;--signal:#1B55A5;--signal-text:#164687;--signal-ink:#FFFFFF;--btn:#0B0B0B;--lv3:#E08A1E;--tint:11 11 11;--map-line:#A9A7A1;--logo:brightness(0);color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 "Source Sans 3","Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure,ol,ul,dl,dd{margin:0;padding:0}
+ol,ul{list-style:none}
+h1,h2,h3{font-weight:600;}
+h1,h2{font-family:"Source Serif 4",Georgia,serif}
+h1{font-size:clamp(2.15rem,3.7vw,3.05rem);line-height:1.14;}
+h2{font-size:1.75rem;line-height:1.25;}
+h3{font-size:1.25rem;line-height:1.35;}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+main{overflow-x:clip}
+/* map */
+.mapbox{margin-top:22px;min-height:326px}
+.bq{position:relative}.bq-top{display:flex;justify-content:space-between;min-height:34px;gap:16px}.bq-place{font-weight:500}
+.bq-acts button{background:none;border:0;color:var(--ink);text-decoration:underline;text-underline-offset:4px;padding:4px 0;font-size:16px}
+.bq-plot{position:relative}.bq-plot svg{display:block;width:100%;height:auto}
+.bq-state{fill:var(--raised);stroke:var(--map-line);cursor:pointer;outline:0;transition:fill .15s}.bq-state:hover,.bq-state:focus-visible{fill:rgb(var(--tint) / 13%)}.bq-state.on{fill:rgb(var(--tint) / 9%)}.bq-state.off{opacity:.45}
+.bq-dots{pointer-events:none}.bq-dots circle{fill:var(--signal);fill-opacity:.62}.bq-dots circle.off{fill-opacity:.12}.bq-ring{fill:none;stroke:var(--ink);pointer-events:none}.bq-when{color:var(--soft)}
+.src{font-size:14.5px;color:var(--soft);max-width:92ch;margin-top:14px}
+main p a,main dd a{text-decoration-color:var(--soft)}
+main p a:hover,main dd a:hover{text-decoration-color:currentColor}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--signal);outline-offset:4px}
+::selection{background:var(--signal);color:var(--signal-ink)}
+.wrap{width:min(1080px,calc(100% - 80px));margin-inline:auto}
+.soft{color:var(--soft)}
+.site-header{border-bottom:1px solid var(--rule)}
+.bar{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo img{width:138px;height:35px;object-fit:contain;object-position:left center;display:block;filter:var(--logo)}
+.nav{display:flex;align-items:center;gap:28px;font-size:15.5px;white-space:nowrap}
+.nav a:not(.btn){text-decoration:none}
+.nav a:not(.btn):hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:11px 22px;border-radius:4px;background:var(--btn);color:var(--signal-ink);font-weight:500;font-size:16px;text-decoration:none}
+.btn:hover{text-decoration:underline}
+.btn.line{background:none;color:var(--ink);border:1px solid var(--soft)}.btn.line:hover{border-color:var(--ink)}
+.nav .btn{min-height:42px;padding:8px 16px;font-size:15px}
+.menu-btn{display:none;background:none;border:1px solid var(--rule);border-radius:4px;color:var(--ink);padding:9px 16px;font-size:15px}
+dialog{background:var(--paper);color:var(--ink);position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:20px}
+dialog:not([open]){display:none}
+dialog .menu-btn{display:block}.hero{grid-template-columns:1fr;gap:36px}.shot{margin-right:calc((100vw - min(1080px,100vw - 80px)) / -2 - 40px);min-width:0}
+.two{display:grid;grid-template-columns:minmax(330px,.85fr) 1.3fr;gap:56px;align-items:center}
+dialog .bar{min-height:56px}
+dialog nav{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:28px;font-size:20px}
+dialog nav a:not(.btn){text-decoration:none;padding:8px 0}
+dialog nav .btn{margin-top:14px}
+.btn:hover{filter:brightness(.92)}
+.btn:active{filter:brightness(.85)}
+.hero{padding:58px 0 34px}
+.shot{margin-right:calc((100vw - min(1080px,100vw - 80px)) / -2 - 40px);min-width:0}
+.shot img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:4px}
+.shot .l,[data-theme="light"] .shot .d{display:none}[data-theme="light"] .shot .l{display:block}
+.shot figcaption{font-size:14.5px;color:var(--soft);margin-top:10px}
+.hero-top{display:grid;grid-template-columns:1.25fr 1fr;gap:30px 72px;align-items:end}
+.hero-top p{font-size:19px}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:26px}
+.year{margin:0;min-width:0}
+.story{display:grid;grid-template-columns:minmax(290px,.62fr) 1.38fr;gap:64px;padding-bottom:30px;scroll-margin-top:10px}
+.stick{position:sticky;top:max(24px,calc(50vh - 280px))}
+.step{min-height:78vh;display:flex;flex-direction:column;justify-content:center;opacity:.38;transition:opacity .35s}
+.step:first-child{min-height:62vh}.step.on,.step:focus-within{opacity:1}
+.step p{margin-top:12px}.step b{font-weight:600}
+.limit,.unused{transition:top .7s cubic-bezier(.3,.8,.3,1),height .7s cubic-bezier(.3,.8,.3,1),opacity .4s}.over{transition:clip-path .7s cubic-bezier(.3,.8,.3,1)}
+.held .limit,.held .unused,.held .over{transition:none}
+.no-limit .limit{opacity:0;pointer-events:none}.no-limit .unused{opacity:0}.no-limit .over{visibility:hidden}
+.peak{position:absolute;opacity:0;transition:opacity .4s;pointer-events:none;background:var(--paper);padding:1px 7px;border-radius:3px;font-size:15px;white-space:nowrap}.peak b{font-weight:600}.show-peak .peak{opacity:1}
+.dot2{position:absolute;width:11px;height:11px;border-radius:50%;background:var(--signal);transform:translate(-50%,-50%);opacity:0;transition:opacity .4s}.show-peak .dot2{opacity:1}
+.who{margin-top:22px}.who>div{display:grid;grid-template-columns:.7fr 1.3fr;gap:6px 48px;padding:20px 0;border-top:1px solid var(--rule)}.who dt{font-weight:600;font-size:1.15rem;line-height:1.4}
+.year figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px;font-size:15.5px;margin-bottom:14px}
+.plot{position:relative;height:360px;cursor:crosshair;touch-action:pan-y;border-bottom:1px solid var(--ink)}
+[data-theme="light"] .plot{background-image:linear-gradient(to right,#E2E2E2 1px,transparent 1px),linear-gradient(to bottom,#E2E2E2 1px,transparent 1px);background-size:calc(100%/24) 42.5px}
+.plot svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.plot path{stroke:var(--bar);stroke-width:2.1;fill:none}
+.unused{position:absolute;left:0;right:0;background:var(--signal);opacity:.28;pointer-events:none}
+.over{pointer-events:none}.plot .over path{stroke:var(--over)}
+.limit{position:absolute;left:0;right:0;height:34px;margin-top:-17px;cursor:ns-resize;touch-action:none}
+.limit::before{content:"";position:absolute;left:0;right:0;top:16px;border-top:2px solid var(--ink)}
+.limit .tag{right:44px;bottom:21px;background:var(--paper);padding:0 6px;border-radius:3px;white-space:nowrap}
+.grip{position:absolute;right:8px;top:7px;width:26px;height:20px;border-radius:4px;background:var(--ink)}
+.grip::before,.grip::after{content:"";position:absolute;left:7px;right:7px;border-top:2px solid var(--paper)}.grip::before{top:6px}.grip::after{top:12px}
+.veil{position:absolute;top:0;bottom:0;left:100%;right:0;background:var(--paper);opacity:.86;pointer-events:none}.mark{position:absolute;top:0;bottom:0;width:1px;background:var(--soft);pointer-events:none}
+.tipbox,.bq-tip{position:absolute;z-index:5;pointer-events:none;background:var(--paper);border:1px solid var(--soft);border-radius:4px;padding:10px 14px;font-size:15px;line-height:1.5;box-shadow:0 6px 20px rgb(0 0 0 / 16%);white-space:nowrap}
+.tipbox b,.bq-tip b{font-weight:600;font-variant-numeric:tabular-nums}.tipbox .soft{display:block}
+.calc{display:grid;grid-template-columns:1fr 130px;gap:14px 22px;align-items:end;margin-top:20px}
+.calc label{font-size:15px;color:var(--soft);display:grid;gap:6px}
+.calc input{font:inherit;font-size:17px;color:var(--ink);accent-color:var(--signal)}
+.calc input[type=number]{background:var(--paper);border:1px solid var(--soft);border-radius:4px;padding:7px 10px;width:100%}
+.calc input[type=range]{width:100%;height:32px;margin:0;cursor:pointer}
+.calc p{grid-column:1/-1;font-size:18px;line-height:1.5;margin:0;min-height:5.6em}.calc b{font-weight:600}
+.tag{position:absolute;font-size:15px;line-height:1.35}
+.tag b{font-weight:500}
+.narrow{display:none}
+.dot{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--signal);border:2px solid var(--paper);transform:translate(-50%,-50%);box-sizing:content-box}
+.gap{position:absolute;bottom:0;font-size:13px;line-height:1.3;color:var(--soft);writing-mode:vertical-rl;transform:rotate(180deg);padding-top:0;white-space:nowrap}
+.months{position:relative;height:26px;font-size:14px;color:var(--soft);margin-top:8px}
+.months span{position:absolute}
+.year .src{font-size:14.5px;color:var(--soft);max-width:92ch;margin-top:14px}
+section.s{padding:44px 0 28px}
+.uses{display:grid;gap:22px;max-width:720px;margin-top:18px}
+.uses p{margin-top:2px}
+.prose{max-width:720px}
+.prose p{margin-top:14px}
+.run{margin-top:30px;background:var(--raised);border-radius:4px;padding:34px 36px 30px;display:grid;grid-template-columns:250px 1fr;gap:28px 56px}
+.run figcaption{grid-column:1/-1;font-size:14.5px;color:var(--soft)}
+.run svg{width:100%;max-width:240px;display:block;overflow:visible}
+.run .level{font:600 1.35rem/1.3 "Source Sans 3",sans-serif;margin-top:16px}
+.run .small{font-size:15px;color:var(--soft);margin-top:6px}
+.dial{position:relative;cursor:help}.dial-tip{position:absolute;left:0;top:130px;z-index:6;width:270px;background:var(--paper);color:var(--ink);border:1px solid var(--soft);border-radius:4px;padding:12px 15px;font-size:15px;line-height:1.45;box-shadow:0 6px 20px rgb(0 0 0/22%)}.dial-tip[hidden]{display:none}.dial-tip p{margin:0 0 8px}.dial-tip p:last-child{margin:0}
+.check-ledger li{transition:background .15s}.check-ledger li:hover{background:rgb(128 128 128/12%)}
+.check-ledger li{display:grid;grid-template-columns:1.1fr 116px 1.6fr;gap:4px 20px;padding:12px 0;font-size:15.5px;line-height:1.5}
+.check-ledger li+li{border-top:1px solid var(--rule)}
+.check-ledger .nm{font-weight:500}
+.check-ledger .fd{color:var(--soft)}
+.lv::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;background:var(--soft)}
+.lv:not(.level-low):not(.level-watch):not(.level-high)::before{background:none;box-shadow:inset 0 0 0 1.5px var(--soft)}.lv.level-low::before{background:var(--lv1)}.lv.level-watch::before{background:var(--lv3)}.lv.level-high::before{background:var(--lv4)}
+.site-footer{border-top:1px solid var(--rule);margin-top:44px;padding:26px 0 40px;font-size:15.5px}
+.foot{display:flex;flex-wrap:wrap;gap:10px 28px}
+.foot a{text-decoration:none}.foot a:hover{text-decoration:underline}
+.look{background:none;border:0;color:var(--soft);padding:0;text-align:left;font-size:15.5px}
+.look:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+@media (max-width:1040px){.nav{display:none}.menu-btn{display:block}.hero-top,.two{grid-template-columns:minmax(0,1fr);gap:28px}.shot{margin-right:0}.story{grid-template-columns:minmax(0,1fr);gap:0}.year{order:-1;position:sticky;top:0;z-index:4;background:var(--paper);padding:14px 0 6px;border-bottom:1px solid var(--rule)}.stick{position:static}.year .src{display:none}.step{min-height:62vh}.who>div{grid-template-columns:1fr}.run{grid-template-columns:1fr}}
+@media (max-width:720px){.wrap{width:calc(100% - 40px)}body{font-size:16.5px}.hero{padding:48px 0 56px}.year{margin-top:48px}.plot{height:210px}.plot path{stroke-width:1}.tag{font-size:13.5px}.months{font-size:12px}.months span:nth-child(even){display:none}section.s{padding:34px 0 18px}.run{padding:24px 20px}.check-ledger li{grid-template-columns:1fr auto}.check-ledger .fd{grid-column:1/-1}.gap,.wide{display:none!important}.narrow{display:inline}}
+.touch{display:none}@media (hover:none){.touch{display:inline}.mouse{display:none}}
+@media (max-width:720px){html{-webkit-text-size-adjust:100%}.hero{padding:36px 0 40px}.year{margin-top:28px;padding-top:10px}.plot{height:190px}.step,.step:first-child{min-height:0;justify-content:flex-start;padding:26px 0 30px;opacity:1}.step+.step{border-top:1px solid var(--rule)}.step:last-child{padding-bottom:44px}.calc p{min-height:0!important}body{overflow-x:clip}h1,h2{text-wrap:balance}.calc{grid-template-columns:minmax(0,1fr) 112px}.calc input[type=range]{height:44px}.calc p{font-size:17px}.prose{max-width:none}.foot a,.foot .look{min-height:44px;display:inline-flex;align-items:center}.foot{gap:0 26px}.menu-btn{min-height:44px}#menu nav a,#menu nav .look{min-height:48px;display:flex;align-items:center}.hero .btn,.s .btn{min-height:48px;display:inline-flex;align-items:center}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.journeys{margin-top:26px}.pick{display:flex;flex-wrap:wrap;gap:8px}.pick button{background:none;border:1px solid var(--rule);border-radius:4px;color:var(--ink);padding:9px 16px;font-size:16px;min-height:44px}.pick button:hover{border-color:var(--ink)}.pick button[aria-selected=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.flow{list-style:none;counter-reset:f;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 34px}.flow li{counter-increment:f;border-top:2px solid var(--signal);padding-top:16px}.flow li:before{content:counter(f);font-family:"Source Serif 4",Georgia,serif;font-size:1.6rem;line-height:1}.flow h3{margin:10px 0 6px;font-size:1.12rem;line-height:1.35}.flow p{margin:0}@media (max-width:1040px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:640px){.flow{grid-template-columns:minmax(0,1fr)}}
+.jr{padding:30px 0 8px}.jr+.jr{border-top:1px solid var(--rule)}.tabs .jr{display:none;border:0}.tabs .jr.on{display:block}.tabs .jw{display:none}
+.moment{font-family:"Source Serif 4",Georgia,serif;font-size:1.4rem;line-height:1.35;font-weight:600;max-width:34em}
+.track{position:relative;margin-top:26px}.track svg{position:absolute;left:0;top:112px;width:100%;height:76px;overflow:visible}.track path{fill:none;stroke:var(--signal);stroke-width:2;vector-effect:non-scaling-stroke}
+.track ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:326px}
+.track li{position:relative;padding:0 12px 0 0;font-size:16px;line-height:1.42}.track li p{margin:2px 0 0}.track .by{font-size:14.5px;color:var(--soft)}.track li.us .by{color:var(--signal-text);font-weight:600}.track small{display:block;font-size:14.5px;color:var(--soft);margin-top:3px}
+.track li.me{display:flex;flex-direction:column;justify-content:flex-end;height:98px}.track li.us{padding-top:204px}
+.track li::after{content:"";position:absolute;left:50%;width:13px;height:13px;margin:-6.5px;border-radius:50%;background:var(--paper);border:2px solid var(--signal)}.track li.me::after{top:112px}.track li.us::after{top:188px;background:var(--signal)}
+.go .track svg{animation:jline 1.5s cubic-bezier(.45,.1,.3,1) both}.go .track li{animation:jin .45s ease-out both;animation-delay:calc(var(--i)*.26s)}
+@keyframes jline{from{clip-path:inset(-10px 100% -10px 0)}to{clip-path:inset(-10px 0 -10px 0)}}@keyframes jin{from{opacity:0}}
+.first{margin-top:14px;max-width:46em}.first a{white-space:nowrap}.why{margin-top:46px;font-family:"Source Serif 4",Georgia,serif}
+@media (max-width:860px){.track{margin-top:20px}.track svg{display:none}.track ol{display:block;height:auto;border-left:2px solid var(--signal);margin-left:7px}.track li,.track li.me,.track li.us{display:block;height:auto;padding:0 0 20px 26px}.track li:last-child{padding-bottom:2px}.track li.me::after,.track li.us::after{left:-1px;top:12px}.first{margin-top:20px}.moment{font-size:1.25rem}.pick button{font-size:15.5px;padding:8px 13px}}
+@media (prefers-reduced-motion:reduce){.go .track svg,.go .track li{animation:none}}
+.hold{margin:44px 0 0}.hold .say{margin-top:20px;font-size:19px;max-width:46em;min-height:3.2em}
+.scale{position:relative;height:104px;margin-top:62px;border-bottom:1px solid var(--ink)}
+.scale>div{position:absolute;bottom:0}.scale .now{left:0;width:30%;height:64px;background:var(--bar)}.scale .ask{left:30%;width:31.25%;height:64px;background:rgb(var(--tint) / 9%);border:1.5px solid var(--ink);border-left:0;border-bottom:0}
+.scale .past{left:40%;width:21.25%;height:64px;background:var(--over);opacity:0;transition:opacity .35s .25s}
+.scale .line{left:80%;top:-18px;border-left:3px solid var(--ink);transition:left .7s cubic-bezier(.3,.8,.3,1),opacity .35s}
+.scale .line span{position:absolute;right:10px;top:-14px;white-space:nowrap;font-size:16px}.scale b{font-weight:600}
+.scale>span{position:absolute;bottom:9px;font-size:15px;line-height:1.3;pointer-events:none}.scale>span b{display:block}.nm-now{left:14px;color:var(--paper)}.nm-ask{left:calc(30% + 14px)}
+.hold[data-at="2"] .line{opacity:0}.hold[data-at="3"] .line{left:40%}.hold[data-at="3"] .line span{right:auto;left:10px}
+.ticks{position:relative;height:26px;font-size:14px;color:var(--soft);margin-top:8px}.ticks span{position:absolute;transform:translateX(-50%)}.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+.size{display:grid;grid-template-columns:auto minmax(180px,420px) auto;justify-content:start;align-items:center;gap:6px 22px;margin-top:14px;font-size:16px}.size input{width:100%;height:44px;accent-color:var(--signal);cursor:pointer}.size label{min-width:270px}.size b{font-weight:600}.size .look{min-height:44px}
+.pull{position:absolute;bottom:0;left:61.25%;width:28px;height:64px;margin-left:-14px;cursor:ew-resize;touch-action:none;z-index:2}.pull::before{content:"";position:absolute;left:11px;top:18px;width:6px;height:28px;border-radius:3px;background:var(--ink)}
+.scale{cursor:crosshair;touch-action:pan-y;outline-offset:8px}.scale.grab{cursor:ew-resize}.scale .see{display:none;position:absolute;top:-6px;bottom:0;height:auto;width:1px;background:var(--ink);z-index:3;pointer-events:none}.scale .see.on{display:block}.scale .tipbox{bottom:auto;top:calc(100% + 34px);z-index:6}.scale .hot{filter:brightness(1.25)}[data-theme="light"] .scale .ask.hot{filter:brightness(.9)}
+.reads{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 32px;margin-top:22px}.reads dt{font-size:15px;color:var(--soft)}.reads dd{font-size:1.4rem;line-height:1.3;font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px}
+.pick button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}section.lead{padding-bottom:36px}
+@media (max-width:720px){.size{grid-template-columns:1fr auto}.size label{grid-column:1/-1;min-width:0}.reads{grid-template-columns:1fr 1fr}.reads dd{font-size:1.2rem}.hold .pick{flex-direction:column}.hold .pick button{text-align:left}.hold .say{font-size:17.5px;min-height:6.4em}.scale>span{font-size:13.5px}.nm-now{left:8px}.nm-ask{left:calc(30% + 8px)}}
+@media (prefers-reduced-motion:reduce){.scale .line,.scale .past{transition:none}}
+.strip{display:block;width:100%;height:auto;aspect-ratio:1800/420;object-fit:cover;margin:26px 0 8px}
+.crew{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;list-style:none;margin:24px 0 26px;padding:0}
+.crew li{min-height:330px;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;background:#0F0F0F center top/cover no-repeat;color:#FFFFFF}
+.crew h3{font-size:1.35rem;margin-bottom:6px}.crew p{margin:0;font-size:16px;line-height:1.42;color:#DAD8D4;min-height:7.1em}
+.crew li:nth-child(1){background-image:url(/agent-1.webp)}.crew li:nth-child(2){background-image:url(/agent-2.webp)}.crew li:nth-child(3){background-image:url(/agent-3.webp)}.crew li:nth-child(4){background-image:url(/agent-4.webp)}
+.band{margin-top:44px;background:#0B0A09 url(/fan.webp) center/cover no-repeat;color:#FFFFFF}.band .wrap{min-height:460px;display:flex;flex-direction:column;justify-content:flex-end;padding:56px 0}.band h2{font-size:clamp(2rem,3.6vw,3rem);max-width:12em;color:#FFFFFF}.band .btn{background:#FFFFFF;color:#0B0B0B}.band .btn.line{background:rgb(0 0 0/45%);color:#FFFFFF;border-color:#C6C4BF}
+.band+*{margin-top:0}
+@media (max-width:1040px){.crew{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:720px){.strip{aspect-ratio:1800/620}.crew li{min-height:290px;padding:16px}.crew h3{font-size:1.15rem}.crew p{font-size:15px;min-height:8.4em}.band{background-position:62% 50%}.band .wrap{min-height:400px;padding:40px 0}}
+
+.af-lead{margin-top:8px}#af-tabs{margin-top:22px}.af-p{margin-top:30px}.af-p[hidden]{display:none}.af-say{margin-top:8px;font-size:19px;max-width:44em}
+.af-chart{position:relative;margin-top:34px}.af-bars{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:4px;height:210px;border-bottom:1px solid var(--ink)}
+.af-bars button{background:none;border:0;padding:0;height:100%;display:flex;align-items:flex-end;min-width:0}.af-bars i{display:block;width:100%;background:var(--bar)}.af-bars .d i,.k-dies{background:var(--signal)!important}.af-bars .o i,.k-over{background:var(--over)!important}.af-bars button:hover i{filter:brightness(.82)}.af-bars button:focus-visible{outline-offset:1px}
+.af-chart .tipbox{top:0}.af-chart .tipbox .soft{display:block}
+.af-next{margin-top:52px;padding-top:30px;border-top:1px solid var(--rule);max-width:none}.af-next+p{max-width:44em}
+.af-weeks{display:grid;gap:4px;height:220px;border-bottom:1px solid var(--ink)}.af-weeks button{background:none;border:0;padding:0;height:100%;min-width:0;display:flex;flex-direction:column;justify-content:flex-end}.af-weeks i{display:block;width:100%;background:var(--bar)}.af-weeks .dz{background:var(--signal)}.af-weeks button:hover i{filter:brightness(.82)}.af-weeks button:focus-visible{outline-offset:1px}
+.af-ax{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);margin-top:8px}
+.af-key{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:14px;font-size:15.5px}.af-key i{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;background:var(--bar)}
+.af-acts .btn{min-height:44px;padding:8px 18px}.af-acts .look{min-height:44px}
+.af-in{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:16px 32px;margin-top:26px;align-items:end}.af-in.two-in{grid-template-columns:1fr 1fr}.af-in label{display:block;font-size:16px}.af-in b{font-weight:600}.af-in input{display:block;width:100%;margin-top:6px;height:44px;accent-color:var(--signal)}.af-in input[type=number]{background:var(--paper);color:var(--ink);border:1px solid var(--soft);border-radius:4px;padding:7px 10px;font:inherit}
+.af-one{position:relative;display:flex;height:84px;margin-top:30px;cursor:crosshair;touch-action:pan-y}.af-one>div:not(.tipbox){display:flex;align-items:center;overflow:hidden;white-space:nowrap;font-size:16px;font-weight:600}.af-one .u{background:var(--bar);color:var(--paper)}.af-one .n{background:var(--signal);color:var(--signal-ink)}.af-one .u,.af-one .n{text-indent:16px}.af-one .tipbox{top:-52px}
+:root{--af-on:#0B0B0B}:root[data-theme="light"]{--af-on:#FFFFFF}
+.af-two{display:grid;grid-template-columns:1fr 1fr;gap:28px 72px;margin-top:20px}.af-two ul{margin-top:10px}.af-two li{padding:12px 0;border-top:1px solid var(--rule)}.af-two p{margin-top:12px}
+@media (max-width:720px){.af-in,.af-in.two-in,.af-two{grid-template-columns:minmax(0,1fr)}.af-weeks{gap:2px;height:180px}.af-say{font-size:17px}.af-say{min-height:0}.af-one{height:68px}.af-one>div:not(.tipbox){font-size:14px}.af-one .u,.af-one .n{text-indent:10px}}
+</style>
+<script>
+(function(){var k="bramiq-look",l="light";try{var q=new URLSearchParams(location.search),a=q.get("look");if(a==="light"||a==="dark"){l=a;try{localStorage.setItem(k,l)}catch(e){}q.delete("look");var r=q.toString();history.replaceState(null,"",location.pathname+(r?"?"+r:"")+location.hash)}else{var s=null;try{s=localStorage.getItem(k)}catch(e){}if(s==="light"||s==="dark")l=s}}catch(e){}document.documentElement.setAttribute("data-theme",l);window.__look=l})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap bar">
+    <a href="/" class="logo" aria-label="bramiqai"><img src="/logo.svg" alt="bramiqai"></a>
+    <nav class="nav" aria-label="Main navigation"><a href="/#how">How it works</a><a href="/#about">About us</a><a href="https://app.bramiqai.com/pricing">Pricing</a><a href="https://app.bramiqai.com/partners">Partners</a><a href="https://app.bramiqai.com/partners?about=demo">Request a demo</a><a href="https://app.bramiqai.com/login">Sign in</a><button type="button" class="look" data-look></button><a class="btn" href="https://app.bramiqai.com/login?create=1">Create account</a></nav>
+    <button type="button" class="menu-btn" id="menu-open" aria-haspopup="dialog">Menu</button>
+  </div>
+  <dialog id="menu" aria-label="Navigation menu">
+    <div class="bar"><a href="/" class="logo" aria-label="bramiqai"><img src="/logo.svg" alt="bramiqai"></a><button type="button" class="menu-btn" id="menu-close">Close</button></div>
+    <nav aria-label="Mobile navigation"><a href="/#how">How it works</a><a href="/#about">About us</a><a href="https://app.bramiqai.com/partners?about=demo">Request a demo</a><a href="https://app.bramiqai.com/pricing">Pricing</a><a href="https://app.bramiqai.com/guide">Power contract guide</a><a href="https://app.bramiqai.com/partners">Partners</a><a href="https://app.bramiqai.com/login">Sign in</a><a href="https://app.bramiqai.com/facilities">Look up a data center</a><a class="btn" href="https://app.bramiqai.com/login?create=1">Create account</a><button type="button" class="look" data-look style="margin-top:18px"></button></nav>
+  </dialog>
+</header>
+<main>
+<section class="hero wrap" aria-labelledby="af-h">
+  <div class="hero-top">
+    <h1 id="af-h">How much power can your data center still sell?</h1>
+    <div><p>Data centers across Africa are adding customers on power that is costly and often shared between the grid and generators. BramiqAI works out how much room a site has left from its own readings, and keeps a record of who approved the number.</p>
+    <div class="acts"><a class="btn" href="mailto:info@bramiqai.com?subject=BramiqAI%20in%20Africa">Talk to us</a><a class="btn line" href="#af-now">See what's live today</a></div></div>
+  </div>
+</section>
+
+<section class="s" id="example"><div class="wrap">
+  <h2>What the public numbers show</h2>
+  <p class="soft af-lead">Every figure here has been published, and each one links to its source.</p>
+  <div class="pick" role="tablist" aria-label="Country" id="af-tabs"><button type="button" role="tab" id="t-ng" aria-controls="p-ng" aria-selected="true">Nigeria</button><button type="button" role="tab" id="t-za" aria-controls="p-za" aria-selected="false" tabindex="-1">South Africa</button><button type="button" role="tab" id="t-ke" aria-controls="p-ke" aria-selected="false" tabindex="-1">Kenya</button></div>
+
+  <div class="af-p" id="p-ng" role="tabpanel" aria-labelledby="t-ng">
+    <p class="moment">About 30% of Nigeria's live data center capacity isn't used by customers yet</p>
+    <p class="af-say">That's roughly 8 of 28 megawatts. The count can't say how much of it each site has the power to fill. Only the site's own readings can.</p>
+    <div class="af-one" id="ng-bar" tabindex="0" role="img"><div class="u"></div><div class="n"></div><div class="tipbox" hidden></div></div>
+    <p class="src">Estimates for commercial data centers in 2025 from <a href="https://cms.d4dhub.eu/assets/Initiatives/Data-Governance-in-Africa/Digital-Investment-Facility/Data-Center-Market-Briefs-Nigeria-2026.pdf">Xalam Analytics</a>, which also counts about 45 megawatts under construction.</p>
+
+    <p class="moment af-next">At one site in Abuja, diesel supplied 38% of the grid and generator power</p>
+    <p class="af-say">These are weekly meter readings from Nile University of Nigeria. In the first week of July the grid delivered nothing and the campus ran on generators and solar.</p>
+    <div class="af-chart"><div class="af-weeks" id="nu" role="group" aria-label="Average megawatt-hours a week from the grid and from diesel generators"></div><div class="tipbox" id="nu-tip" hidden></div></div>
+    <div class="af-ax" aria-hidden="true"><span>Late May</span><span>Mid September</span><span>End of December</span></div>
+    <ul class="af-key"><li><i class="k-grid"></i>Grid</li><li><i class="k-dies"></i>Diesel generators</li></ul>
+    <dl class="reads"><div><dt>From the grid</dt><dd>741 MWh</dd></div><div><dt>From diesel</dt><dd>462 MWh</dd></div><div><dt>That diesel at today's price</dt><dd id="nu-d"></dd></div><div><dt>Same power from the grid</dt><dd id="nu-g"></dd></div></dl>
+    <p class="src">The site is a university and not a data center. We use it because its readings are open to everyone (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10365978/">article</a>, <a href="https://data.mendeley.com/datasets/d6tzhvp8pr/3">data, CC BY 4.0</a>). We took the 31 weeks where the meter readings run on without a break or a printing error, and left out solar. Costs are our sum, using <a href="https://techcabal.com/2025/11/04/rack-centre-goes-hybrid-with-gas-and-solar/">270 litres of diesel for each megawatt-hour</a>, <a href="https://businessday.ng/energy/article/dangote-refinery-adjusts-diesel-prices-27-times-in-2026/">₦1,380 a litre</a> and a <a href="https://www.lineserve.net/blog/datacenters-in-nigeria">grid tariff of ₦209.50 a kilowatt-hour</a>. Weekly readings can't show whether the grid was on while a generator ran. Hourly ones can.</p>
+  </div>
+
+  <div class="af-p" id="p-za" role="tabpanel" aria-labelledby="t-za" hidden>
+    <p class="moment">Teraco's sites are built for 189 megawatts of servers and drew about 46 on average in 2025</p>
+    <p class="af-say">A gap like this is normal for a company that is growing. Some of that room may already be sold, and some opened during the year. From outside, nobody can tell how much is left.</p>
+    <div class="af-one" id="te-bar" tabindex="0" role="img"><div class="u"></div><div class="n"></div><div class="tipbox" hidden></div></div>
+    <p class="src">Capacity is from <a href="https://online.flippingbook.com/view/112259354/10/">Electricity + Control, October 2025</a>. Use is <a href="https://techcentral.co.za/teraco-energy-consumption-sediba-solar/285665/">399.3 gigawatt-hours in 2025</a>, from Teraco's sustainability report, and includes cooling. An average is lower than the busiest hour. Teraco isn't a customer of ours.</p>
+
+    <p class="moment af-next">What does unused grid capacity cost?</p>
+    <p class="af-say" id="za-say" role="status"></p>
+    <div class="af-in two-in"><label>Reserved and never used <b id="za-n-o"></b><input type="range" id="za-n" min="100" max="20000" step="100" value="1000"></label></div>
+    <dl class="reads"><div><dt>Each month</dt><dd id="za-m"></dd></div><div><dt>Each year</dt><dd id="za-y"></dd></div></dl>
+    <p class="src">This uses Eskom's <a href="https://www.terawatt.co.za/notified-maximum-demand-how-to-reduce-nmd/">distribution network capacity charge for 2026/27</a>, R39.13 for each kVA a month before tax, for a supply from 500 V to below 66 kV. It's billed on the power a customer reserved or the most it used in 12 months, whichever is higher. A site that buys from a city pays that city's rates. kVA is kilovolt-amperes, the unit grid capacity is sold in.</p>
+  </div>
+
+  <div class="af-p" id="p-ke" role="tabpanel" aria-labelledby="t-ke" hidden>
+    <p class="moment">In Kenya, the busiest 15 minutes set the charge for the whole month</p>
+    <p class="af-say" id="ke-say" role="status"></p>
+    <div class="af-in two-in"><label>Take off the peak <b id="ke-c-o"></b><input type="range" id="ke-c" min="50" max="5000" step="50" value="100"></label></div>
+    <dl class="reads"><div><dt>Saved each month</dt><dd id="ke-m"></dd></div><div><dt>Saved each year</dt><dd id="ke-y"></dd></div></dl>
+    <p class="src">This uses Kenya Power's <a href="https://www.stimatracker.com/">demand charge for customers supplied at 11 kV</a>, KSh 700 for each kVA a month, in the schedule that started in July 2025. The charge follows <a href="https://ecolinkpowersystems.com/industrial-solar-solutions-kenya/">the highest 15 minutes in the billing period</a>. Tax and other charges are left out. We haven't found open readings from a Kenyan data center yet. kVA is kilovolt-amperes.</p>
+  </div>
+</div></section>
+
+<section class="s"><div class="wrap">
+  <h2>Why this matters now</h2>
+  <dl class="who">
+    <div><dt>Power is a large part of the bill</dt><dd>For many Nigerian operators, energy is <a href="https://nairametrics.com/2026/08/22/nigeria-is-building-more-data-centres-but-power-and-water-could-decide-who-survives/">more than 35% of running costs</a>. In Lagos, <a href="https://thewillnews.com/lagos-band-a-feeders-record-zero-power-supply-hours-in-august-laserc/">98 of 412 Band A power lines</a>, which are meant to get at least 20 hours a day, missed their target in August 2026.</dd></div>
+    <div><dt>New customers are on the way</dt><dd>From January 1, 2027, the Central Bank of Nigeria requires <a href="https://techcabal.com/2026/12/28/nigeria-data-centres-coalition-deadline/">payment data to be kept in the country</a>. Operators taking on that work need to know how much load their power can carry.</dd></div>
+    <div><dt>Much more is being built</dt><dd>Nigeria's capacity is expected to go <a href="https://nairametrics.com/2026/08/22/nigeria-is-building-more-data-centres-but-power-and-water-could-decide-who-survives/">from about 56 megawatts to more than 218</a>. Across Africa <a href="https://regenerativeafrica.com/africa-ai-data-centres-2026-capacity-by-country/">about 450 megawatts</a> is running today, and most of it is in South Africa.</dd></div>
+  </dl>
+</div></section>
+
+<section class="s" id="af-now"><div class="wrap">
+  <h2>What's live and what we're building</h2>
+  <div class="af-two">
+    <div><h3>Live today</h3><ul><li>Upload a file of power readings and see the highest one, with gaps in the file pointed out</li><li>Compare it with the contract and see what was never used</li><li>Check whether there's room for more servers</li><li>Keep each power limit with the person who approved it</li></ul><p class="soft">It works in kilowatts and US dollars, and it only reads data. It never sends a command to equipment.</p><p><a href="https://app.bramiqai.com/login?create=1">Try it with example data</a></p></div>
+    <div><h3>Next, for Africa</h3><ul><li>Which source ran each hour, from grid, gas, diesel and solar records</li><li>Fuel deliveries and generator hours next to the power readings</li><li>Prices in naira, rand and shillings</li><li>Local contracts and tariffs, including capacity sold in kVA</li></ul><p class="soft">The readings on this page are weekly, and hourly ones would show much more. We want to build this with the first operators who share a month of records.</p></div>
+  </div>
+</div></section>
+
+<section class="s"><div class="wrap">
+  <h2>Who we'd like to hear from</h2>
+  <dl class="who">
+    <div><dt>Data center operators</dt><dd>Send us one month of power and generator records and we'll work out the first report with you. <a href="mailto:info@bramiqai.com?subject=A%20month%20of%20records%20from%20our%20site">Email us about a pilot</a></dd></div>
+    <div><dt>Investors</dt><dd>If you back data centers, energy or software in Africa, we'd like to show you the live product and talk through the plan. <a href="mailto:info@bramiqai.com?subject=Investing%20in%20BramiqAI">Email the founder</a></dd></div>
+    <div><dt>Partners</dt><dd>We'd like to work with engineers, equipment suppliers and power companies who already know these sites. <a href="https://app.bramiqai.com/partners">Contact us</a></dd></div>
+  </dl>
+  <div class="prose"><p>I led products in liquid cooling and sustainable computing, and co-founded an online commerce platform that reached more than 50 countries. I started BramiqAI so that the people who buy, sell and approve power can work from the same numbers.</p>
+  <p class="soft">Ayobami Adegbite, PhD<br>Founder, BramiqAI. <a href="https://www.linkedin.com/in/ayodamia">Connect on LinkedIn</a></p>
+  <p class="src">BramiqAI is a member of NVIDIA Inception, NVIDIA's program for startups. This page is for information and isn't an offer to sell shares.</p></div>
+</div></section>
+</main>
+<footer class="site-footer"><div class="wrap foot"><a href="/#how">How it works</a><a href="/#about">About us</a><a href="https://app.bramiqai.com/facilities">Look up a data center</a><a href="https://app.bramiqai.com/guide">Power contract guide</a><a href="https://app.bramiqai.com/security">Security</a><a href="https://app.bramiqai.com/terms">Terms</a><a href="https://app.bramiqai.com/privacy">Privacy</a><a href="mailto:info@bramiqai.com">info@bramiqai.com</a></div></footer>
+<script>
+(function () {
+  var menu = document.getElementById("menu"), wide = window.matchMedia("(min-width: 1041px)");
+  document.getElementById("menu-open").addEventListener("click", function () { menu.showModal(); document.body.style.overflow = "hidden"; });
+  document.getElementById("menu-close").addEventListener("click", function () { menu.close(); });
+  menu.addEventListener("close", function () { document.body.style.overflow = ""; });
+  menu.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { menu.close(); }); });
+  wide.addEventListener("change", function () { if (wide.matches && menu.open) menu.close(); });
+})();
+</script>
+<script>
+(function(){var k="bramiq-look",root=document.documentElement,bs=document.querySelectorAll("[data-look]");
+function cur(){return root.getAttribute("data-theme")==="light"?"light":"dark"}
+function paint(){var l=cur(),n=l==="dark"?"light":"dark";for(var i=0;i<bs.length;i++){bs[i].textContent=n==="light"?"Light mode":"Dark mode";bs[i].setAttribute("aria-label","Switch to "+n+" mode")}
+var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",l==="light"?"#FFFFFF":"#0B0B0B");
+var as=document.querySelectorAll('a[href^="https://app.bramiqai.com"]');for(var j=0;j<as.length;j++){try{var u=new URL(as[j].getAttribute("href"));u.searchParams.set("look",l);as[j].setAttribute("href",u.toString())}catch(e){}}}
+for(var i=0;i<bs.length;i++)bs[i].addEventListener("click",function(){var n=cur()==="dark"?"light":"dark";root.setAttribute("data-theme",n);try{localStorage.setItem(k,n)}catch(e){}paint()});
+paint()})();
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function n0(x){return Math.round(x).toLocaleString("en-US")}
+function short(s,x){return x>=1e9?s+(x/1e9).toFixed(1)+" billion":x>=1e6?s+(x/1e6).toFixed(1)+" million":s+n0(x)}
+function num(e){var v=parseFloat(e.value);return isFinite(v)&&v>=0?v:0}
+/* country tabs */
+var ids=["ng","za","ke"],tabs=ids.map(function(i){return $("t-"+i)});
+function show(k,focus){ids.forEach(function(i,j){var on=j===k;tabs[j].setAttribute("aria-selected",on);tabs[j].tabIndex=on?0:-1;$("p-"+i).hidden=!on});if(focus)tabs[k].focus()}
+tabs.forEach(function(b,k){b.onclick=function(){show(k)};b.onkeydown=function(e){var d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(d){e.preventDefault();show((k+d+3)%3,true)}}});
+var h={"#nigeria":0,"#south-africa":1,"#kenya":2}[location.hash];if(h!=null)show(h);
+/* Nile University, weekly meter readings: label, weeks, grid MWh, diesel MWh */
+var W=[["May 27 to June 3",1,28,37],["June 3 to 10",1,23,29],["June 10 to 17",1,15,25],["June 17 to 24",1,28,34],["June 24 to July 1",1,24,16],["July 1 to 8",1,0,21],["July 8 to 15",1,17,6],["July 15 to 22",1,20,8],["July 22 to 29",1,32,7],["July 29 to August 12",2,12,13],["August 12 to 19",1,19,7],["August 19 to 26",1,21,4],["August 26 to September 2",1,21,2],["September 2 to 9",1,12,4],["September 9 to 16",1,17,3],["September 16 to 23",1,13,7],["September 23 to 30",1,23,11],["September 30 to October 7",1,131,12],["October 7 to November 4",4,46,69],["November 4 to 11",1,36,17],["November 11 to 18",1,64,16],["November 18 to 25",1,11,18],["November 25 to December 2",1,107,33],["December 2 to 23",3,13,60],["December 23 to 30",1,8,3]];
+var nb=$("nu"),nt=$("nu-tip"),wb=[],tg=0,td=0,mx=0;W.forEach(function(w){tg+=w[2];td+=w[3];mx=Math.max(mx,(w[2]+w[3])/w[1])});
+nb.style.gridTemplateColumns=W.map(function(w){return "minmax(0,"+w[1]+"fr)"}).join(" ");
+function nh(i){if(i<0){nt.hidden=true;return}var w=W[i],b=wb[i];nt.innerHTML="<b>"+w[0]+"</b><span class=soft>"+(w[1]>1?w[1]+" weeks, one reading":"One week")+"</span>Grid <b>"+w[2]+" MWh</b><br>Diesel <b>"+w[3]+" MWh</b>";nt.hidden=false;var x=b.offsetLeft+b.offsetWidth/2-nt.offsetWidth/2;nt.style.left=Math.max(0,Math.min(nb.clientWidth-nt.offsetWidth,x))+"px"}
+W.forEach(function(w,i){var b=document.createElement("button");b.type="button";b.innerHTML="<i class=dz></i><i></i>";b.children[0].style.height=w[3]/w[1]/mx*100+"%";b.children[1].style.height=w[2]/w[1]/mx*100+"%";b.setAttribute("aria-label",w[0]+", grid "+w[2]+" MWh, diesel "+w[3]+" MWh");b.tabIndex=i?-1:0;
+b.onpointerenter=b.onfocus=b.onclick=function(){nh(i)};b.onblur=function(){nh(-1)};b.onkeydown=function(e){var d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(d){e.preventDefault();wb[(i+d+W.length)%W.length].focus()}};nb.appendChild(b);wb.push(b)});
+nb.addEventListener("pointerleave",function(){nh(-1)});window.__nu=[tg,td];
+$("nu-d").textContent=short("₦",td*270*1380);$("nu-g").textContent=short("₦",td*1000*209.5);
+/* one-bar charts */
+function bar(id,a,b,la,lb,label){var e=$(id),t=a+b||1,c=e.children;c[0].style.width=a/t*100+"%";c[1].style.width=b/t*100+"%";c[0].textContent=a/t>.22?la:"";c[1].textContent=b/t>.22?lb:"";e.setAttribute("aria-label",label);e._t=[la,lb]}
+["ng-bar","te-bar"].forEach(function(id){var e=$(id),t=e.lastElementChild;function go(ev){var r=e.getBoundingClientRect(),x=ev.clientX-r.left,k=x>e.firstElementChild.offsetWidth?1:0;t.textContent=e._t[k];t.hidden=false;t.style.left=Math.max(0,Math.min(r.width-t.offsetWidth,x-t.offsetWidth/2))+"px"}
+e.addEventListener("pointermove",go);e.addEventListener("pointerdown",go);e.addEventListener("pointerleave",function(){t.hidden=true});e.addEventListener("focus",function(){t.textContent=e._t.join(". ");t.hidden=false;t.style.left="0px"});e.addEventListener("blur",function(){t.hidden=true})});
+bar("ng-bar",70,30,"About 20 MW in use","8 MW open","About 70% of 28 megawatts is used by customers and 30% is open");
+bar("te-bar",46,143,"Drew 46 MW on average","Built for 189 MW","Average draw of 46 megawatts in 2025 against 189 megawatts built");
+/* South Africa */
+function za(){var n=num($("za-n"));$("za-n-o").textContent=n0(n)+" kVA";$("za-m").textContent=short("R",n*39.13);$("za-y").textContent=short("R",n*39.13*12);$("za-say").textContent="Every "+n0(n)+" kVA a site reserves and never uses adds "+short("R",n*39.13)+" to the bill each month. Selling that room to a customer could be worth more."}
+$("za-n").oninput=za;za();
+/* Kenya */
+function ke(){var c=num($("ke-c"));$("ke-c-o").textContent=n0(c)+" kVA";$("ke-m").textContent=short("KSh ",c*700);$("ke-y").textContent=short("KSh ",c*700*12);$("ke-say").textContent="Taking "+n0(c)+" kVA off that peak would save "+short("KSh ",c*700)+" a month."}
+$("ke-c").oninput=ke;ke();
+})();
+</script>
+</body>
+</html>
